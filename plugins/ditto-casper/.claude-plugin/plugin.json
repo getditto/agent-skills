@@ -1,0 +1,19 @@
+{
+  "name": "ditto-casper",
+  "version": "1.0.0",
+  "description": "Route plain Claude Code and Codex through the Casper gateway with the casper CLI: install, login, model selection, Auto, refresh/update, legacy launchers, and the Claude Desktop model-list limitation",
+  "author": {
+    "name": "Ditto",
+    "email": "support@ditto.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "casper",
+    "claude-code",
+    "codex",
+    "ditto",
+    "gateway",
+    "model-picker",
+    "cli"
+  ]
+}
