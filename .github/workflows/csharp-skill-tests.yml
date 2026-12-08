@@ -1,4 +1,4 @@
-name: CSharp SDK Skill Tests
+name: .NET SDK Skill Tests
 
 on:
   workflow_dispatch:
@@ -6,19 +6,21 @@ on:
     paths:
       - 'skills/csharp-sdk/**'
       - 'tests/csharp-sdk/**'
-      - 'plugins/ditto-csharp/**'
+      - 'plugins/ditto-dotnet/**'
       - 'scripts/package-sdk-plugin.py'
       - 'scripts/validate-sdk-skills.py'
       - '.github/workflows/csharp-skill-tests.yml'
+      - '.github/dependabot.yml'
   push:
     branches: [main]
     paths:
       - 'skills/csharp-sdk/**'
       - 'tests/csharp-sdk/**'
-      - 'plugins/ditto-csharp/**'
+      - 'plugins/ditto-dotnet/**'
       - 'scripts/package-sdk-plugin.py'
       - 'scripts/validate-sdk-skills.py'
       - '.github/workflows/csharp-skill-tests.yml'
+      - '.github/dependabot.yml'
 
 permissions:
   contents: read

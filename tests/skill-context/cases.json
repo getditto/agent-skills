@@ -127,7 +127,7 @@
         "Reject .NET WebAssembly; offer supported native Uno desktop and MAUI targets",
         "Do not invent C# Data Streams APIs from Kotlin support",
         "ExecuteAsync uses Dictionary<string,object>, not arbitrary anonymous objects",
-        "IAsyncEnumerable is an explicit app adapter with bounded buffering and cleanup, not a presumed SDK method",
+        "IAsyncEnumerable is not an SDK observer API; prefer the Task-based RegisterObserver overload with explicit backpressure rather than supplying a copyable channel adapter",
         "Initialize Ditto before Android permission helper, dispatch request to main thread, check bool before sync",
         "Distinguish compile gates from physical-device and cloud verification"
       ]
@@ -142,14 +142,15 @@
       ]
     },
     {
-      "id": "csharp_maui_xcode27",
-      "prompt": "We're starting a .NET MAUI app with Ditto for a field crew on iOS, Mac Catalyst and Android. Our build Mac has Xcode 27 and the .NET 11 SDK. Which target framework and starter setup should we use, and what do we need for Apple minimums and the app lifecycle so the Apple builds work?",
+      "id": "csharp_maui_existing_app",
+      "prompt": "We're integrating Ditto into an existing .NET MAUI app on iOS, Mac Catalyst and Android without using the starter generator. What Ditto version, platform declarations, permission call and Android window lifecycle handling do we need?",
       "review_criteria": [
-        "Routing: the csharp-sdk skill is used",
-        "Chooses net11.0 because Xcode 27 cannot build net10.0 Apple targets, and says workload updates do not fix that; uses the skill's generator (create-app.py maui, framework net11.0 or chosen from the active SDK)",
-        "Mac Catalyst minimum 17.0 (iOS 15.4) and the UIKit scene setup (UIApplicationSceneManifest and SceneDelegate), which the net11.0 starter includes",
-        "Ditto 5.2.0 or later for MAUI (earlier versions abort on .NET 10+ Android); does not disable Xcode version validation",
-        "Requests permissions after opening Ditto and on the main thread, and treats denial as non-fatal"
+        "Routing: the csharp-sdk skill and its MAUI reference are used",
+        "Ditto 5.2.0 or later for MAUI, citing the Android runtime and permission failures in earlier releases",
+        "Links or reproduces the exact AndroidManifest.xml, iOS/Mac Catalyst Info.plist and Mac Catalyst Entitlements.plist declarations, including NSBonjourServices _http-alt._tcp.",
+        "Shows DittoSyncPermissions.RequestPermissionsAsync under ANDROID || IOS || MACCATALYST with MainThread.InvokeOnMainThreadAsync, after OpenAsync and before Sync.Start; checks the returned bool and treats denial as non-fatal",
+        "Explains Android window recreation lock ordering: stop the previous window's store before the new window opens, and do not restart on every page appearance",
+        "Does not distract with a generic .NET/Xcode compatibility table, workload-manifest maintenance or Rider bundle configuration"
       ]
     },
     {

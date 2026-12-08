@@ -1,4 +1,4 @@
-# Ditto C# / .NET SDK skill
+# Ditto .NET SDK skill
 
 ## Contents
 
@@ -127,7 +127,7 @@ that repository's tests or other skills.
 
 ```bash
 /plugin marketplace add getditto/agent-skills
-/plugin install ditto-csharp@ditto-plugins
+/plugin install ditto-dotnet@ditto-plugins
 ```
 
 Read [project generation](references/project-generation.md), then select
@@ -137,8 +137,14 @@ The [minimal app](examples/minimal-app.md) is byte-checked against its executabl
 
 ## Maintenance
 
-Resolve the new package, inspect its actual exported/native assets, update
-[versions](references/versions.md), run the core/version and generated-project matrix,
-and revise evidence rather than silently broadening support. Keep template common
-sources synchronized with the tested canonical adapter. Revisit the Data Streams
-exception when C# gains a public surface. Test release artifacts on destination devices.
+Weekly Dependabot NuGet updates provide the dependency-update trigger. For each new Ditto
+.NET SDK release, resolve the package, inspect its actual exported/native assets, update
+the fixture matrix and [versions](references/versions.md), run the core/version and
+generated-project matrix, and revise evidence rather than silently broadening support.
+Review the skill's version claims in the same PR; marketplace descriptions deliberately
+point to the maintained matrix instead of duplicating an exact version range. New-app
+generation independently resolves the latest stable v5 package on every run.
+
+Keep template common sources synchronized with the tested canonical adapter. Revisit the
+Data Streams exception when the .NET SDK gains a public surface. Test release artifacts on
+destination devices.

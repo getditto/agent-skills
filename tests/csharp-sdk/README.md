@@ -21,7 +21,7 @@ python3 tests/csharp-sdk/scripts/verify-package.py
 python3 tests/csharp-sdk/scripts/verify-starters.py --runtime
 python3 -m unittest discover -s tests/csharp-sdk -p 'test_*.py' -v
 python3 scripts/validate-sdk-skills.py
-python3 scripts/package-sdk-plugin.py --plugin ditto-csharp --check
+python3 scripts/package-sdk-plugin.py --plugin ditto-dotnet --check
 ```
 
 The net8 run additionally needs the .NET 8 runtime. Fixed matrix pins are 4.14.7,
@@ -46,7 +46,7 @@ Do not infer a root cause or general transaction-support guarantee from this obs
 ## What the harness covers
 
 The repository harness covers real store queries, serialized values, observers,
-back-pressure, async enumeration cancellation, transactions, persistence, attachments,
+back-pressure, DTO dictionary/JSON writes, transactions, persistence, attachments,
 TCP replication/presence, and the exact shared starter implementation. It verifies the
 loaded SDK version. Known failures are explicit skips with a reason; they are not passes.
 A test-host watchdog prevents a native deadlock from hanging CI indefinitely.

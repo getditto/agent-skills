@@ -97,8 +97,9 @@ public sealed class TaskStore(Action<Action>? dispatch = null) : IDisposable, IA
                 : new DittoConfigConnect.Server(new Uri(settings.Url));
             // Native INFO logging prints certificates and peer keys to stdout; keep it to warnings.
             DittoLogger.MinimumLogLevel = DittoLogLevel.Warning;
-            // OpenAsync and ExecuteAsync complete synchronously in v5 (they return finished
-            // tasks), so awaiting them alone would run store work on the caller's UI thread.
+            // Tested v5 releases through 5.2.0 complete OpenAsync and ExecuteAsync
+            // synchronously, so awaiting them alone would run store work on the UI thread.
+            // ExecuteAsync can be awaited directly starting in 5.3.0.
             var dittoConfig = new DittoConfig(settings.DatabaseId, connection, directory);
             ditto = await Task.Run(() => Ditto.OpenAsync(dittoConfig)).ConfigureAwait(false);
             // Android's SDK helper needs initialized native transports. The host
@@ -249,7 +250,7 @@ public sealed class TaskStore(Action<Action>? dispatch = null) : IDisposable, IA
         {
             if (stopped || ditto is null) throw new InvalidOperationException("Store is not open.");
             var store = ditto.Store;
-            // Off the caller's thread: v5 ExecuteAsync runs the statement synchronously.
+            // Off the caller's thread: ExecuteAsync before 5.3.0 runs synchronously.
             using var result = await Task.Run(() => store.ExecuteAsync(query, arguments)).ConfigureAwait(false);
             if (expectedId is not null && result.MutatedDocumentIds.Count == 0)
                 throw new InvalidOperationException($"Task {expectedId} no longer exists; it may have been deleted on another device.");

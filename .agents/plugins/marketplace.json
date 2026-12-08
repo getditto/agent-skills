@@ -41,10 +41,10 @@
       "category": "Developer Tools"
     },
     {
-      "name": "ditto-csharp",
+      "name": "ditto-dotnet",
       "source": {
         "source": "local",
-        "path": "./plugins/ditto-csharp"
+        "path": "./plugins/ditto-dotnet"
       },
       "policy": {
         "installation": "AVAILABLE",

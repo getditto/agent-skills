@@ -54,9 +54,11 @@ This skill adds the following, each observed against the published packages:
   do not catch. Both run as async void inside the SDK, so an exception ends the process
   and the next result is never signalled. Wrap the body in try/catch and call
   `signalNext()` from `finally` ([observers](observers.md)).
-- **"Async" calls finish synchronously.** v5 `OpenAsync`/`ExecuteAsync` complete on the
-  calling thread, so a missing `await` still runs the statement (the result is just
-  never observed or disposed). From UI code run them via `Task.Run`
+- **Tested "Async" calls can finish synchronously; `ExecuteAsync` changes at 5.3.0.**
+  Tested v5 releases through 5.2.0 complete `OpenAsync`/`ExecuteAsync` on the calling
+  thread, so a missing `await` still runs the statement (the result is just never observed
+  or disposed). From UI code, run these tested versions via `Task.Run`. The `ExecuteAsync`
+  recommendation applies before 5.3.0; starting with 5.3.0, await it directly instead
   ([concurrency](concurrency.md)).
 - **Transactions need 5.1.0 or later** (DEVX-918), and 5.0.x rejects UPDATEs that read
   the document's own fields ([store](store.md)).

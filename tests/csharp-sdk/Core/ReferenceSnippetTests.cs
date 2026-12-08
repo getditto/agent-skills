@@ -19,7 +19,11 @@ using Xunit;
 public sealed record TaskDto(
     [property: JsonPropertyName("_id")] string Id,
     [property: JsonPropertyName("title")] string Title,
-    [property: JsonPropertyName("done")] bool Done);
+    [property: JsonPropertyName("done")] bool Done)
+{
+    public Dictionary<string, object> ToDittoDictionary() =>
+        new() { ["_id"] = Id, ["title"] = Title, ["done"] = Done };
+}
 // snippet:end csharp-store-dto
 
 // snippet:start csharp-store-composite-id-dto
@@ -121,9 +125,9 @@ public class ReferenceSnippetTests
         using var peer = await Peer.Open();
         var ditto = peer.Db;
         // snippet:start csharp-store-crud
+        var task = new TaskDto("t1", "Buy milk", false);
         using (await ditto.Store.ExecuteAsync("INSERT INTO tasks DOCUMENTS (:task)",
-            new() {
-                ["task"] = new Dictionary<string, object> { ["_id"] = "t1", ["title"] = "Buy milk", ["done"] = false } })) { }
+            new() { ["task"] = task.ToDittoDictionary() })) { }
 
         List<TaskDto> open;
         using (var result = await ditto.Store.ExecuteAsync(
@@ -146,6 +150,24 @@ public class ReferenceSnippetTests
         using var missing = await ditto.Store.ExecuteAsync("UPDATE tasks SET done = :done WHERE _id = :id",
             new Dictionary<string, object> { ["id"] = "absent", ["done"] = true });
         Assert.Empty(missing.MutatedDocumentIds);
+    }
+
+    [Fact]
+    public async Task JsonInsertUsesDtoPropertyNames()
+    {
+        using var peer = await Peer.Open();
+        var ditto = peer.Db;
+        // snippet:start csharp-store-json-insert
+        var task = new TaskDto("t2", "Read the DQL guide", false);
+        using (await ditto.Store.ExecuteAsync(
+            "INSERT INTO tasks DOCUMENTS (deserialize_json(:json))",
+            new() { ["json"] = JsonSerializer.Serialize(task) })) { }
+        // snippet:end csharp-store-json-insert
+
+        using var result = await ditto.Store.ExecuteAsync("SELECT * FROM tasks WHERE _id = :id",
+            new() { ["id"] = "t2" });
+        var saved = JsonSerializer.Deserialize<TaskDto>(Assert.Single(result.Items).JsonString())!;
+        Assert.Equal(task, saved);
     }
 
     [Fact]

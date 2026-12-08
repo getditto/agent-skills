@@ -18,6 +18,5 @@
   </ItemGroup>
   <ItemGroup Condition="!$(DittoVersion.StartsWith('4.'))">
     <Compile Include="../../../skills/csharp-sdk/assets/common/*.cs" Link="Starter/%(Filename)%(Extension)" />
-    <Compile Include="../../../skills/csharp-sdk/assets/modern/*.cs" Link="Modern/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

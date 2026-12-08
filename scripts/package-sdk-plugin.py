@@ -21,9 +21,9 @@ SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 # row when a new SDK plugin lands; everything else (version, description, author,
 # keywords) is read from plugins/<name>/.claude-plugin/plugin.json.
 PLUGINS = {
-    "ditto-csharp": {
+    "ditto-dotnet": {
         "skill": "csharp-sdk",
-        "display_name": "Ditto C# / .NET",
+        "display_name": "Ditto .NET SDK",
         "short_description": "Build native Ditto Console, WinForms, MAUI, Uno and Avalonia apps.",
         "homepage": "https://docs.ditto.live/sdk/latest/install-guides/c-sharp",
         "default_prompt": [

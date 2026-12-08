@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(prefix='ditto-installed-csharp-') as temporary:
     workspace = Path(temporary).resolve()
     packages = workspace / 'packages'
     checks.command([sys.executable, str(ROOT / 'scripts/package-sdk-plugin.py'),
-                    '--plugin', 'ditto-csharp', '--output', str(packages)])
+                    '--plugin', 'ditto-dotnet', '--output', str(packages)])
     archive = packages / 'csharp-sdk.zip'
     installed = workspace / 'installed'
     with zipfile.ZipFile(archive) as package:

@@ -70,7 +70,7 @@ plugins/                       # Claude Code plugin wrappers (thin)
 ├── ditto-kotlin/
 │   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
 │   └── skills/kotlin-sdk -> ../../../skills/kotlin-sdk
-└── ditto-csharp/
+└── ditto-dotnet/
     ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
     └── skills/csharp-sdk -> ../../../skills/csharp-sdk
 
@@ -119,7 +119,7 @@ under `plugins/<plugin>/` containing `.claude-plugin/plugin.json` plus a real
 — if it ships agents — an `agents` symlink pointing at that plugin's namespaced
 subdirectory under `agents/`. Skill content is never duplicated in the wrapper.
 
-The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-csharp`) also have generated portable/Codex/Cursor
+The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-dotnet`) also have generated portable/Codex/Cursor
 metadata and a Gemini extension manifest. Run
 `python3 scripts/package-sdk-plugin.py --plugin <name> --sync-manifests` after changing
 a plugin's canonical Claude manifest; `--check` is enforced in CI. Release packages materialize scoped symlinks into real

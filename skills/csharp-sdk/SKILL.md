@@ -1,7 +1,7 @@
 ---
 name: csharp-sdk
 description: >
-  Use ONLY for tasks that use the Ditto C#/.NET SDK (not other languages' Ditto SDKs
+  Use ONLY for tasks that use the Ditto .NET SDK (not other languages' Ditto SDKs
   or .NET WebAssembly). Builds and troubleshoots Ditto .NET apps: Console, WinForms
   (incl. .NET Framework 4.8), MAUI, Uno and Avalonia starters, DQL, observers, native
   loading, threading and disposal. Triggers on .cs, .csproj or packages.config using
@@ -10,7 +10,7 @@ description: >
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
-# Ditto C# / .NET SDK
+# Ditto .NET SDK
 
 Use the shipping API: v5 opens with `Ditto.OpenAsync(DittoConfig)` and uses DQL; identity
 constructors and collection `Find`/`Upsert` APIs are removed. Establish the project's
@@ -69,7 +69,7 @@ The full twenty-row map and verification limits are in [README.md](README.md).
 
 | ID | Capability | Support | What changes for you |
 |---|---|---|---|
-| CAP-20 | Preview and platform-specific APIs | partial | Native permissions/configuration exist; Data Streams and encryption at rest are not available in the C# releases covered. Do not translate another SDK's APIs for them. |
+| CAP-20 | Preview and platform-specific APIs | partial | Native permissions/configuration exist; Data Streams and encryption at rest are not available in the .NET SDK releases covered. Do not translate another SDK's APIs for them. |
 
 ## Minimum viable app
 
@@ -107,8 +107,10 @@ before shutting down.
 
 ## Concurrency and threading model
 
-- Never block on `.Result`/`.Wait()`. v5 `OpenAsync`/`ExecuteAsync` complete
-  synchronously, so from UI code run them via `Task.Run`.
+- Never block on `.Result`/`.Wait()`. Tested v5 releases through 5.2.0 complete
+  `OpenAsync`/`ExecuteAsync` synchronously, so from UI code run them via `Task.Run`.
+  The `ExecuteAsync` recommendation applies before 5.3.0; starting with 5.3.0, await it
+  directly.
 - Store observers have `Action` and `Func<..., Task>` overloads. Choose the Task
   overload for asynchronous work, and catch inside it: an escaping exception ends the
   process in either form.
@@ -124,10 +126,11 @@ before shutting down.
 
 Own one instance per persistence directory. Retain observers/subscriptions until the
 owning screen or service stops. **Call `Cancel()` explicitly** on store observers and
-subscriptions before disposing v5 handles; `using` alone does not stop observation.
-Dispose query results; copy their data before disposing or handing work to another thread.
-**Never touch a v5 observer or subscription after `Dispose()`:** even `IsCancelled`
-crashes the process natively, with no managed exception. Read state first.
+subscriptions before disposing v5 handles; on 5.0.4–5.2.0, `using` alone does not stop
+observation. Dispose query results; copy their data before disposing or handing work to
+another thread. **Never touch an observer or subscription after `Dispose()` on those
+releases:** even `IsCancelled` crashes the process natively, with no managed exception.
+Read state first. SDKS-5635 tracks improved disposal and managed-error behavior.
 Attachment fetchers use `Stop()` for cancellation. See [lifetimes.md](references/lifetimes.md).
 
 ## Anti-patterns
@@ -157,7 +160,7 @@ Pick one row; these are alternatives, not a reading list.
 | Generate a new app, configure it, choose the MAUI framework | [project-generation.md](references/project-generation.md) |
 | Native assets, RIDs, packages.config | [setup.md](references/setup.md); the startup executable must carry the native library |
 | WinForms / MAUI / Uno / Avalonia / Console specifics | [winforms.md](references/winforms.md), [maui.md](references/maui.md), [uno.md](references/uno.md), [avalonia.md](references/avalonia.md), [console.md](references/console.md) |
-| Dictionaries, POCOs, records, JSON, async streams | [csharp-idioms.md](references/csharp-idioms.md) |
+| Dictionaries, POCOs, records and JSON | [csharp-idioms.md](references/csharp-idioms.md) |
 | Open, authenticate, start/stop | [connect.md](references/connect.md) |
 | Execute DQL, composite IDs, status workflows, transact, index, evict | [store.md](references/store.md) |
 | Store observer, back-pressure, UI dispatch | [observers.md](references/observers.md) |

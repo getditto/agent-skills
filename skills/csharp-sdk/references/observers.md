@@ -113,5 +113,7 @@ moves and removals, so selection survives. Do not "simplify" it to `Clear()` and
 which resets selection on every delivery. Check the exact DittoDiffer API before
 adopting SDK diff helpers.
 
-For IAsyncEnumerable consumers, see the application-owned adapter in
-[csharp-idioms.md](csharp-idioms.md). It is not a built-in SDK stream API.
+The .NET SDK has no built-in `IAsyncEnumerable` observer API. Prefer its Task-based
+observer overload, which provides explicit delivery backpressure. A first-class
+Flow/stream-style API is an SDK feature request, not a helper this skill asks applications
+to copy and maintain.

@@ -16,7 +16,7 @@ and [installation](https://docs.ditto.live/sdk/latest/install-guides/c-sharp).
 |---|---|
 | ExecuteAsync(query, new { id }) | Bind a Dictionary<string,object>; no matching execute overload otherwise |
 | Interpolated user input in DQL | Bind values using :name; quotes and untrusted input remain values |
-| using(observer) with no Cancel | Cancel in finally; disposing a v5 handle alone does not end observation |
+| using(observer) with no Cancel | On 5.0.4–5.2.0, Cancel in finally; disposing the handle alone does not end observation |
 | ViewModel holds DittoQueryResultItem | Copy managed DTOs first; disposal invalidates native access |
 | async lambda stored in Action<Result> | Use Func<Result,Task> and catch inside it; async void signals the next result too early, and an escaping exception ends the process in either form |
 | signalNext only on success | Signal in finally; failure otherwise stalls future delivery |
@@ -37,7 +37,7 @@ and the wrong forms are never executed because they misbehave by design.
 
 ### Disposing an observer without cancelling it
 
-Leaving a `using` scope disposes the v5 handle, but the callback keeps firing.
+On the tested 5.0.4–5.2.0 releases, leaving a `using` scope disposes the handle but the callback keeps firing. SDKS-5635 tracks changing this API so disposal also cancels; until then, explicitly cancel before disposing.
 
 Wrong:
 
@@ -62,7 +62,7 @@ finally { observer.Cancel(); observer.Dispose(); }
 
 ### Touching a handle after Dispose
 
-Any member access on a disposed v5 observer or subscription crashes the process natively (SIGSEGV). No managed exception is thrown, so try/catch cannot help.
+On 5.0.4–5.2.0, any member access on a disposed observer or subscription crashes the process natively (SIGSEGV). No managed exception is thrown, so try/catch cannot help. SDKS-5635 also tracks replacing this native crash with a managed .NET exception; do not rely on that future behavior in current applications.
 
 Wrong:
 

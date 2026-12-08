@@ -23,7 +23,7 @@ def load(name, path):
 
 GENERATOR = load('csharp_generator', ROOT / 'skills/csharp-sdk/scripts/create-app.py')
 PACKAGER = load('csharp_packager', ROOT / 'scripts/package-sdk-plugin.py')
-PACKAGER.configure('ditto-csharp')
+PACKAGER.configure('ditto-dotnet')
 
 
 class CSharpToolingTests(unittest.TestCase):

@@ -20,6 +20,12 @@ global template or change an existing project's dependencies. Use `--sdk-version
 for a reproducible baseline. A failed version lookup is an error, not a silent fallback.
 Review release notes and validate any package newer than the known baseline.
 
+For MAUI, `--framework` accepts `net10.0` or `net11.0` and defaults to the active
+.NET SDK's major version (`dotnet --version`, honoring `global.json`). Install matching
+.NET/MAUI workloads and keep the SDK's Xcode validation enabled. The generator rejects
+Ditto versions older than 5.2.0 for MAUI because of the Android runtime failures described
+in [maui.md](maui.md).
+
 ## Native dotnet new alternative
 
 Python is optional. The .NET CLI can use the bundled templates directly. Unlike the

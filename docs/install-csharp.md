@@ -1,6 +1,6 @@
-# Install the Ditto C# / .NET skill
+# Install the Ditto .NET SDK skill
 
-The `ditto-csharp` plugin contains one portable skill, `csharp-sdk`, with its references,
+The `ditto-dotnet` plugin contains one portable skill, `csharp-sdk`, with its references,
 five local dotnet-new templates and an optional generator. It includes no credentials,
 private-source dependency or required MCP server. Installing the skill does not install
 the .NET SDK, target workloads or a Ditto license.
@@ -9,7 +9,7 @@ the .NET SDK, target workloads or a Ditto license.
 
 ```text
 /plugin marketplace add getditto/agent-skills
-/plugin install ditto-csharp@ditto-plugins
+/plugin install ditto-dotnet@ditto-plugins
 ```
 
 For an unmerged branch, use a local materialized package from that checkout.
@@ -17,7 +17,7 @@ For an unmerged branch, use a local materialized package from that checkout.
 ## Standalone and host packages
 
 ```bash
-python3 scripts/package-sdk-plugin.py --plugin ditto-csharp --output dist/csharp
+python3 scripts/package-sdk-plugin.py --plugin ditto-dotnet --output dist/csharp
 ```
 
 The output contains a scoped marketplace, standalone plugin, Gemini and Antigravity
