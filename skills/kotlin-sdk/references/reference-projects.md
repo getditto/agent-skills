@@ -72,7 +72,7 @@ repositories {
 
 dependencies {
     // Align the SDK's transitive Java telemetry modules with the tracestate DoS fix.
-    implementation(enforcedPlatform("io.opentelemetry:opentelemetry-bom:1.67.0"))
+    implementation(enforcedPlatform("io.opentelemetry:opentelemetry-bom:1.68.0"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     // v5 is a KMP root module; Gradle resolves the -jvm variant. The JVM variant also
     // needs the host's native binary as an explicit classifier, or the SDK throws
@@ -110,7 +110,7 @@ application {
 
 ## Android project
 
-An Android app that builds either line (`-PdittoLine=v4|v5`) with AGP 9.5.0 at
+An Android app that builds either line (`-PdittoLine=v4|v5`) with AGP 9.5.1 at
 `compileSdk 36` (35 for the v4 line). The `buildscript` and lint blocks pin patched
 versions of AGP's build-time dependencies; see [setup.md](setup.md).
 
@@ -170,18 +170,18 @@ buildscript {
     dependencies {
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
         // Security fixes for AGP's build-time dependency graph.
-        classpath("com.google.guava:guava:33.7.2-jre")
-        classpath("org.apache.commons:commons-lang3:3.21.0")
+        classpath("com.google.guava:guava:33.8.0-jre")
+        classpath("org.apache.commons:commons-lang3:3.22.0")
         classpath("org.bitbucket.b_c:jose4j:0.9.7")
-        classpath("org.bouncycastle:bcprov-jdk18on:1.86")
-        classpath("org.bouncycastle:bcpkix-jdk18on:1.86")
-        classpath("org.bouncycastle:bcutil-jdk18on:1.86")
+        classpath("org.bouncycastle:bcprov-jdk18on:1.87")
+        classpath("org.bouncycastle:bcpkix-jdk18on:1.87")
+        classpath("org.bouncycastle:bcutil-jdk18on:1.87")
         classpath("org.jdom:jdom2:2.0.6.1")
     }
 }
 
 plugins {
-    id("com.android.application") version "9.5.0"
+    id("com.android.application") version "9.5.1"
 }
 
 // v5 AARs declare a minimum compileSdk of 36 (the install guide's value); the v4 leg
@@ -214,12 +214,12 @@ android {
 configurations.matching { it.name == "androidLintTool" }.configureEach {
     resolutionStrategy.eachDependency {
         val patched = when ("${requested.group}:${requested.name}") {
-            "com.google.guava:guava" -> "33.7.2-jre"
-            "org.apache.commons:commons-lang3" -> "3.21.0"
+            "com.google.guava:guava" -> "33.8.0-jre"
+            "org.apache.commons:commons-lang3" -> "3.22.0"
             "org.apache.httpcomponents:httpclient" -> "4.5.14"
             "org.bouncycastle:bcprov-jdk18on",
             "org.bouncycastle:bcpkix-jdk18on",
-            "org.bouncycastle:bcutil-jdk18on" -> "1.86"
+            "org.bouncycastle:bcutil-jdk18on" -> "1.87"
             else -> null
         }
         if (patched != null) {
@@ -231,7 +231,7 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
 
 dependencies {
     // Align the v5 SDK's transitive telemetry modules with the tracestate DoS fix.
-    implementation(enforcedPlatform("io.opentelemetry:opentelemetry-bom:1.67.0"))
+    implementation(enforcedPlatform("io.opentelemetry:opentelemetry-bom:1.68.0"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     when (dittoLine) {
         "v4" -> {

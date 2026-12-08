@@ -59,7 +59,7 @@ buildscript {
 }
 ```
 
-The fixture also aligns Java OpenTelemetry through BOM **1.67.0** for the
+The fixture also aligns Java OpenTelemetry through BOM **1.68.0** for the
 [trace-context parsing fix](https://github.com/advisories/GHSA-ccrj-gw8r-854m), and v4
 Android Jackson through BOM **2.18.12**, including the
 [parser resource-limit fix](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf).
