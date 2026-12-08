@@ -171,6 +171,20 @@ public class ReferenceSnippetTests
     }
 
     [Fact]
+    public async Task JsonInsertRoundTripsNestedRecords()
+    {
+        using var peer = await Peer.Open();
+        var order = new OrderDto(new OrderKey("store-1", "order-42"), "open");
+        using (await peer.Db.Store.ExecuteAsync(
+            "INSERT INTO orders DOCUMENTS (deserialize_json(:json))",
+            new() { ["json"] = JsonSerializer.Serialize(order) })) { }
+
+        using var result = await peer.Db.Store.ExecuteAsync("SELECT * FROM orders");
+        var saved = JsonSerializer.Deserialize<OrderDto>(Assert.Single(result.Items).JsonString())!;
+        Assert.Equal(order, saved);
+    }
+
+    [Fact]
     public async Task CompositeIdInsertLookupFilterAndDecode()
     {
         using var peer = await Peer.Open();

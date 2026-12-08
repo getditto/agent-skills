@@ -104,7 +104,8 @@ namespace DittoTasks
                 DittoLogger.MinimumLogLevel = DittoLogLevel.Warning;
                 // Tested v5 releases through 5.2.0 complete OpenAsync and ExecuteAsync
                 // synchronously, so awaiting them alone would run store work on the UI thread.
-                // ExecuteAsync can be awaited directly starting in 5.3.0.
+                // ExecuteAsync can be awaited directly starting in 5.3.0; Task.Run remains a
+                // conservative compatible implementation for this starter.
                 var dittoConfig = new DittoConfig(settings.DatabaseId, connection, directory);
                 ditto = await Task.Run(() => Ditto.OpenAsync(dittoConfig)).ConfigureAwait(false);
                 // Android's SDK helper needs initialized native transports. The host

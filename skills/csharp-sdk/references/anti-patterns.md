@@ -169,4 +169,3 @@ using (await ditto.Store.ExecuteAsync("UPDATE tasks SET done = :done WHERE _id =
     new() { ["id"] = "t1", ["done"] = true })) { }
 ```
 <!-- /snippet -->
-

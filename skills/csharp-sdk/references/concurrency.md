@@ -20,7 +20,7 @@ and do not assume the first presence callback is deferred.
 |---|---|
 | OpenAsync | **Completes synchronously on tested v5 releases** (5.0.4–5.2.0 return already-finished tasks), and 4.x blocks for much of initialization. Awaiting alone keeps the work on the UI thread: from UI code, run it via `Task.Run(() => ...)`, as the starters do |
 | ExecuteAsync before 5.3.0 | 5.0.4–5.2.0 return already-finished tasks. From UI code, use `Task.Run(() => ...)` to keep native query work off the UI thread |
-| ExecuteAsync 5.3.0 and later | Await directly; the synchronous-completion recommendation for earlier releases no longer applies |
+| ExecuteAsync 5.3.0 and later | SDK guidance (not covered by the current fixture matrix) is to await directly; the synchronous-completion recommendation for earlier releases no longer applies |
 | TransactionAsync, LoginAsync | Await; do not block a UI synchronization context |
 | Store callback | Copy data and dispose the result inside the callback; catch exceptions |
 | Task observer callback | Return/await its Task; do not turn it into async void |

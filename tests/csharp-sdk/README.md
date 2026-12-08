@@ -1,4 +1,4 @@
-# C# / .NET skill verification
+# Ditto .NET SDK skill verification
 
 The fixtures use real NuGet packages and native Ditto stores. No SDK mock establishes
 API or persistence correctness. Requires Python 3.9+, .NET 10 SDK and a valid offline
@@ -26,13 +26,13 @@ python3 scripts/package-sdk-plugin.py --plugin ditto-dotnet --check
 
 The net8 run additionally needs the .NET 8 runtime. Fixed matrix pins are 4.14.7,
 5.0.4, 5.1.0 and 5.2.0; generated projects resolve current stable v5 by default.
-Core tests link the exact canonical starter sources and the modern async-enumeration
-adapter. Sync-checking embedded template copies and byte-checking the minimal program
-prevent tests from validating a different implementation than customers receive.
+Core tests link the exact canonical starter sources. Sync-checking embedded template
+copies and byte-checking the minimal program prevent tests from validating a different
+implementation than customers receive.
 
 The core suite covers parameterized CRUD, POCO/record conversion, explicit GUID/time/
 decimal representations, integer/null/nested/array values, observer lifetime, manual
-and Task-based back-pressure, async enumerable cancellation, indexing/eviction,
+and Task-based back-pressure, DTO dictionary/JSON writes, indexing/eviction,
 transactions, same-version reopen, attachment bytes, TCP replication/presence and
 starter rollback/retry/field-preserving edits. Public-API assertions guard the Data
 Streams absence claim. Timeouts fail rather than treating a hung native host as success.

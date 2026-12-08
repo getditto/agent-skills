@@ -47,7 +47,8 @@ and follow it, including its ten-step checklist:
     receive initial data, no leaks.
 
 Use the prompt itself as the source of each API mapping; this list is only its outline.
-This skill adds the following, each observed against the published packages:
+This skill adds the following, observed against published packages except where explicitly
+identified as 5.3.0 SDK guidance:
 
 - **Async handlers must catch.** The prompt's async observer and back-pressure examples
   (`async result => ...`, `async (result, signalNext) => { await ...; signalNext(); }`)
@@ -58,7 +59,8 @@ This skill adds the following, each observed against the published packages:
   Tested v5 releases through 5.2.0 complete `OpenAsync`/`ExecuteAsync` on the calling
   thread, so a missing `await` still runs the statement (the result is just never observed
   or disposed). From UI code, run these tested versions via `Task.Run`. The `ExecuteAsync`
-  recommendation applies before 5.3.0; starting with 5.3.0, await it directly instead
+  recommendation applies before 5.3.0. SDK guidance for 5.3.0 and later, which is not
+  covered by the current fixture matrix, is to await `ExecuteAsync` directly instead
   ([concurrency](concurrency.md)).
 - **Transactions need 5.1.0 or later** (DEVX-918), and 5.0.x rejects UPDATEs that read
   the document's own fields ([store](store.md)).

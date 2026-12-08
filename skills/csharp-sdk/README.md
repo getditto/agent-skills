@@ -93,7 +93,7 @@ field-preserving edits and persistence. The published generated Console app exec
 CRUD and process-restart persistence. The repository's `tests/csharp-sdk` harness, which
 is not installed with the skill, records the counts, commands and remaining gates.
 
-**CI evidence:** the repository's CSharp SDK Skill Tests workflow passed all 19 jobs on
+**CI evidence:** the repository's .NET SDK Skill Tests workflow passed all 19 jobs on
 2026-11-15: the Windows/Linux/macOS core matrix, desktop generation/runtime,
 Windows net48 native smoke and four MAUI build targets with matching toolchains.
 Both suites (modern and C# 7.3 starter copies) also pass on .NET 11 with Ditto 5.2.0
@@ -143,7 +143,8 @@ the fixture matrix and [versions](references/versions.md), run the core/version 
 generated-project matrix, and revise evidence rather than silently broadening support.
 Review the skill's version claims in the same PR; marketplace descriptions deliberately
 point to the maintained matrix instead of duplicating an exact version range. New-app
-generation independently resolves the latest stable v5 package on every run.
+generation independently resolves the latest stable v5 package by default when
+`--sdk-version` is not supplied.
 
 Keep template common sources synchronized with the tested canonical adapter. Revisit the
 Data Streams exception when the .NET SDK gains a public surface. Test release artifacts on
