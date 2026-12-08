@@ -58,7 +58,8 @@
         }
       ],
       "rename": {
-        "gitignore.in": ".gitignore"
+        "gitignore.in": ".gitignore",
+        "DittoTasks.csproj.in": "DittoTasks.csproj"
       }
     }
   ]

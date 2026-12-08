@@ -19,6 +19,14 @@ MINIMUM_VERSIONS = {
     "net48": ((5, 0, 1), ".NET Framework requires Ditto 5.0.1 or later."),
     "net481": ((5, 0, 1), ".NET Framework requires Ditto 5.0.1 or later."),
 }
+CSHARP_KEYWORDS = frozenset("""
+    abstract as base bool break byte case catch char checked class const continue decimal default
+    delegate do double else enum event explicit extern false finally fixed float for foreach goto if
+    implicit in int interface internal is lock long namespace new null object operator out override
+    params private protected public readonly ref return sbyte sealed short sizeof stackalloc static
+    string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual
+    void volatile while
+""".split())
 
 
 def resolve_version():
@@ -64,6 +72,8 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", args.name):
         parser.error("Name must be a C# identifier starting with a letter.")
+    if args.name in CSHARP_KEYWORDS:
+        parser.error("Name must not be a reserved C# keyword.")
     if args.name.lower() == "ditto":
         parser.error("Name must not be 'Ditto': a project named after the Ditto package cannot restore it (NU1108).")
     if args.framework and not (

@@ -46,6 +46,18 @@ class CSharpToolingTests(unittest.TestCase):
                     self.assertEqual(error.exception.code, 2)
                 self.assertEqual(path.read_text(), 'customer file')
 
+    def test_generator_rejects_reserved_csharp_keywords(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for name in ('class', 'namespace', 'while'):
+                target = Path(directory) / name
+                argv = ['create-app.py', 'console', str(target), '--name', name, '--sdk-version', '5.2.0']
+                with self.subTest(name=name), patch.object(sys, 'argv', argv), \
+                        contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    with self.assertRaises(SystemExit) as error: GENERATOR.main()
+                    self.assertEqual(error.exception.code, 2)
+                    self.assertIn('reserved C# keyword', stderr.getvalue())
+                    self.assertFalse(target.exists())
+
     def test_common_sources_are_synchronized(self):
         subprocess.run([sys.executable, str(ROOT / 'tests/csharp-sdk/scripts/sync-starters.py'), '--check'], check=True)
 
@@ -97,8 +109,12 @@ class CSharpToolingTests(unittest.TestCase):
                     prefix = skills[0][:-len('SKILL.md')]
                     self.assertTrue(prefix.endswith('csharp-sdk/'))
                     for kind in ('console', 'winforms', 'maui', 'uno', 'avalonia'):
-                        config = prefix + 'assets/templates/' + kind + '/.template.config/template.json'
-                        self.assertEqual(json.loads(archive.read(config))['shortName'], 'ditto-' + kind)
+                        template = prefix + 'assets/templates/' + kind + '/'
+                        config = json.loads(archive.read(template + '.template.config/template.json'))
+                        self.assertEqual(config['shortName'], 'ditto-' + kind)
+                        self.assertEqual(config['sources'][0]['rename']['DittoTasks.csproj.in'], 'DittoTasks.csproj')
+                        self.assertIn(template + 'DittoTasks.csproj.in', names)
+                        self.assertNotIn(template + 'DittoTasks.csproj', names)
                         common = 'assets/templates/' + kind + '/Common/TaskStore.cs'
                         self.assertEqual(archive.read(prefix + common), (ROOT / 'skills/csharp-sdk' / common).read_bytes())
                     self.assertIn(prefix + 'scripts/create-app.py', names)
