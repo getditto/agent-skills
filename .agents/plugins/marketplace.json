@@ -41,6 +41,18 @@
       "category": "Developer Tools"
     },
     {
+      "name": "ditto-dotnet",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ditto-dotnet"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "ditto-rust",
       "source": {
         "source": "local",

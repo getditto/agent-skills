@@ -43,6 +43,24 @@ updates:
       gradle-security:
         applies-to: security-updates
         patterns: ["*"]
+  - package-ecosystem: "nuget"
+    directories:
+      - "/tests/csharp-sdk/Core"
+      - "/tests/csharp-sdk/MinimalApp"
+      - "/tests/csharp-sdk/LegacyStarter"
+      - "/tests/csharp-sdk/LegacyStarterTests"
+      - "/tests/csharp-sdk/LegacySmoke"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+    groups:
+      nuget-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      nuget-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: "cargo"
     directories:
       - "/tests/rust-sdk/minimal-app"

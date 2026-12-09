@@ -118,6 +118,20 @@ jobs:
             ${{ runner.temp }}/ditto-kotlin-packages/*.zip
             ${{ runner.temp }}/ditto-kotlin-packages/SHA256SUMS
 
+      - name: Check .NET generators, template synchronization and packages
+        run: |
+          python3 -m unittest discover -s tests/csharp-sdk -p 'test_*.py' -v
+          python3 scripts/package-sdk-plugin.py --plugin ditto-dotnet --check
+          python3 scripts/package-sdk-plugin.py --plugin ditto-dotnet --output "$RUNNER_TEMP/ditto-dotnet-packages"
+
+      - name: Upload .NET installation packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ditto-dotnet-installation-packages
+          path: |
+            ${{ runner.temp }}/ditto-dotnet-packages/*.zip
+            ${{ runner.temp }}/ditto-dotnet-packages/SHA256SUMS
+
       - name: Check Rust host metadata and build standalone packages
         run: |
           python3 scripts/package-sdk-plugin.py --plugin ditto-rust --check
