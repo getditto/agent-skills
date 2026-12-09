@@ -5,6 +5,13 @@
 Source: [attachments](https://docs.ditto.live/sdk/latest/crud/working-with-attachments),
 published DittoStore/DittoAttachmentFetchEvent APIs and the executed attachment test.
 
+Declare the attachment field's type in the statement:
+`INSERT INTO COLLECTION photos (image ATTACHMENT) DOCUMENTS (:photo)`. The untyped
+`INSERT INTO photos ...` works only with `DQL_STRICT_MODE = false` (the v5 default),
+because type inference from the attachment value is a non-strict feature; under strict
+mode (the v4 default, or v5 apps that keep it) it fails. Query attachment subfields
+with the same `COLLECTION photos (image ATTACHMENT)` form.
+
 Create with `await ditto.Store.NewAttachmentAsync(path, metadata)`. Metadata is
 Dictionary<string,string>, not Dictionary<string,object>. Insert the returned attachment
 as a document field via a dictionary argument. After querying, pass the attachment
@@ -18,12 +25,15 @@ ownership scope; disposing one handle does not replace disposing the other.
 ```csharp
 using (var attachment = await ditto.Store.NewAttachmentAsync(filePath,
     new Dictionary<string, string> { ["name"] = "photo.jpg" })) // metadata values are strings
-using (await ditto.Store.ExecuteAsync("INSERT INTO photos DOCUMENTS (:photo)",
+// Declare the ATTACHMENT type: required under DQL_STRICT_MODE = true.
+using (await ditto.Store.ExecuteAsync(
+    "INSERT INTO COLLECTION photos (image ATTACHMENT) DOCUMENTS (:photo)",
     new() { ["photo"] = new Dictionary<string, object> {
         ["_id"] = "p1", ["image"] = attachment } })) { }
 
 Dictionary<string, object> token;
-using (var result = await ditto.Store.ExecuteAsync("SELECT * FROM photos WHERE _id = :id",
+using (var result = await ditto.Store.ExecuteAsync(
+    "SELECT * FROM COLLECTION photos (image ATTACHMENT) WHERE _id = :id",
     new() { ["id"] = "p1" }))
     token = (Dictionary<string, object>)result.Items[0].Value["image"];
 
@@ -46,6 +56,9 @@ var fetcher = ditto.Store.FetchAttachment(token, fetchEvent =>
 
 The callback receives Completed, Progress or Deleted subclasses. Completed.Attachment
 provides Data(), Stream and CopyToPath; copy/read while it is alive and dispose it.
+Each read of `Stream` opens a new FileStream, so dispose that stream too
+(`using (var stream = attachment.Stream) { ... }`), and read it once rather than
+per access.
 Keep the fetcher until completion; call Stop to abandon a pending fetch and dispose
 the handle. There is no fetcher.Cancel method. Do not block the UI reading a large
 attachment into a byte array; stream or copy on an appropriate worker path.

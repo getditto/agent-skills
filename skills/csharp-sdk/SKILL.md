@@ -139,7 +139,8 @@ Attachment fetchers use `Stop()` for cancellation. See [lifetimes.md](references
 
 Read [anti-patterns.md](references/anti-patterns.md) for wrong/right forms.
 
-- AnyCPU + Prefer32Bit on .NET Framework: `BadImageFormatException`; use x64.
+- AnyCPU + Prefer32Bit on .NET Framework (or any non-x64 Windows target): a build error /
+  `DittoException` naming win-x64 on 5.2.0+, `BadImageFormatException` before; use x64.
 - Missing native payload (`DllNotFoundException`): Ditto must be on the startup project.
 - Anonymous objects passed to `ExecuteAsync` do not compile: use `Dictionary<string, object>`.
 - A view model holding `DittoQueryResultItem`s reads disposed memory: copy DTOs first.

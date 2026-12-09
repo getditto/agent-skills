@@ -23,7 +23,7 @@ and [installation](https://docs.ditto.live/sdk/latest/install-guides/c-sharp).
 | .Result / .Wait on a UI thread | Await the operation and dispatch UI updates; blocking risks deadlock |
 | Full document rewrite when toggling done | UPDATE only done; avoid overwriting concurrent field changes |
 | Direct callback mutation of ObservableCollection | Marshal the snapshot to the framework dispatcher |
-| net48 AnyCPU preferring 32-bit | x64/Prefer32Bit=false; prevents BadImageFormatException |
+| net48 AnyCPU preferring 32-bit | x64/Prefer32Bit=false; 5.2.0+ fails the build or `OpenAsync` with a win-x64 error, earlier releases throw BadImageFormatException |
 | Modern syntax (records, `new()`, `using var`, nullable annotations) pasted into the C# 7.3 WinForms starter | Follow its `Common/` code: classes, `using (...)` blocks; otherwise language-version errors |
 | Ditto only on a referenced Framework library | Install on startup .exe too; prevents missing native DLL |
 | Uno default WebAssembly target | Select supported native targets explicitly; Ditto has no wasm runtime |

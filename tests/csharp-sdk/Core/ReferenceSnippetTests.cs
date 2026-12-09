@@ -417,15 +417,20 @@ public class ReferenceSnippetTests
         var uniqueStagingPath = Path.Combine(peer.DirectoryPath, "staging-" + Guid.NewGuid());
         var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         void Report(Exception error) => done.TrySetException(error);
+        // Strict mode (the v4 default) is the case the typed COLLECTION form exists for.
+        using (await ditto.Store.ExecuteAsync("ALTER SYSTEM SET DQL_STRICT_MODE = true")) { }
         // snippet:start csharp-attachments
         using (var attachment = await ditto.Store.NewAttachmentAsync(filePath,
             new Dictionary<string, string> { ["name"] = "photo.jpg" })) // metadata values are strings
-        using (await ditto.Store.ExecuteAsync("INSERT INTO photos DOCUMENTS (:photo)",
+        // Declare the ATTACHMENT type: required under DQL_STRICT_MODE = true.
+        using (await ditto.Store.ExecuteAsync(
+            "INSERT INTO COLLECTION photos (image ATTACHMENT) DOCUMENTS (:photo)",
             new() { ["photo"] = new Dictionary<string, object> {
                 ["_id"] = "p1", ["image"] = attachment } })) { }
 
         Dictionary<string, object> token;
-        using (var result = await ditto.Store.ExecuteAsync("SELECT * FROM photos WHERE _id = :id",
+        using (var result = await ditto.Store.ExecuteAsync(
+            "SELECT * FROM COLLECTION photos (image ATTACHMENT) WHERE _id = :id",
             new() { ["id"] = "p1" }))
             token = (Dictionary<string, object>)result.Items[0].Value["image"];
 
