@@ -43,6 +43,9 @@ tests/                         # Per-skill test harnesses
 ├── kotlin-sdk/                # kotlin-sdk: Gradle fixtures — JVM (5.x) and Android (4.14.x)
 │   ├── minimal-app/  android-app/
 │   └── README.md
+├── flutter-sdk/               # flutter-sdk: pins (versions.json, .fvmrc) and Flutter fixtures
+│   ├── minimal_app/  v4_app/  scripts/
+│   └── README.md
 ├── csharp-sdk/                # csharp-sdk: xUnit suite against 4.14.7–5.2.0 + generated starters
 │   ├── Core/  LegacyStarter/  LegacyStarterTests/  MinimalApp/  LegacySmoke/  scripts/
 │   └── README.md
@@ -73,6 +76,9 @@ plugins/                       # Claude Code plugin wrappers (thin)
 ├── ditto-kotlin/
 │   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
 │   └── skills/kotlin-sdk -> ../../../skills/kotlin-sdk
+├── ditto-flutter/
+│   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
+│   └── skills/{flutter-sdk,native-app-config} -> ../../../skills/<name>
 ├── ditto-dotnet/
 │   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
 │   └── skills/csharp-sdk -> ../../../skills/csharp-sdk
@@ -125,12 +131,12 @@ under `plugins/<plugin>/` containing `.claude-plugin/plugin.json` plus a real
 — if it ships agents — an `agents` symlink pointing at that plugin's namespaced
 subdirectory under `agents/`. Skill content is never duplicated in the wrapper.
 
-The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-dotnet`, `ditto-rust`) also have generated portable/Codex/Cursor
+The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-flutter`, `ditto-dotnet`, `ditto-rust`) also have generated portable/Codex/Cursor
 metadata and a Gemini extension manifest. Run
 `python3 scripts/package-sdk-plugin.py --plugin <name> --sync-manifests` after changing
 a plugin's canonical Claude manifest; `--check` is enforced in CI. Release packages materialize scoped symlinks into real
 files in ignored build outputs or CI artifacts. See `docs/install-swift.md`, `docs/install-kotlin.md`,
-`docs/install-csharp.md` and `docs/install-rust.md` for all installation surfaces.
+`docs/install-flutter.md`, `docs/install-csharp.md` and `docs/install-rust.md` for all installation surfaces.
 
 **Agents must be linked as a directory, not as individual files.** Claude Code
 follows a symlinked *directory* but not a symlinked *file*: an
@@ -156,10 +162,13 @@ rubric finding IDs in `skills/data-modeling/references/workflow.md` (see
 `tests/kotlin-sdk` (and `tests/rust-sdk`) compile and run each skill's `examples/minimal-app.md` program
 against the supported SDK versions; the published program is generated from the
 fixture by `scripts/sync-snippets.py`, and `--check` fails when it drifts.
-`tests/csharp-sdk` runs an xUnit suite against Ditto 4.14.7, 5.0.4, 5.1.0 and 5.2.0,
-including the shared starter code and every ```csharp block in the skill's references
-(`tests/csharp-sdk/scripts/verify-snippets.py` fails on drift), and builds the generated
-starters. The `data-streams` concept skill has no
+`tests/flutter-sdk` does the same for `flutter-sdk` with Flutter fixtures pinned in
+`versions.json` (`minimal_app` for 5.0.4, 5.1.0 and 5.2.0, `v4_app` for 4.14.7), and also
+formats and analyzes every hand-written Dart fence in the skill (see
+`tests/flutter-sdk/README.md`). `tests/csharp-sdk` runs an xUnit suite against Ditto
+4.14.7, 5.0.4, 5.1.0 and 5.2.0, including the shared starter code and every ```csharp block
+in the skill's references (`tests/csharp-sdk/scripts/verify-snippets.py` fails on drift),
+and builds the generated starters. The `data-streams` concept skill has no
 harness of its own: its executed claims come from the two-peer Data Streams tests in
 both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows:
 
@@ -173,9 +182,15 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 - `.github/workflows/kotlin-skill-tests.yml` — Ubuntu run of the Kotlin JVM fixture
   against 5.0.3, 5.1.0 and 5.2.0, including the two-peer Data Streams tests; the
   Android (4.14.x) leg is manual.
-- `.github/workflows/csharp-skill-tests.yml` — Windows/Linux/macOS matrix of the .NET SDK
-  suite against 4.14.7–5.2.0, generated desktop starters, the net48 native smoke and
-  MAUI builds.
+- `.github/workflows/flutter-skill-tests.yml` — Linux-only run of the Flutter fixtures
+  (5.0.4, 5.1.0, 5.2.0 and the 4.14.7 `v4_app`), plus the Dart fence analysis and a
+  rebuild of the minimal app from the skill's Markdown. Platform coverage beyond Linux
+  is owned by the ditto_live SDK's own test matrix; the multi-platform legs were
+  removed on 2026-12-10 (the historical results are in tests/flutter-sdk/README.md).
+- `.github/workflows/csharp-skill-tests.yml` — Linux-only run of the .NET SDK suite
+  against 4.14.7–5.2.0, including .NET 8 compatibility and the published minimal
+  program. The Windows/macOS desktop, net48 and MAUI legs were removed on 2026-12-10
+  for the same reason.
 - `.github/workflows/rust-skill-tests.yml` — Ubuntu run of the Rust fixture against 5.0.4,
   5.1.0 and 5.2.0 (minimal app, behavior probes, Tokio patterns, every published Rust
   sample, `clippy -D warnings`), plus the 4.14.7 fixture.
@@ -183,12 +198,12 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 Local harness config lives in the repo-root `.env` (gitignored; copy
 `.env-sample`). Both runners auto-load it via `tests/lib/load-env.mjs`;
 environment variables (and CI secrets) always take precedence. Keys:
-`DITTO_OFFLINE_LICENSE` (tests/dql, tests/swift-sdk, tests/kotlin-sdk, tests/csharp-sdk
-and tests/rust-sdk, required),
+`DITTO_OFFLINE_LICENSE` (tests/dql, tests/swift-sdk, tests/kotlin-sdk, tests/flutter-sdk,
+tests/csharp-sdk and tests/rust-sdk, required),
 `DITTO_DATABASE_ID` (optional), `DITTO_URL` + `DITTO_TOKEN` (tests/swift-sdk,
 optional — enables the server-authentication leg), `DM_MODEL_CMD`
-(tests/data-modeling, required). `tests/swift-sdk/scripts/*.sh` read the same
-`.env` with their own shell parser.
+(tests/data-modeling, required). `tests/swift-sdk/scripts/*.sh` and
+`tests/flutter-sdk/scripts/*` read the same `.env` with their own parsers.
 Overview for contributors: `testing-readme.md`.
 
 ## Releases
@@ -283,8 +298,8 @@ at the same remote endpoints with their own MCP config.
   ships JOINs, composite (multi-column) indexes, `RETURNING` on INSERT/UPDATE,
   and `ADVISE`; the harness also runs `@dittolive/ditto@5.2.0`, including its
   mutation/index fixes and diagnostics.
-- For new Swift/Kotlin/JavaScript apps, resolve the latest stable release through
-  SwiftPM/Maven Central/npm unless the user names a version. 5.2.0 is the skills’
+- For new Swift/Kotlin/JavaScript/Flutter apps, resolve the latest stable release through
+  SwiftPM/Maven Central/npm/pub.dev unless the user names a version. 5.2.0 is the skills’
   knowledge baseline, not a fixed recommendation; keep exact pins in test fixtures for
   reproducibility.
 
