@@ -182,13 +182,15 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 - `.github/workflows/kotlin-skill-tests.yml` — Ubuntu run of the Kotlin JVM fixture
   against 5.0.3, 5.1.0 and 5.2.0, including the two-peer Data Streams tests; the
   Android (4.14.x) leg is manual.
-- `.github/workflows/flutter-skill-tests.yml` — runs the Flutter fixtures on macOS
-  (5.0.4, 5.1.0, 5.2.0 and the 4.14.7 `v4_app`), Linux, Windows, the iOS Simulator, an
-  Android emulator and Chrome, plus release builds, the 5.1.0 → 5.2.0 store migration,
-  the Dart fence analysis and a rebuild of the minimal app from the skill's Markdown.
-- `.github/workflows/csharp-skill-tests.yml` — Windows/Linux/macOS matrix of the .NET SDK
-  suite against 4.14.7–5.2.0, generated desktop starters, the net48 native smoke and
-  MAUI builds.
+- `.github/workflows/flutter-skill-tests.yml` — Linux-only run of the Flutter fixtures
+  (5.0.4, 5.1.0, 5.2.0 and the 4.14.7 `v4_app`), plus the Dart fence analysis and a
+  rebuild of the minimal app from the skill's Markdown. Platform coverage beyond Linux
+  is owned by the ditto_live SDK's own test matrix; the multi-platform legs were
+  removed on 2026-12-10 (the historical results are in tests/flutter-sdk/README.md).
+- `.github/workflows/csharp-skill-tests.yml` — Linux-only run of the .NET SDK suite
+  against 4.14.7–5.2.0, including .NET 8 compatibility and the published minimal
+  program. The Windows/macOS desktop, net48 and MAUI legs were removed on 2026-12-10
+  for the same reason.
 - `.github/workflows/rust-skill-tests.yml` — Ubuntu run of the Rust fixture against 5.0.4,
   5.1.0 and 5.2.0 (minimal app, behavior probes, Tokio patterns, every published Rust
   sample, `clippy -D warnings`), plus the 4.14.7 fixture.

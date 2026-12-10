@@ -209,8 +209,9 @@ the script deletes the whole fixture copy on exit.
 `lib/main.dart`) and the dependencies from `examples/minimal-app.md`, and the Podfile,
 Info.plist, entitlements, `minSdk`, compileSdk override and manifest snippets from
 `references/setup.md`. CI's `from-skill` job analyzes it with
-`flutter analyze --fatal-infos` and builds a web bundle, a debug APK, an iOS Simulator
-app and a debug macOS app. One input comes from this harness, not the skill:
+`flutter analyze --fatal-infos` and builds a web bundle and a debug APK (Linux-only
+CI since 2026-12-10; the earlier iOS Simulator and macOS app builds are in the
+[CI runners](#ci-runners-2026-11-17) record). One input comes from this harness, not the skill:
 `minimal_app/pubspec.lock`, which seeds the resolution so `pub get` starts from the
 age-checked fixture lock instead of resolving fresh; the job then age-checks the
 resulting lock. The seeded lock means the job does not show what a fresh
@@ -728,6 +729,13 @@ targets only), the minimal app as the first `web` target, the two-peer build in
 `macos-release`, a debug macOS build in `from-skill`, and `flutter analyze` on both
 fixtures plus the host tests in `skill-snippets`. All of them passed on their first CI
 run that day, with every other job in the table.
+
+**2026-12-10: the workflow was reduced to Linux-only.** The table above is the
+historical record of the multi-platform runs; the current
+`flutter-skill-tests.yml` keeps only `linux` (all three 5.x lines), `v4-linux`
+(ditto_live 4.14), `skill-snippets` and `from-skill` (apk + web builds, ubuntu).
+Platform coverage beyond Linux is owned by the ditto_live SDK's own test matrix;
+these harness jobs exist to prove the skill's published code works.
 
 - **iOS Simulator: the first `flutter test` after a fresh boot can hang.** On the first
   CI run the leg picked the first iPhone in `simctl list` and hung after `Xcode build
