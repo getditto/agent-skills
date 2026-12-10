@@ -1,0 +1,5 @@
+{
+  "name": "ditto-dotnet",
+  "version": "1.0.0",
+  "description": "Ditto .NET SDK guidance and runnable Console, Windows Forms, MAUI, Uno and Avalonia starters. Native targets, async programming, DQL, observers, deployment and testing, with a tested version matrix maintained alongside the SDK fixtures."
+}

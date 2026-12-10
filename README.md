@@ -20,7 +20,9 @@ customer use.**
 | [data-modeling](skills/data-modeling) (`data-modeling`) | `ditto-data-modeling` | CRDT-aware data modeling: REGISTER/MAP/COUNTER/ATTACHMENT semantics, embed-vs-split decisions, document size budgets, and raw-JSON review. Covers Ditto SDK 4.14.x (LTS) and 5.0.x/5.1.x/5.2.0. |
 | [flutter-sdk](skills/flutter-sdk) (`flutter-sdk`) | `ditto-flutter` | Ditto Flutter SDK (`ditto_live`) for iOS, Android, macOS, Windows, Linux and web: pubspec and platform setup, connecting, authentication, transports, subscriptions, DQL execution, observers with streams and widgets, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
 | [kotlin-sdk](skills/kotlin-sdk) (`kotlin-sdk`) | `ditto-kotlin` | Ditto Kotlin SDK for Android and JVM: Gradle setup, connecting, authentication, transports, subscriptions, DQL execution, observers with coroutines/Flow, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
+| [rust-sdk](skills/rust-sdk) (`rust-sdk`) | `ditto-rust` | Ditto Rust SDK (`dittolive-ditto`) for Linux and macOS: Cargo, toolchain and linking, `DittoConfig`/`Ditto::open`, DQL execution, observers bridged into Tokio, transactions, attachments, presence, support bundles, panics and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
 | [swift-sdk](skills/swift-sdk) (`swift-sdk`) | `ditto-swift` | Ditto Swift SDK for iOS, iPadOS, macOS (AppKit) and Mac Catalyst: `DittoConfig`/`Ditto.open`, sync and subscriptions, DQL execution, store observers and `DittoDiffer`, attachments, presence, Swift 6 concurrency and object lifetimes. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
+| [csharp-sdk](skills/csharp-sdk) | `ditto-dotnet` | Ditto .NET SDK: Console, net48/modern WinForms, MAUI, Uno and Avalonia native starters; async observers, typed mapping, UI dispatch, native deployment and real SDK tests. Excludes WebAssembly. |
 
 ## JavaScript and mobile app skills
 
@@ -103,11 +105,33 @@ Linux and web: pubspec and platform permission setup (shared with the
 **[Install Ditto Flutter in your agent](docs/install-flutter.md)** — the same hosts as
 Swift; standalone packages are generated with `--plugin ditto-flutter`.
 
+## .NET SDK getting started
+
+The .NET SDK skill includes five self-contained `dotnet new` templates and a generator
+that resolves the current stable compatible Ditto package. It covers legacy C# 7.3
+and modern async/record idioms, with explicit native target limits.
+
+**[Install the Ditto .NET SDK skill in your agent](docs/install-csharp.md)** and follow the
+[framework quick starts](skills/csharp-sdk/references/project-generation.md).
+[Verification](tests/csharp-sdk/README.md) distinguishes real runtime results from
+platform build gates and device checks still to run.
+
+## Rust getting started
+
+The Rust skill covers `dittolive-ditto` 4.14.x and 5.x on Linux and macOS: the toolchain
+pin and Linux link flag every build needs, Tokio integration patterns (observer →
+channel bridges with back-pressure, cancel-on-drop guards), lifetimes, panics and
+support bundles. Its fixture and behavior probes run in CI against 5.0.4, 5.1.0 and 5.2.0.
+
+**[Install Ditto Rust in your agent](docs/install-rust.md)** — the same hosts as Swift;
+standalone packages are generated with `--plugin ditto-rust`.
+
 ## Installation by tool
 
 For the SDK skills, use the host-specific guides ([Swift](docs/install-swift.md),
-[Kotlin](docs/install-kotlin.md), [Flutter](docs/install-flutter.md)) for local/PR packages, activation, updates and
-removal. Existing concept skills retain the routes below.
+[Kotlin](docs/install-kotlin.md), [Flutter](docs/install-flutter.md),
+[.NET SDK](docs/install-csharp.md), [Rust](docs/install-rust.md)) for local/PR packages,
+activation, updates and removal. Existing concept skills retain the routes below.
 
 ### Claude Code
 
@@ -125,7 +149,9 @@ you want:
 /plugin install ditto-data-streams   # data-streams skill
 /plugin install ditto-flutter        # flutter-sdk skill (+ native-app-config)
 /plugin install ditto-kotlin         # kotlin-sdk skill
+/plugin install ditto-rust           # rust-sdk skill
 /plugin install ditto-swift          # swift-sdk skill
+/plugin install ditto-dotnet         # csharp-sdk skill
 ```
 
 `.claude-plugin/marketplace.json` → `plugins/<plugin>/.claude-plugin/plugin.json`

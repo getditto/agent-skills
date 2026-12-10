@@ -247,6 +247,30 @@ Use `handlerWithSignalNext` whenever the handler does real work — decoding a l
 set, writing to another database, driving an animation. It converts *"fire as fast as
 changes arrive"* into *"fire as fast as this app can keep up"*.
 
+### Hand-rolled back-pressure is a signal to switch
+
+If you find yourself writing any of these in an observer callback, you are
+reimplementing what `handlerWithSignalNext` already does:
+
+- **Cancelling in-flight work** to "prevent redundant processing" when a new delivery arrives
+- **Debouncing deliveries** with a timer or `Task.sleep`
+- **Dropping deliveries** because a guard flag says the handler is "busy"
+- **Queuing deliveries** into an array to process later
+- **Skipping processing** when "nothing changed" according to a manual diff
+
+All of these are symptoms of using `handler:` when `handlerWithSignalNext` is the
+right tool. The SDK's back-pressure form already coalesces intervening changes into
+one delivery with the latest state, and it won't deliver again until you call
+`signalNext()`. You don't need to build that yourself.
+
+The specific failure mode: cancelling an in-flight task from the observer callback
+kills work that may not be redundant. A task started by user action (e.g. a canvas
+drawing change) and a task started by the observer (e.g. a remote update) are
+different work. Cancelling one from the other conflates them.
+
+The outbound path (user action → Ditto write) keeps its own debounce if needed.
+The inbound path (Ditto → UI) uses `signalNext`. They don't interfere.
+
 **While the handler holds `signalNext`, intervening changes are coalesced.** The next
 callback carries the latest state, not a queue of every intermediate change: three inserts
 made while `signalNext` is held produce one delivery, reporting all three rows.

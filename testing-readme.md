@@ -13,12 +13,15 @@ local environment (`.env`), and what each config key means.
 | [`swift-sdk`](skills/swift-sdk) | [`tests/swift-sdk/`](tests/swift-sdk/) | A SwiftPM fixture whose Ditto version pin is an environment variable: one source tree compiled and run against 4.14.6, 5.0.3, 5.1.0 and 5.2.0, built for macOS / iOS Simulator / iOS device / Mac Catalyst, plus an executed cross-version on-disk upgrade and rollback. Requires macOS and Xcode. | [tests/swift-sdk/README.md](tests/swift-sdk/README.md) |
 | [`kotlin-sdk`](skills/kotlin-sdk) | [`tests/kotlin-sdk/`](tests/kotlin-sdk/) | Gradle fixtures: the JVM minimal app and JUnit tests against 5.0.3, 5.1.0 and 5.2.0 (CI), and an Android app for both version lines run on a device. | [tests/kotlin-sdk/README.md](tests/kotlin-sdk/README.md) |
 | [`flutter-sdk`](skills/flutter-sdk) | [`tests/flutter-sdk/`](tests/flutter-sdk/) | Flutter fixtures pinned in `versions.json` (Flutter, `flutter_lints` and the four `ditto_live` lines 4.14.7, 5.0.4, 5.1.0, 5.2.0). `minimal_app` runs the published minimal app and the behavior probes for 5.0.4, 5.1.0 and 5.2.0 through `scripts/run-fixture.sh` and `scripts/run-probes.sh`; `v4_app` covers 4.14.7. `flutter-skill-tests.yml` runs them in CI on macOS, Linux, Windows, the iOS Simulator, an Android emulator and Chrome, plus release builds and a 5.1.0 → 5.2.0 store migration. | [tests/flutter-sdk/README.md](tests/flutter-sdk/README.md) |
+| [`rust-sdk`](skills/rust-sdk) | [`tests/rust-sdk/`](tests/rust-sdk/) | A Cargo fixture run against 5.0.4, 5.1.0 and 5.2.0 on Linux (CI): the minimal app, behavior probes for threads, drop semantics, back-pressure, panics, cancellation and error kinds, the published Tokio patterns, and every Rust sample in the skill. A 4.14.7 fixture checks the v4 API. | [tests/rust-sdk/README.md](tests/rust-sdk/README.md) |
 | [`data-streams`](skills/data-streams) | both SDK fixtures | Two Ditto peers in one process over a TCP loopback listener with NGN on: `DataStreamsTest.kt` (JVM, 5.0.3/5.1.0/5.2.0) and `DataStreamsTests.swift` (macOS, 5.2.0) prove the lifecycle, reliability and ownership claims. | [skills/data-streams/README.md](skills/data-streams/README.md) |
+| [`csharp-sdk`](skills/csharp-sdk) | [`tests/csharp-sdk/`](tests/csharp-sdk/) | Real NuGet fixtures for 4.14.7/5.0.4/5.1.0/5.2.0; generated native apps, published Console runtime, .NET Framework smoke test, package and source-drift checks. | [tests/csharp-sdk/README.md](tests/csharp-sdk/README.md) |
 
 The Node runners share one config mechanism: the repo-root `.env`, loaded at
 startup via `tests/lib/load-env.mjs`. The Swift fixture is shell-driven and
 parses the same `.env` itself, with the same precedence rules. New harnesses
-should reuse one of the two.
+should preserve these precedence rules. The Python C# runner parses `.env` without
+executing shell code and uses the same environment-first precedence.
 
 ## Configuring your environment (`.env`)
 
@@ -38,6 +41,10 @@ should reuse one of the two.
    ```bash
    DM_MODEL_CMD="opencode run" npm run run   # one-off override of .env
    ```
+
+The C# fixtures require `DITTO_OFFLINE_LICENSE` and accept `DITTO_DATABASE_ID`;
+they intentionally run offline even when cloud credentials are present. Its generated
+apps accept `DITTO_PERSISTENCE_DIRECTORY` for isolated runtime verification.
 
 ## Config keys
 
@@ -84,6 +91,10 @@ precedence per the rule above:
   plus the build-only, snippet-analysis and from-skill jobs that need no license.
 
 The data-modeling harness is run manually (it spends live-model tokens).
+
+The [C# workflow](.github/workflows/csharp-skill-tests.yml) adds Windows/Linux/macOS
+core runs, .NET 8 compatibility, desktop generation/publish checks, a Windows net48
+smoke executable and MAUI target builds. See its harness for explicit skips and device gates.
 
 ## JavaScript / React Native / Expo
 

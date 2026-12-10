@@ -23,6 +23,19 @@ SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 # plugin's primary skill; "skills" lists every skill the wrapper ships (it must match
 # plugins/<name>/skills/ exactly), so sibling skills are packaged together.
 PLUGINS = {
+    "ditto-dotnet": {
+        "skill": "csharp-sdk",
+        "skills": ["csharp-sdk"],
+        "display_name": "Ditto .NET SDK",
+        "short_description": "Build native Ditto Console, WinForms, MAUI, Uno and Avalonia apps.",
+        "homepage": "https://docs.ditto.live/sdk/latest/install-guides/c-sharp",
+        "default_prompt": [
+            "Create a runnable Ditto Windows Forms app targeting .NET Framework 4.8.",
+            "Build a Ditto MAUI task app with correct permission and observer lifetimes.",
+            "Diagnose native loading or async observer failures in this C# app."],
+        "install_doc": "docs/install-csharp.md",
+        "extra_docs": [],
+    },
     "ditto-swift": {
         "skill": "swift-sdk",
         "skills": ["swift-sdk"],
@@ -61,6 +74,19 @@ PLUGINS = {
             "Configure this Flutter app's iOS, Android and macOS projects for Ditto sync.",
             "Diagnose why my Flutter release build cannot sync."],
         "install_doc": "docs/install-flutter.md",
+        "extra_docs": [],
+    },
+    "ditto-rust": {
+        "skill": "rust-sdk",
+        "skills": ["rust-sdk"],
+        "display_name": "Ditto Rust",
+        "short_description": "Build and troubleshoot Ditto Rust apps with Tokio on Linux and macOS.",
+        "homepage": "https://docs.ditto.live/sdk/latest/install-guides/rust",
+        "default_prompt": [
+            "Add Ditto to this Tokio service with an observer feeding an async task.",
+            "Generate a runnable Cargo project that syncs a collection with Ditto.",
+            "Diagnose why my Rust app fails to link or aborts after opening Ditto."],
+        "install_doc": "docs/install-rust.md",
         "extra_docs": [],
     },
 }

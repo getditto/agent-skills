@@ -14,7 +14,7 @@
 > and Android harness projects, whose build files are in
 > [reference-projects.md](reference-projects.md) — prefer copying them to typing from
 > memory. The Android project builds either line
-> (`-PdittoLine=v4|v5`) and pins AGP 9.5.0; its v5 leg was last run on a Pixel 10a
+> (`-PdittoLine=v4|v5`) and pins AGP 9.5.1; its v5 leg was last run on a Pixel 10a
 > (5.2.0, 5.1.0, 5.0.3) with AGP 9.4.1 at `compileSdk 36`.
 
 ## Mandatory rules, in order
