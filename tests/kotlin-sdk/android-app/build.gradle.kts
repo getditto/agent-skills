@@ -45,7 +45,7 @@ val dittoDatabaseId: String = providers.gradleProperty("dittoDatabaseId").orNull
 // AGP embeds an older KGP; select the build-cache security fix explicitly.
 buildscript {
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
         // Security fixes for AGP's build-time dependency graph.
         classpath("com.google.guava:guava:33.8.0-jre")
         classpath("org.apache.commons:commons-lang3:3.22.0")
@@ -58,7 +58,7 @@ buildscript {
 }
 
 plugins {
-    id("com.android.application") version "9.5.1"
+    id("com.android.application") version "9.5.3"
 }
 
 // v5 AARs declare a minimum compileSdk of 36 (the install guide's value); the v4 leg
