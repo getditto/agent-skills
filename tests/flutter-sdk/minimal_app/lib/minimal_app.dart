@@ -2,7 +2,6 @@
 import 'dart:async';
 
 import 'package:ditto_live/ditto_live.dart';
-import 'package:flutter/foundation.dart';
 
 /// Opens Ditto, observes a query, writes and reads back one document, then
 /// closes everything. Returns the transcript; [onLine] sees each line as it
@@ -33,17 +32,9 @@ Future<List<String>> runMinimalApp({
   try {
     ditto.setOfflineOnlyLicenseToken(license);
 
-    // Offline demo: no peer-to-peer radios. Set each transport; on 5.0.x,
-    // setAllPeerToPeerEnabled(false) leaves AWDL and Wi-Fi Aware on. Web has
-    // none to turn off.
-    if (!kIsWeb) {
-      ditto.updateTransportConfig((config) {
-        config.peerToPeer.bluetoothLE.isEnabled = false;
-        config.peerToPeer.lan.isEnabled = false;
-        config.peerToPeer.awdl.isEnabled = false;
-        config.peerToPeer.wifiAware.isEnabled = false;
-      });
-    }
+    // Keep the SDK defaults: every peer-to-peer transport supported by this
+    // native platform is enabled. Offline-only licensing does not disable mesh
+    // sync. Flutter Web has no peer-to-peer transports.
     ditto.sync.start();
 
     subscription = ditto.sync.registerSubscription('SELECT * FROM cars');

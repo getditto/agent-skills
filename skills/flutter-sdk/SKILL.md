@@ -69,15 +69,8 @@ store; no file-path attachments or `exportLogs`.
 await Ditto.init(); // required on 5.0.x; memoized
 final ditto = await Ditto.open(const DittoConfig());
 ditto.setOfflineOnlyLicenseToken('REPLACE_ME_WITH_YOUR_LICENSE');
-if (!kIsWeb) {
-  // P2P is on by default on native; web has none.
-  ditto.updateTransportConfig((config) {
-    config.peerToPeer.bluetoothLE.isEnabled = false;
-    config.peerToPeer.lan.isEnabled = false;
-    config.peerToPeer.awdl.isEnabled = false;
-    config.peerToPeer.wifiAware.isEnabled = false;
-  });
-}
+// Keep the SDK defaults: every P2P transport supported by this native platform
+// is enabled. Offline-only licensing does not disable mesh sync; web has no P2P.
 ditto.sync.start();
 
 final subscription = ditto.sync.registerSubscription('SELECT * FROM cars');

@@ -420,7 +420,8 @@ harness (see Finding 1):
 - **5.0.x `setAllPeerToPeerEnabled(false)` / `withAllPeerToPeerEnabled(false)` leave
   AWDL and Wi-Fi Aware on** (source: `lib/src/transport_config.dart` in 5.0.4 assigns
   `true` to both instead of the argument; 5.1.0 assigns the argument). Not executed
-  here. The harness and the minimal app turn each transport off one by one instead.
+  here. The harness's isolated probes turn each transport off one by one instead; the
+  minimal apps keep the SDK's platform-supported peer-to-peer transports enabled.
 - **Under `flutter build web --wasm` (dart2wasm), every query result after the first
   is the first one again** (5.1.0, 5.2.0; release; Chrome 157 headless;
   `web-probe.py` `web_wasm_build`). Ditto initializes and opens, but a second

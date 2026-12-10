@@ -25,6 +25,7 @@ import unittest
 from unittest.mock import patch
 
 HARNESS = Path(__file__).resolve().parents[1]
+ROOT = HARNESS.parents[1]
 sys.dont_write_bytecode = True
 SPEC = importlib.util.spec_from_file_location("use_version", HARNESS / "scripts/use-version.py")
 USE_VERSION = importlib.util.module_from_spec(SPEC)
@@ -48,6 +49,28 @@ class Pins(unittest.TestCase):
             with self.subTest(fixture=pubspec.parent.name):
                 pins = re.findall(r"^  flutter_lints:[ \t]*(\S+)[ \t]*$", pubspec.read_text(), re.M)
                 self.assertEqual(pins, [pin], f"{pubspec}: flutter_lints must be exactly {pin} (versions.json)")
+
+
+class MinimalApps(unittest.TestCase):
+    def test_peer_to_peer_transports_are_not_disabled_by_default(self):
+        sources = {
+            "v5 fixture": HARNESS / "minimal_app/lib/minimal_app.dart",
+            "v4 fixture": HARNESS / "v4_app/lib/v4_app.dart",
+            "quick start": ROOT / "skills/flutter-sdk/SKILL.md",
+        }
+        for name, path in sources.items():
+            with self.subTest(source=name):
+                text = path.read_text()
+                if name == "quick start":
+                    text = text.split("## Minimum viable app", 1)[1].split(
+                        "## Concurrency and threading model", 1
+                    )[0]
+                self.assertNotRegex(
+                    text,
+                    r"config\.peerToPeer\.[A-Za-z]+\.isEnabled\s*=\s*false",
+                )
+                self.assertNotIn("setAllPeerToPeerEnabled(false)", text)
+                self.assertNotIn("withAllPeerToPeerEnabled(false)", text)
 
 
 class UseVersion(unittest.TestCase):

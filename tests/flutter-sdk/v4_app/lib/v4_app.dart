@@ -34,16 +34,11 @@ Future<List<String>> runV4App({
   required String persistenceDirectory,
 }) async {
   final lines = <String>[];
+  // Keep the SDK default: every peer-to-peer transport supported by the
+  // platform is enabled, including with an offline-only license.
   final ditto = await openV4Ditto(
     license: license,
     persistenceDirectory: persistenceDirectory,
-    // Offline fixture: no peer-to-peer radios before sync starts.
-    transports: (config) {
-      config.peerToPeer.bluetoothLE.isEnabled = false;
-      config.peerToPeer.lan.isEnabled = false;
-      config.peerToPeer.awdl.isEnabled = false;
-      config.peerToPeer.wifiAware.isEnabled = false;
-    },
   );
   try {
     await ditto.store.execute(
