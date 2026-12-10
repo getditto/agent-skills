@@ -10,6 +10,9 @@ An interface is not assignable to every SDK argument map: pass `{ task: { ...tas
 so TypeScript sees the document's fields. Check untrusted synchronized values at runtime.
 Choose string UUID IDs explicitly; a generated DQL ID need not match your string decoder.
 Large integers can be `bigint`; `JSON.stringify` is not a universal Ditto serializer.
+On 5.3+, use `await result.close()` after extracting values, or close individual items when
+needed; see [lifetimes](lifetimes.md). Numerically equal integers/floats now share GROUP BY
+and DISTINCT groups in 5.3, so mixed numeric data can produce fewer groups or counts.
 
 ## CAP-09 Transactions
 

@@ -109,6 +109,8 @@ const databaseID = process.env.DITTO_DATABASE_ID || '00000000-1111-2222-3333-444
 const sdk = await loadSdk(version);
 await sdk.init();
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), `ditto-functions-${version}-`));
+// The RC's native async queries do not keep Node's event loop alive by themselves.
+const keepAlive = version === '5.3.0-rc.5' ? setInterval(() => {}, 1000) : null;
 let ditto;
 let failed = 0;
 try {
@@ -150,6 +152,7 @@ try {
     }
   }
 } finally {
+  clearInterval(keepAlive);
   await ditto?.close();
   fs.rmSync(directory, { recursive: true, force: true });
 }

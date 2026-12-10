@@ -1,6 +1,7 @@
 #if !DITTO_V4
 using System.Reflection;
 using DittoSDK;
+using DittoSDK.Exceptions;
 using DittoSDK.Logging;
 using Xunit;
 
@@ -15,6 +16,28 @@ public class ApiSurfaceTests
         Assert.DoesNotContain(typeof(Ditto).GetMembers(BindingFlags.Public | BindingFlags.Instance),
             member => member.Name.Contains("Stream", StringComparison.OrdinalIgnoreCase));
     }
+
+    [Fact]
+    public void PublicPackageDoesNotExposeEncryptionAtRest()
+    {
+        var members = typeof(DittoConfig).GetMembers(BindingFlags.Public | BindingFlags.Instance);
+        Assert.DoesNotContain(members, member =>
+            member.Name.Contains("Encryption", StringComparison.OrdinalIgnoreCase) ||
+            member.Name.Contains("Passphrase", StringComparison.OrdinalIgnoreCase));
+    }
+
+#if DITTO_53
+    [Fact]
+    public void LoginErrorsExposeClassificationAndRawClientInfo()
+    {
+        Assert.Equal(typeof(DittoAuthenticationFailureCode?),
+            typeof(DittoAuthenticationException).GetProperty("FailureCode")?.PropertyType);
+        Assert.Equal(typeof(string),
+            typeof(DittoAuthenticationException).GetProperty("ClientInfoJson")?.PropertyType);
+        Assert.Equal(new[] { "CredentialsRejected", "RetryableOrUnknown" },
+            Enum.GetNames<DittoAuthenticationFailureCode>());
+    }
+#endif
 
     [Fact]
     public async Task DiagnosticsAndLocalCommitHaveDocumentedShapes()

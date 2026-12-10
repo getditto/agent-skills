@@ -14,7 +14,7 @@
 - [Schema Changes](#schema-changes)
 
 Topic index: [best-practices.md](../best-practices.md). Covers Ditto SDK 4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0; version-specific notes remain inline. Read only the topic needed.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-specific notes remain inline. Read only the topic needed.
 
 For movies/reviews examples, see the [schema](schema.md) only when adapting those examples; other examples define their own fields.
 
@@ -56,7 +56,7 @@ EXPLAIN SELECT * FROM tasks WHERE assignee = 'alice'
 
 **1. Create Indexes for Frequently Queried Fields**
 
-`CREATE INDEX` is user-facing DQL on all three supported SDK versions. Prioritize:
+`CREATE INDEX` is user-facing DQL on all five supported SDK versions. Prioritize:
 - Fields used in WHERE clauses
 - Fields used in ORDER BY
 - High cardinality fields (many unique values)

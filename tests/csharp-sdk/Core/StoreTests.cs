@@ -17,7 +17,15 @@ public class StoreTests
     {
         var expected = Environment.GetEnvironmentVariable("DITTO_CSHARP_VERSION");
         Assert.False(string.IsNullOrEmpty(expected));
-        Assert.Contains(expected!, Ditto.Version);
+        if (expected!.Contains('-'))
+        {
+            // Native Ditto.Version omits a managed package's prerelease suffix.
+            Assert.StartsWith(expected.Split('-')[0], Ditto.Version);
+        }
+        else
+        {
+            Assert.Contains(expected, Ditto.Version);
+        }
     }
 
     [Fact]
@@ -150,6 +158,37 @@ public class StoreTests
         using var empty = await peer.Db.Store.ExecuteAsync("SELECT * FROM samples");
         Assert.Empty(empty.Items);
     }
+
+#if DITTO_53
+    [Fact]
+    public async Task ExecuteAsyncYieldsWhileAWritingTransactionIsOpen()
+    {
+        using var peer = await Peer.Open();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var transaction = peer.Db.Store.TransactionAsync(async _ =>
+        {
+            started.TrySetResult();
+            await release.Task;
+        });
+        await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+
+        // A thread-pool caller models a UI caller without risking a hung test host: if the
+        // invocation itself blocks, WaitAsync times out and finally releases the transaction.
+        var invocation = Task.Run<Task<DittoSDK.Store.DittoQueryResult>>(() =>
+            peer.Db.Store.ExecuteAsync("INSERT INTO samples DOCUMENTS ({'_id': 'nonblocking'})"));
+        Task<DittoSDK.Store.DittoQueryResult> pending;
+        try
+        {
+            pending = await invocation.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.False(pending.IsCompleted); // the write transaction is still holding its lock
+        }
+        finally { release.TrySetResult(); }
+        await transaction.WaitAsync(TimeSpan.FromSeconds(10));
+        using var result = await pending.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Single(result.MutatedDocumentIds);
+    }
+#endif
 
 #if !DITTO_V4
 #if DITTO_50

@@ -5,6 +5,7 @@ import { createRuntime } from './runtime';
 import { DittoProvider, useDitto, useDittoQuery } from './DittoProvider';
 import { decodeTask, saveTask, setTaskDone, deleteTask, TASK_QUERY, type Task } from './tasks';
 import { requestMeshPermissions } from './permissions';
+import { runRc5NativeProbe } from './rc5-probe';
 import config from '../config.local.json';
 const runtime = createRuntime({databaseID: config.databaseID, persistenceDirectory: 'ditto-ios-probe', connection: {mode:'smallPeersOnly', offlineLicense:config.offlineLicense}, onAuthError: () => {}});
 async function report(message: string) {
@@ -33,6 +34,7 @@ function Probe() {
       const permissions=await requestMeshPermissions();
       if(!permissions.granted)throw new Error('iOS permission adapter rejected');
       await log('PASS permission adapter and provider startup');
+      await runRc5NativeProbe(log);
       await waitFor(()=>true);
       const persistent='ios-probe-persist';
       if(state.current.rows.some(x=>x._id===persistent)){

@@ -1,12 +1,12 @@
 ---
 name: sync-subscriptions
 description: >
-  Designs and debugs Ditto sync subscriptions (registerSubscription): which SELECT
-  queries a subscription accepts, why documents are missing on a peer, receive-side
-  filtering, multihop relay coverage, flooding, persistence and cancellation. Covers
-  SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0. Use when data written on one device never
-  arrives on another, a subscription query is rejected, or a relay forwards less than
-  expected. Language-agnostic; API syntax belongs to the Ditto SDK skill.
+  Designs and debugs Ditto sync subscriptions (registerSubscription): SELECT query
+  rules, receive-side filtering, multihop relay coverage, flooding, persistence,
+  cancellation, and 5.3 subscription priority (High/Normal/Low/Bulk) with per-priority
+  monitoring. Covers SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. Use for missing
+  documents, rejected subscription queries, starvation or relay coverage.
+  Language-agnostic; API syntax belongs to the SDK skills.
 allowed-tools: Read, Grep, Glob, Edit, Write
 ---
 
@@ -17,10 +17,12 @@ matching documents into the local store; a store query/observer reads that store
 Production apps typically need both. This skill owns subscription semantics, not
 per-language `registerSubscription` spelling or local DQL query syntax.
 
-Supports **Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0**. Confirm the target version before
-using version-sensitive clauses.
+Supports **Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0**. Confirm the target
+version before using version-sensitive clauses.
 
-For 5.2.0 diagnostics and document-size enforcement during replication, read
+For 5.3.0 subscription priority and `documents.per_priority_status` monitoring, read
+[priority.md](references/priority.md). For 5.2.0 diagnostics and document-size enforcement
+during replication, read
 [how-subscriptions-work.md](references/how-subscriptions-work.md#sdk-520-diagnostics-and-behavior).
 
 ## When this skill applies
@@ -29,6 +31,7 @@ For 5.2.0 diagnostics and document-size enforcement during replication, read
 - "`registerSubscription` throws `Unsupported feature: …`."
 - "A relay device forwards only some of the documents."
 - "After a restart, new documents stop arriving."
+- "Urgent changes wait behind a catalog sync" or "low-priority data is starving."
 - Choosing between a subscription and a local query/observer, or narrowing what syncs.
 
 ## Start with the task
@@ -40,6 +43,7 @@ If those skills are unavailable, use the official links below.
 | Task | Read |
 |---|---|
 | Lifecycle, deltas, dedup/refcounting, cancellation, attachment behavior | [how-subscriptions-work.md](references/how-subscriptions-work.md) |
+| Priority selection, overlap, starvation or per-priority progress (5.3+) | [priority.md](references/priority.md) |
 | A rejected query or exact version-specific restrictions/errors | [query-limitations.md](references/query-limitations.md) |
 | Missing data across a relay, pairwise sessions or flooding | [mesh-and-flooding.md](references/mesh-and-flooding.md) |
 | Work through a topology | [mesh-scenarios.md](examples/mesh-scenarios.md), matching scenario only |
@@ -75,6 +79,15 @@ Exact error strings and the reasons for the restrictions are in
 - Handle teardown is SDK-specific. In C++ and Rust, dropping a handle does not cancel
   its subscription: call `cancel()`. Check the language SDK guidance for ownership.
 
+## Priority (5.3+)
+
+Each receiver can request `High`, `Normal` (the default), `Low`, or `Bulk` when registering.
+Senders use the receiver's priorities to favor urgent document changes when bandwidth is
+constrained. This is a preference, not a delivery-order guarantee; attachments are not
+prioritized, and sustained urgent traffic can starve lower levels. Cancel and re-register
+to change a subscription's priority. Read [priority.md](references/priority.md) before
+recommending priorities or interpreting `system:data_sync_info` progress.
+
 ## Trace every hop for missing data
 
 Default sync sessions are pairwise (5.1's opt-in multicast beta is a separate mode).
@@ -107,5 +120,6 @@ cloud connectivity alone does not establish complete data coverage.
 
 - [Syncing Data](https://docs.ditto.live/key-concepts/syncing-data): concepts.
 - [Managing Subscriptions](https://docs.ditto.live/sdk/latest/sync/syncing-data): SDK calls.
+- [Subscription Priority (5.3 RC draft)](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority): 5.3+ scheduling and monitoring.
 - [Sync Handling](https://docs.ditto.live/best-practices/sync-handling): operations.
 - [Stateful Subscription Performance](https://docs.ditto.live/stateful-subscriptions): LIMIT/ORDER BY costs.

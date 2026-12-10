@@ -7,13 +7,15 @@
 - [5.0.x](#50x)
 - [5.1.x](#51x)
 - [5.2.x](#52x)
+- [5.3.x](#53x)
 - [All lines](#all-lines)
 - [Cross-version reference](#cross-version-reference)
 - [CAP-19 v4 to v5 migration, API and on-disk store](#cap-19-v4-to-v5-migration-api-and-on-disk-store)
 
-**This file owns version differences through SDK 5.2.0.** Covered release baselines:
-**4.14.6**, **5.0.3**, **5.1.0**, **5.2.0**. Historical tables retain their original
-execution evidence; the 5.2.0 section describes the new API and behavior.
+**This file owns version differences through SDK 5.2.0 plus the 5.3.0-rc.5 release
+candidate** (baselines **4.14.6**, **5.0.3**, **5.1.0**, **5.2.0**, **5.3.0-rc.5**).
+Historical tables keep their original execution evidence; [sdk-5.2.md](sdk-5.2.md)
+and [sdk-5.3.md](sdk-5.3.md) own the new APIs.
 
 ---
 
@@ -21,22 +23,23 @@ execution evidence; the 5.2.0 section describes the new API and behavior.
 
 Read the pin before writing any Ditto code:
 
-- **Xcode project:** the `DittoSwiftPackage` entry in the project's
-  `project.xcworkspace/xcshareddata/swiftpm/Package.resolved`, or *Package Dependencies*
-  in the project navigator.
-- **SwiftPM package:** the `.package(url: "https://github.com/getditto/DittoSwiftPackage", …)`
-  requirement in `Package.swift`, and the resolved version in `Package.resolved`.
-- **At runtime:** `Ditto.version` returns the linked SDK version string.
+- **Xcode project:** `DittoSwiftPackage` in
+  `project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (or *Package Dependencies*).
+- **SwiftPM package:** the `.package(url: …)` requirement in `Package.swift` and
+  `Package.resolved`.
+- **At runtime:** `Ditto.version`.
 
 For new apps/POCs, resolve the latest stable SwiftPM release; **5.2.0 is the latest
-known baseline**, not a permanent recommendation. Preserve existing pins. See
-[setup.md](setup.md) for version selection and [sdk-5.2.md](sdk-5.2.md) for new APIs.
+known stable baseline** and **5.3.0-rc.5 is a release candidate**, not permanent
+recommendations. Preserve existing pins. See [setup.md](setup.md),
+[sdk-5.2.md](sdk-5.2.md) and [sdk-5.3.md](sdk-5.3.md).
 
 | Line | Status | What to check first |
 |---|---|---|
 | [4.14.x](#414x) | LTS. Pin **4.14.6**. | `disableSyncWithV3()` before mutating DQL; no `Sendable` conformances |
 | [5.0.x](#50x) | Supported. Pin **5.0.3**. | `deliverOn:` is ignored — hop explicitly in observer handlers |
-| [5.2.0](#52x) | Latest known baseline; resolve latest stable for new apps. | Encryption, deleteStore, startup parameters; Data Streams preview |
+| [5.2.x](#52x) | Latest known stable baseline; resolve latest stable for new apps. | Encryption, deleteStore, startup parameters; Data Streams preview |
+| [5.3.x](#53x) | Release candidate **5.3.0-rc.5**; may change before 5.3.0 final. | Subscription priorities, nonblocking `execute`/`login`, classified login errors |
 | [5.1.x](#51x) | Historical baseline **5.1.0**. | `arm64` only; 5 MiB per-document limit |
 
 ---
@@ -109,8 +112,8 @@ Compiling v5-shaped code against 4.14.x in Swift 6 language mode fails with
 - For historical reproduction, pin `4.14.6`; new apps resolve the latest stable SwiftPM release.
 - Open with `Ditto.open(config:)`, call `disableSyncWithV3()`, then `sync.start()`.
 - `@preconcurrency import DittoSwift` in Swift 6 language mode.
-- Hop to the main actor inside observer handlers instead of relying on `deliverOn:`, so
-  the same code is correct after upgrading to 5.0.x — see [observers.md](observers.md).
+- Hop to the main actor inside observer handlers instead of relying on `deliverOn:`
+  ([observers.md](observers.md)).
 - tvOS apps stay on 4.14.x; no v5 line supports tvOS.
 
 ---
@@ -149,7 +152,8 @@ handlers run on an SDK queue. Handler code that passes `deliverOn: .main` and th
 touches main-actor state is correct on 4.14.x and 5.1.x and fails on 5.0.x.
 
 **Write code that does not depend on it:** hop explicitly inside the handler, and the
-same source is correct on all four lines — see [observers.md](observers.md).
+same source is correct on all four stable lines through 5.2.0 — see
+[observers.md](observers.md).
 
 ### Known issues on 5.0.x
 
@@ -224,24 +228,26 @@ the message, not the case. Documents should be far smaller than the limit anyway
 
 ## 5.2.x
 
-**Latest known baseline: 5.2.0.** Resolve the latest stable release for a new app.
-This baseline was verified against the published `DittoSwiftPackage`
-tag (commit `18455b383cc6b09f20dbfd6faa4f137c83490fde`) and shipped XCFramework.
+**Latest known stable baseline: 5.2.0**, verified against the published
+`DittoSwiftPackage` tag (commit `18455b383cc6b09f20dbfd6faa4f137c83490fde`).
 
 ### API surface on 5.2.x
 
 5.2.0 adds raw-key encryption, startup system parameters, store deletion, typed
-encryption errors and Data Streams preview. Read [sdk-5.2.md](sdk-5.2.md) for the
-API shapes, error mappings and compiler guards, and [data-streams.md](data-streams.md)
-for the Swift SPI and lifecycle. Earlier verified Swift packages lack Data Streams.
+encryption errors and Data Streams preview — API shapes in [sdk-5.2.md](sdk-5.2.md),
+Swift SPI in [data-streams.md](data-streams.md).
 
-### Best practice on 5.2.x
+---
 
-5.2.0 is the latest documented baseline. Data Streams remain a preview, accessed with
-`@_spi(PreviewDataStreams) import DittoSwift`; see [data-streams.md](data-streams.md).
-For the stable additions, read [sdk-5.2.md](sdk-5.2.md): raw-key encryption, store
-deletion, startup system parameters, typed errors and JSON boolean binding.
-Source: <https://docs.ditto.live/sdk/latest/release-notes-hub/swift>.
+## 5.3.x
+
+**Release candidate: 5.3.0-rc.5.** Not a stable baseline; anything may change
+before 5.3.0 final. Adds subscription priorities, nonblocking async
+`execute`/`login` and classified login errors. Call shapes, evidence limits
+(full RC leg of 114 tests plus the minimal app passed on macOS; every supported
+Apple platform compiled, iOS device with code signing disabled, but no
+physical-device run or radio behavior; login probes fed by a mocked rejecting
+server) and the DQL-side links are in [sdk-5.3.md](sdk-5.3.md).
 
 ---
 
@@ -262,13 +268,13 @@ before any Ditto API returns. Unset it or set `NO_COLOR=true`; see [testing.md](
 SwiftPM: `https://github.com/getditto/DittoSwiftPackage`. The
 version pin changes the package's shape, not its identity.
 
-| | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 |
-|---|---|---|---|
-| `swift-tools-version` in the package manifest | `5.8.1` | `6.0` | `6.0` |
-| Library products | `DittoSwift` **and** `DittoObjC` | `DittoSwift` | `DittoSwift` |
-| `DittoSwift` target kind | source wrapper over two binary targets | one `binaryTarget` | one `binaryTarget` |
-| Declared platforms | iOS 14, macOS 11, Catalyst 14, tvOS 14 | iOS 15, macOS 12, Catalyst 15, tvOS 15 | iOS 15, macOS 12, Catalyst 15 |
-| Xcode / Swift floor | Swift tools 5.8.1 (from the manifest) | Xcode 16+, Swift 6.0+ | Xcode 16+, Swift 6.0+ |
+| | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 | 5.3.0-rc.5 |
+|---|---|---|---|---|
+| `swift-tools-version` in the package manifest | `5.8.1` | `6.0` | `6.0` | `6.2` |
+| Library products | `DittoSwift` **and** `DittoObjC` | `DittoSwift` | `DittoSwift` | `DittoSwift` |
+| `DittoSwift` target kind | source wrapper over two binary targets | one `binaryTarget` | one `binaryTarget` | one `binaryTarget` |
+| Declared platforms | iOS 14, macOS 11, Catalyst 14, tvOS 14 | iOS 15, macOS 12, Catalyst 15, tvOS 15 | iOS 15, macOS 12, Catalyst 15 | iOS 15, macOS 12, Catalyst 15 |
+| Xcode / Swift floor | Swift tools 5.8.1 (from the manifest) | Xcode 16+, Swift 6.0+ | Xcode 16+, Swift 6.0+ | toolchain with Swift tools 6.2 support (Xcode 26+) |
 
 Sources: `Package.swift` at each DittoSwiftPackage tag, and
 <https://docs.ditto.live/sdk/latest/compatibility/swift>.
@@ -278,7 +284,7 @@ Sources: `Package.swift` at each DittoSwiftPackage tag, and
 From the `Info.plist` of each published XCFramework. A declared SPM platform is not a
 shipped binary slice, and the two disagree for tvOS.
 
-| Slice | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 |
+| Slice | 4.14.6 | 5.0.3 | 5.1.0+ (including 5.3.0-rc.5) |
 |---|---|---|---|
 | `macos` | `arm64`, `x86_64` | `arm64`, `x86_64` | **`arm64` only** |
 | `ios` (device) | `arm64` | `arm64` | `arm64` |
@@ -312,7 +318,7 @@ Host: `https://software.ditto.live`. The path is `/cocoa/` up to 5.0.x and `/swi
 
 | Version | Browsable reference | Per-symbol DocC JSON |
 |---|---|---|
-| 5.1.0 and later (incl. 5.2.0) | `…/swift/DittoSwift/<version>/api-reference/documentation/dittoswift/` | `…/swift/DittoSwift/<version>/api-reference/data/documentation/dittoswift/<symbol>.json` |
+| 5.1.0 and later (including 5.3.0-rc.5) | `…/swift/DittoSwift/<version>/api-reference/documentation/dittoswift/` | `…/swift/DittoSwift/<version>/api-reference/data/documentation/dittoswift/<symbol>.json` |
 | 5.0.3 | `…/cocoa/DittoSwift/5.0.3/api-reference/documentation/dittoswift/` | `…/cocoa/DittoSwift/5.0.3/api-reference/data/documentation/dittoswift/<symbol>.json` |
 | 4.14.6 | `…/cocoa/DittoSwift/4.14.6/api-reference/` | not published |
 
@@ -338,7 +344,7 @@ Resolve a member by fetching the **parent type's** JSON and reading the slug fro
 
 ### `@Sendable` closure aliases: two arrive in 5.0, the rest in 5.1.0
 
-| Alias | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 |
+| Alias | 4.14.6 | 5.0.3 | 5.1.0+ |
 |---|---|---|---|
 | `DittoAuthenticationExpirationHandler` | plain | `@Sendable` | `@Sendable` |
 | `DittoConnectionRequestHandler` | plain | `@Sendable` | `@Sendable` |
@@ -351,7 +357,7 @@ closures `@Sendable` yourself so the same source compiles on every line.
 
 ### Store, results and errors
 
-| | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 |
+| | 4.14.6 | 5.0.3 | 5.1.0+ |
 |---|---|---|---|
 | `store.observers` / `sync.subscriptions` | stored `Set` | **computed** | **computed** |
 | `newAttachment(data:metadata:)` | absent (file path only) | present | present |
@@ -370,11 +376,9 @@ closures `@Sendable` yourself so the same source compiles on every line.
 
 ### Use after the owning `Ditto` is released
 
-Aggregates hold a weak reference to their `Ditto`; calling one after the last strong
-reference is gone is a `fatalError` on every line — except 4.14.6, where
-`store.registerObserver` and `store.execute` throw `useAfterCloseError`. Own the `Ditto`
-for as long as anything uses its aggregates. Full detail: [lifetimes.md](lifetimes.md)
-and [`SKILL.md`](../SKILL.md#object-lifetimes-and-retention).
+Aggregates hold a weak `Ditto` reference; use after the last strong one is a
+`fatalError` on every line — except 4.14.6, where `store.registerObserver` and
+`store.execute` throw `useAfterCloseError`. Detail: [lifetimes.md](lifetimes.md).
 
 ---
 

@@ -1,12 +1,19 @@
 # Version and target matrix
 
+## Contents
+
+- [CAP-19 API and on-disk migration](#cap-19-api-and-on-disk-migration)
+- [v4 to v5 code changes](#v4-to-v5-code-changes)
+- [Storage migration](#storage-migration)
+
 ## CAP-19 API and on-disk migration
 
 Sources: [C# v4 migration](https://docs.ditto.live/sdk/latest/migration-guides/c-sharp-v4),
 [C# DQL migration](https://docs.ditto.live/sdk/latest/migration-guides/c-sharp-dql),
 [C# releases](https://docs.ditto.live/sdk/latest/release-notes/c-sharp),
-[5.2.0 package](https://www.nuget.org/packages/Ditto/5.2.0).
-Last package/API inspection: 2026-11-10.
+[5.2.0 package](https://www.nuget.org/packages/Ditto/5.2.0) and
+[5.3.0-rc.5 package](https://www.nuget.org/packages/Ditto/5.3.0-rc.5).
+Last package/API inspection: 2026-12-10.
 
 | Version | Guidance/evidence |
 |---|---|
@@ -16,7 +23,8 @@ Last package/API inspection: 2026-11-10.
 | 5.0.2 | Release notes document the packages.config native-resolution fix. |
 | 5.0.3 / 5.0.4 | `TransactionAsync` can hang while completing or while the instance is disposed (DEVX-918, documented in the 5.1.0 C# release notes and fixed there). The commit/rollback probe reproduces it on macOS ARM64 and is killed by the 45-second watchdog, so the 5.0.4 suite skips it explicitly; other tested APIs pass. **Use 5.1.0 or later for apps that use transactions.** 5.0.x also rejects UPDATE statements that reference the document's own fields. |
 | 5.1.0 | Real core/starter fixture executed, including transactions, observers and TCP peers. |
-| 5.2.0 | Primary starter/API baseline; real core/starter tests executed. Public C# Data Streams API absent. |
+| 5.2.0 | Latest stable starter/API baseline; real core/starter tests executed. Public C# Data Streams API absent. |
+| 5.3.0-rc.5 | Latest inspected prerelease, not the default for new production apps. Real core/starter tests executed on macOS ARM64. Adds subscription priorities, nonblocking store execution and classified `LoginAsync` failures; repeated disk-observer `Stop()` is safe. Public Data Streams and encryption-at-rest configuration remain absent. |
 
 The shipped .NET 8 asset can be consumed by later compatible runtimes. The .NET Standard
 asset does not mean every OS/CPU, Xamarin target or WebAssembly host is supported.
@@ -59,9 +67,9 @@ identified as 5.3.0 SDK guidance:
   Tested v5 releases through 5.2.0 complete `OpenAsync`/`ExecuteAsync` on the calling
   thread, so a missing `await` still runs the statement (the result is just never observed
   or disposed). From UI code, run these tested versions via `Task.Run`. The `ExecuteAsync`
-  recommendation applies before 5.3.0. SDK guidance for 5.3.0 and later, which is not
-  covered by the current fixture matrix, is to await `ExecuteAsync` directly instead
-  ([concurrency](concurrency.md)).
+  recommendation applies before 5.3.0. On 5.3.0-rc.5, an executed held-transaction probe
+  confirms that `ExecuteAsync` returns an incomplete task without blocking the caller;
+  await it directly instead ([concurrency](concurrency.md)).
 - **Transactions need 5.1.0 or later** (DEVX-918), and 5.0.x rejects UPDATEs that read
   the document's own fields ([store](store.md)).
 - Cancel v4 observers explicitly; on v5 cancel, then dispose handles, and never touch a

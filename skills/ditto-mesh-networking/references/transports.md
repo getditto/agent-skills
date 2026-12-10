@@ -62,12 +62,13 @@ off, the AP is down, or the venue's network isolates clients. A mesh that keeps 
 degrades; a mesh that doesn't, disconnects.
 
 **Connection shape.** A peer holds only a **handful** of simultaneous BLE connections —
-fewer than on any other transport. Ditto budgets the connections it **initiates**; inbound
-connections are bounded by the OS Bluetooth stack rather than by Ditto. The constraint is
+fewer than on any other transport. Through 5.2, Ditto's public cap budgets the connections
+it **initiates**; inbound connections are bounded by the OS Bluetooth stack. In 5.3+,
+`mesh_chooser_max_ble_connections` instead caps inbound and outbound connections together;
+inbound attempts beyond the cap are rejected and the connector backs off. The constraint is
 the controller's small slot count, which Ditto shares with every other BLE app on the
-device; exceeding it produces stack-level resource errors.
-Cap outgoing connections lower still with `mesh_chooser_max_active_ble_clients` if your app
-coexists with other BLE peripherals. One peripheral serving several centrals at once is
+device; exceeding it produces stack-level resource errors. Lower the applicable cap if your
+app coexists with other BLE peripherals. One peripheral serving several centrals at once is
 normal and useful — one phone can feed several tablets.
 
 **Failure modes to recognize.**

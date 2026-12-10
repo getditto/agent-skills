@@ -24,14 +24,16 @@ cargo add serde_json anyhow
 ```
 
 Use the version `cargo add` resolves (or the project's existing `Cargo.lock`), not
-5.2.0 by habit: 5.2.0 is this skill's knowledge baseline. Check release notes when the
+5.2.0 by habit: 5.2.0 is the stable knowledge baseline and 5.3.0-rc.5 is an explicit
+prerelease evaluation pin, not an implicit new-app default. Check release notes when the
 resolved version is newer: <https://docs.ditto.live/sdk/latest/release-notes-hub/rust>.
 `dittolive-ditto` pins `dittolive-ditto-sys` with `=`, so the two always move together.
 
 Requirements:
 
-- **rustc 1.91.0–1.97.x** — `rust-version = "1.91"`, and 1.98+ cannot compile the sys
-  crate. Pin it: [below](#the-toolchain-pin).
+- **rustc 1.91.0 is the tested pin** — the crates declare `rust-version = "1.91"`;
+  5.2.0 also builds through 1.97.x, while 1.98+ cannot compile the older sys crates and
+  rc5 fails on 1.99.1. Do not infer an untested rc5 toolchain window: [below](#the-toolchain-pin).
 - **`curl` on `PATH` and network access to `software.ditto.live` at build time**, unless
   the library is supplied locally ([below](#the-native-library)).
 - **On Linux, a linker flag** — without it no binary links ([below](#linux-the-link-fix)).
@@ -41,7 +43,7 @@ Requirements:
 ## The toolchain pin
 
 Every published `dittolive-ditto-sys` from 4.14.7 to 5.2.0 fails on rustc 1.98 and newer
-(executed on 1.98.0 and 1.99.1):
+(executed on 1.98.0 and 1.99.1). The 5.3.0-rc.5 sys crate also fails on 1.99.1:
 
 ```text
 error[E0690]: transparent struct needs at most one non-trivial field, but has 2

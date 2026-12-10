@@ -75,7 +75,9 @@ JS and Go SDKs; most other SDKs accept it silently and it simply never starts. S
 **Wi-Fi Aware manifest permissions.** The rows above cover the Android-version-gated *runtime*
 requirements; Wi-Fi Aware also needs its baseline manifest permission set, which varies by
 Ditto SDK language and version. Check the SDK-specific required-permissions list for your SDK
-rather than this table for the complete manifest.
+rather than this table for the complete manifest. On Android 12 (API 31/32), SDK 5.3 fixes
+peer discovery by declaring coarse location through API 32 and requesting coarse and fine
+location together, as Android requires; earlier affected SDKs could lose that request.
 
 **Wi-Fi Aware and background.** By default the Wi-Fi Aware client stops searching when the
 app goes to background. Apps that must keep meshing in background have to change that

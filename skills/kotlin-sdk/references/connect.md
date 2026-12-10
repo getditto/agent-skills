@@ -1,6 +1,8 @@
 # Connecting, authentication and lifecycle — Ditto Kotlin SDK
 
-For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md).
+For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). For
+5.3.0-rc.5 nonblocking suspend `login` and executed login-failure classification, read
+[sdk-5.3.md](sdk-5.3.md).
 
 
 ## Contents
@@ -207,7 +209,9 @@ Three syntax rules, each a top v4→v5 migration failure:
 
 - `auth.login(token, provider)` is **suspend** — no callback parameter. It
   returns the webhook's `clientInfo` JSON as a `String?` and throws
-  `DittoException.AuthenticationException` on failure
+  `DittoException.AuthenticationException` on failure. On 5.3.0-rc.5 it suspends without
+  blocking the calling thread; inspect `failureCode` and `clientInfoJson` for classified
+  login failures ([sdk-5.3.md](sdk-5.3.md))
   (<https://docs.ditto.live/sdk/latest/auth-and-authorization/cloud-authentication>).
 - Providers: `DittoAuthenticationProvider.development()` for portal playground
   tokens; `DittoAuthenticationProvider.custom("provider-name")` for a webhook

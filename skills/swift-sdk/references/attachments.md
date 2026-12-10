@@ -10,7 +10,9 @@
   - [Fetcher lifetime](#fetcher-lifetime)
   - [Size](#size)
 
-For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md).
+For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). On
+5.3.0-rc.5, malformed attachment tokens produce `attachmentTokenInvalid` instead of
+crashing — [sdk-5.3.md](sdk-5.3.md).
 
 
 ## CAP-12 Attachments
@@ -83,9 +85,11 @@ The token carries `id`, `len` and `metadata` keys.
 `DittoAttachmentFetchEvent` is a non-frozen enum from another module, so an exhaustive
 `switch` needs `@unknown default`.
 
-**Only pass `fetchAttachment` a token read from a document's attachment field.** An
-invalid token dictionary is not reported as a thrown error. Never construct a token by
-hand, persist and replay one, or pass user-supplied JSON to `fetchAttachment`.
+**Only pass `fetchAttachment` a token read from a document's attachment field.** On
+5.2.0 and earlier, an invalid token dictionary can crash rather than throw. On
+5.3.0-rc.5 it reports `DittoError.storeError(.attachmentTokenInvalid(message:))`
+instead. Never construct a token by hand, persist and replay one, or pass user-supplied
+JSON to `fetchAttachment`.
 
 ### Combine
 

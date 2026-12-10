@@ -3,7 +3,7 @@ name: write-dql
 description: >
   Writes, reviews and debugs Ditto DQL: SELECT, INSERT … ON ID CONFLICT, UPDATE/APPLY,
   EVICT, DELETE, JOIN, CREATE INDEX, EXPLAIN/ADVISE and ALTER SYSTEM/SHOW. Covers SDK
-  4.14.x, 5.0.x, 5.1.x and 5.2.0; JOIN and other features are version-gated. Use when
+  4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0; JOIN and other features are version-gated. Use when
   a task involves a DQL string for execute or registerSubscription, a query returning no rows or missing fields, CRDT declarations, or a
   slow query. Not for schema design (data-modeling) or subscription coverage
   (sync-subscriptions).
@@ -45,7 +45,7 @@ Copy this checklist and work through it for any non-trivial query:
 1. **Establish the SDK version.** Read the project's dependency files first
    (`Package.swift`/`Package.resolved`, `build.gradle(.kts)`/`libs.versions.toml`,
    `package.json`); ask the user only when no project is available. Supported:
-   **4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0** (the skill's knowledge baseline). For a newer
+   **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0** (the skill's knowledge baseline). For a newer
    resolved release, check its release notes and validate the query. Filter features with
    [versions.md](references/versions.md).
 2. **Ground field names.** Check each path against documents or a schema the user
@@ -77,6 +77,7 @@ README.
 | Task | Read |
 |---|---|
 | Field names in the movies/reviews examples (not the user's schema) | [schema.md](references/schema.md) |
+| 5.3.0 string literals, numeric grouping and correctness fixes | [sdk-5.3.md](references/sdk-5.3.md) |
 | 5.2.0 diagnostics, USE IDS fixes, startup parameters | [sdk-5.2.md](references/sdk-5.2.md) |
 | Version overview/defaults | [versions.md](references/versions.md) |
 | Statement/index compatibility | [compatibility-statements.md](references/compatibility-statements.md) |

@@ -2,11 +2,11 @@
 name: csharp-sdk
 description: >
   Use ONLY for tasks that use the Ditto .NET SDK (not other languages' Ditto SDKs
-  or .NET WebAssembly). Builds and troubleshoots Ditto .NET apps: Console, WinForms
+  or .NET WebAssembly). Builds and debugs Ditto .NET apps: Console, WinForms
   (incl. .NET Framework 4.8), MAUI, Uno and Avalonia starters, DQL, observers, native
   loading, threading and disposal. Triggers on .cs, .csproj or packages.config using
   NuGet Ditto or DittoSDK, and errors like DittoPersistenceDirectoryLockedException or
-  ExpirationHandlerMissingException. Covers Ditto 4.14.x, 5.0.x, 5.1.x and 5.2.0.
+  ExpirationHandlerMissingException. Covers Ditto 4.14.x, 5.0.x, 5.1.x, 5.2.0, 5.3.0-rc.5.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -25,7 +25,7 @@ evidence map for coverage reviews.
 
 Writes and reviews Ditto C# code: project generation, connection and authentication,
 DQL, observers, threading, lifetimes and native deployment. Supports **4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0** with Console, WinForms, MAUI, Uno and Avalonia starters.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5** with Console, WinForms, MAUI, Uno and Avalonia starters.
 
 For a new app, follow [project-generation.md](references/project-generation.md), then the
 framework reference. Inspect an existing project's framework, language version, package
@@ -58,10 +58,12 @@ Package `Ditto`; v5 namespaces `DittoSDK`, `.Store`, `.Sync`, `.Auth`, `.Excepti
 Read the relevant section of [versions.md](references/versions.md) for pins, floors and
 version differences.
 
-**5.2.0 is the latest version this skill knows about**, not a claim about today's latest.
-Existing project pins win; for a new app resolve the latest stable NuGet version (the
-generator does this) as in [project-generation.md](references/project-generation.md). If
-lookup is unavailable, say so rather than calling 5.2.0 "latest". Never use prereleases.
+**5.2.0 is the latest stable baseline; 5.3.0-rc.5 is the latest inspected prerelease**,
+not a claim about today's latest. Existing project pins win; for a new app resolve the
+latest stable NuGet version (the generator does this) as in
+[project-generation.md](references/project-generation.md). If lookup is unavailable, say
+so rather than calling either inspected version "latest". Do not select a prerelease by
+default; use rc5 only through an explicit pin for evaluation of its documented changes.
 
 ## Capability exceptions
 
@@ -111,8 +113,9 @@ before shutting down.
 
 - Never block on `.Result`/`.Wait()`. Tested v5 releases through 5.2.0 complete
   `OpenAsync`/`ExecuteAsync` synchronously, so from UI code run them via `Task.Run`.
-  The `ExecuteAsync` recommendation applies before 5.3.0; SDK guidance for 5.3.0 and
-  later is to await it directly.
+  On 5.3.0-rc.5, `ExecuteAsync` no longer blocks the caller while a write transaction
+  holds its lock: await it directly. The `Task.Run` recommendation for `OpenAsync`
+  remains limited to the releases on which synchronous completion was observed.
 - Store observers have `Action` and `Func<..., Task>` overloads. Choose the Task
   overload for asynchronous work, and catch inside it: an escaping exception ends the
   process in either form.

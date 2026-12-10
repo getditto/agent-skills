@@ -6,7 +6,9 @@ Use `await init()` then `await Ditto.open(new DittoConfig(databaseID, connect, p
 The complete [runtime](../assets/runtime.ts) implements this ordering. Supply an
 application-owned persistent path on Node; a stable sandbox-relative path on native.
 Do not make a new path on every launch to hide a directory-lock error. Browser paths
-are only in-memory namespaces; closing/reloading loses the data.
+are only in-memory namespaces; closing/reloading loses the data. On 5.3+, Node.js,
+Electron main-process and React Native apps can use [encryption at rest](encryption.md);
+import and dispose of the 32-byte key around the same open call. Browsers do not support it.
 
 ## CAP-04 Authentication and identity
 
@@ -45,5 +47,5 @@ Sources: <https://docs.ditto.live/sdk/latest/migration-guides/node-js-v4>,
 
 ## Sources
 
-Published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts` (public API distribution);
-[versioned API reference](https://software.ditto.live/js/Ditto/5.2.0/api-reference/). Examples use the same package in the executable fixture.
+Published `@dittolive/ditto@5.2.0` and `5.3.0-rc.5`, `types/ditto.d.ts` (public API
+distributions). Examples use the same packages in the executable fixture.

@@ -9,9 +9,12 @@ import { loadEnv } from "../lib/load-env.mjs";
 loadEnv();
 const license = process.env.DITTO_OFFLINE_LICENSE || process.env.DITTO_PLAYGROUND_TOKEN;
 assert.ok(license, "Set DITTO_OFFLINE_LICENSE using the repository .env or environment");
-const sdk = await loadSdk(process.env.DITTO_SDK_VERSION || "5.2.0");
+const version = process.env.DITTO_SDK_VERSION || "5.2.0";
+const sdk = await loadSdk(version);
 await sdk.init();
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), "ditto-scoped-joins-"));
+// The RC's native async queries do not keep Node's event loop alive by themselves.
+const keepAlive = version === "5.3.0-rc.5" ? setInterval(() => {}, 1000) : null;
 let ditto;
 const root = path.resolve(import.meta.dirname, "../..");
 const read = file => fs.readFileSync(path.join(root, "skills/data-modeling/examples", file), "utf8");
@@ -50,8 +53,9 @@ try {
   const comments = await rows(joinBlock.slice(joinBlock.indexOf("SELECT")));
   assert.equal(comments.length, 1, "Ticket JOIN must not include the same ticket number in another team");
   assert.equal(comments[0].body, "Parts ordered");
-  console.log(`PASS: both documented scoped JOINs exclude cross-scope matches on SDK ${process.env.DITTO_SDK_VERSION || "5.2.0"}`);
+  console.log(`PASS: both documented scoped JOINs exclude cross-scope matches on SDK ${version}`);
 } finally {
   if (ditto) await ditto.close();
+  clearInterval(keepAlive);
   fs.rmSync(directory, { recursive: true, force: true });
 }

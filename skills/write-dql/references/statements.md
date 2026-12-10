@@ -1,6 +1,6 @@
 ---
 title: DQL statements reference
-description: Grammar and examples for INSERT, UPDATE, EVICT, TOMBSTONE, DELETE, EXPLAIN, ALTER SYSTEM, SHOW, SYNC CONTEXT, PROFILE, RETURNING, and ADVISE. Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0; version-gated features tagged.
+description: Grammar and examples for INSERT, UPDATE, EVICT, TOMBSTONE, DELETE, EXPLAIN, ALTER SYSTEM, SHOW, SYNC CONTEXT, PROFILE, RETURNING, and ADVISE. Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-gated features tagged.
 ---
 
 # DQL statements reference
@@ -18,11 +18,11 @@ Covered in other files: [6. EXPLAIN](system-statements.md#6-explain), [7. ALTER 
 
 > All examples in this file query the `movies` / `reviews` schema documented in [`schema.md`](schema.md).
 
-Authoritative catalog of every top-level DQL statement usable on **Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0**, except `SELECT` (see [`select-basics.md`](select-basics.md)) and the indexing DDL `CREATE INDEX` / `DROP INDEX` (see [`indexing.md`](indexing.md)).
+Authoritative catalog of every top-level DQL statement usable on **Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0**, except `SELECT` (see [`select-basics.md`](select-basics.md)) and the indexing DDL `CREATE INDEX` / `DROP INDEX` (see [`indexing.md`](indexing.md)).
 
-All three SDK versions ship the same core `Statement` enum: `Explain`, `Query` (`SELECT`), `Insert`, `Update`, `Remove` (`EVICT` / `TOMBSTONE` / `DELETE`), `AlterSystem`, `Show`, `RemoteQuery` (`SYNC CONTEXT`), `CreateIndex`, `DropIndex`; 5.1.x adds `Advise`. A statement may be prefixed by `EXPLAIN` and (on **5.0+ only**) by the `PROFILE` keyword.
+All five SDK versions ship the same core `Statement` enum: `Explain`, `Query` (`SELECT`), `Insert`, `Update`, `Remove` (`EVICT` / `TOMBSTONE` / `DELETE`), `AlterSystem`, `Show`, `RemoteQuery` (`SYNC CONTEXT`), `CreateIndex`, `DropIndex`; 5.1.x adds `Advise`. A statement may be prefixed by `EXPLAIN` and (on **5.0+ only**) by the `PROFILE` keyword.
 
-Unless a section carries an "Available in:" note, the statement works identically on 4.14.x, 5.0.x, 5.1.x and 5.2.0.
+Unless a section carries an "Available in:" note, the statement works identically on 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 
 For expression grammar see [`expressions.md`](expressions.md); for operators see [`operators.md`](operators.md); for functions see [`functions.md`](functions.md); for CRDT types and mutators (`COUNTER`, `MAP`, `APPLY`) see [`types-mutators.md`](types-mutators.md).
 
@@ -49,7 +49,7 @@ INSERT INTO [COLLECTION] <collection> [ ( <col_def> [, <col_def> ...] ) ]
 - `_id` is optional. Omit it and Ditto generates one.
 - `INTO COLLECTION coll (cols…)` is **required** whenever you touch a non-register CRDT (`MAP`, `COUNTER`, `PN_COUNTER`, `ATTACHMENT`). See [`types-mutators.md`](types-mutators.md).
 - **`PN_COUNTER` cannot be declared on an inline `INSERT`** on any supported SDK version — see [`legacy-types.md`](legacy-types.md#4-pn_counter) §4.
-- `INITIAL` is **Small Peer only** (all three SDK versions). Cannot be combined with a `SELECT` source or with `ON ID CONFLICT`.
+- `INITIAL` is **Small Peer only** (all five SDK versions). Cannot be combined with a `SELECT` source or with `ON ID CONFLICT`.
 
 ### 1.2 Plain insert with auto-generated id
 
@@ -100,7 +100,7 @@ ON ID CONFLICT DO UPDATE;
 
 A counter initialised to `0` here will accept `APPLY watch_count INCREMENT BY n` afterwards (see [§2 UPDATE](#2-update)).
 
-> **Available in:** `COUNTER` requires SDK 4.14+. `PN_COUNTER` requires SDK 4.11+ (but cannot be declared on an inline `INSERT` — see [`legacy-types.md`](legacy-types.md#4-pn_counter) §4). `MAP` and `ATTACHMENT` are available on all three SDK versions.
+> **Available in:** `COUNTER` requires SDK 4.14+. `PN_COUNTER` requires SDK 4.11+ (but cannot be declared on an inline `INSERT` — see [`legacy-types.md`](legacy-types.md#4-pn_counter) §4). `MAP` and `ATTACHMENT` are available on all five SDK versions.
 
 ### 1.5 `ON ID CONFLICT` actions
 
@@ -152,7 +152,7 @@ INSERT INTO movies INITIAL DOCUMENTS
   ({ '_id': 'seed-1', 'title': 'Sample Movie', 'year': 2000 });
 ```
 
-- Small Peer only on all three SDK versions.
+- Small Peer only on all five SDK versions.
 - Cannot be combined with `ON ID CONFLICT`.
 - Cannot be combined with an `INSERT ... SELECT` source (§1.9).
 

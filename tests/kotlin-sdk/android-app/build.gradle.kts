@@ -61,8 +61,8 @@ plugins {
     id("com.android.application") version "9.5.3"
 }
 
-// v5 AARs declare a minimum compileSdk of 36 (the install guide's value); the v4 leg
-// keeps the 35 it was recorded with.
+// 5.0.x–5.2.x AARs declare a minimum compileSdk of 36; 5.3.0-rc.5 declares 34.
+// This fixture keeps 36 for every v5 leg; the v4 leg keeps its recorded 35.
 val sdkLevel: Int = if (dittoLine == "v4") 35 else 36
 
 android {

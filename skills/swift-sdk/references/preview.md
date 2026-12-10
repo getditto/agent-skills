@@ -100,9 +100,9 @@ guide: [data-streams.md](data-streams.md); concepts: the `data-streams` skill. B
 
 | Platform | Status |
 |---|---|
-| iOS, iPadOS, iOS Simulator | supported on all four covered SDK releases |
-| macOS (AppKit) | supported on all four covered SDK releases |
-| Mac Catalyst | supported on all four covered SDK releases |
+| iOS, iPadOS, iOS Simulator | supported on every covered SDK baseline |
+| macOS (AppKit) | supported on every covered SDK baseline |
+| Mac Catalyst | supported on every covered SDK baseline |
 | tvOS | **not supported on any v5 line.** Binaries still ship at 5.0.3 and are gone at 5.1.0 — a tvOS app should stay on 4.14.x and contact Ditto support |
 | visionOS | listed as a v4 beta platform in the migration guide, but no SPM slice ships on any line |
 | watchOS | excluded on every line |

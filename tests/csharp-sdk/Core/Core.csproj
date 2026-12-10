@@ -9,6 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <DefineConstants Condition="$(DittoVersion.StartsWith('4.'))">$(DefineConstants);DITTO_V4</DefineConstants>
     <DefineConstants Condition="$(DittoVersion.StartsWith('5.0.'))">$(DefineConstants);DITTO_50</DefineConstants>
+    <DefineConstants Condition="$(DittoVersion.StartsWith('5.3.'))">$(DefineConstants);DITTO_53</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Ditto" Version="$(DittoVersion)" />

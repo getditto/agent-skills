@@ -6,7 +6,8 @@ description: >
   troubleshoots Ditto Swift apps: setup, DittoConfig, Ditto.open, observers,
   authentication, lifetimes and Swift concurrency errors. Triggers on .swift,
   Package.swift or Xcode files touching import DittoSwift. Covers iOS, iPadOS,
-  macOS/AppKit and Mac Catalyst on Ditto 4.14.x, 5.0.x, 5.1.x and 5.2.0.
+  macOS/AppKit and Mac Catalyst on Ditto 4.14.x, 5.0.x, 5.1.x, 5.2.0 and
+  5.3.0-rc.5.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -14,29 +15,27 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 
 Use the shipping API: `DittoIdentity`, `startSync()` and collection APIs are deprecated
 on 4.14.x and removed in v5. Establish the package pin first; emit non-deprecated forms
-for that line, preferring forms that also exist in v5. Do not invent APIs from memory.
-
-Read only the reference sections needed for the task. For long files, inspect the
-contents first and read the matching section. Do not preload all references or the
-README; the latter holds the capability/evidence map for coverage reviews.
+for that line, preferring forms that also exist in v5. Do not invent APIs from memory. Read only the reference sections a task needs
+(inspect long files' contents first); do not preload all references or the README
+(the capability/evidence map).
 
 ## What this skill does
 
 Writes and reviews Ditto Swift code: initialization, authentication, store access,
 sync, lifetimes, threading and Xcode/SwiftPM configuration. Supports **4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0**, on iOS, iPadOS, macOS and Mac Catalyst with SwiftUI/UIKit/AppKit.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5 (release candidate)**, on iOS, iPadOS, macOS and
+Mac Catalyst with SwiftUI/UIKit/AppKit.
 
 ### New apps and integration failures
 
 For a new runnable Swift app, follow [getting-started.md](references/getting-started.md)
-and [project-deliverables.md](references/project-deliverables.md). Use the bundled
-generator for a SwiftUI Xcode project; integrate existing apps in place. For failures,
-use [troubleshooting.md](references/troubleshooting.md). Load these only for that task.
+and [project-deliverables.md](references/project-deliverables.md); for failures,
+[troubleshooting.md](references/troubleshooting.md). Load these only for that task.
 
 ## When to use this skill
 
-Use for Swift Ditto integration and required permissions/entitlements. Other topics
-have separate skills; load one only when the task needs its semantics:
+Use for Swift Ditto integration and required permissions/entitlements. Load a
+concept skill only when the task needs its semantics:
 
 | Question | Skill if installed | Otherwise |
 |---|---|---|
@@ -48,19 +47,19 @@ have separate skills; load one only when the task needs its semantics:
 
 ## Supported versions and packages
 
-SwiftPM: `https://github.com/getditto/DittoSwiftPackage`, product `DittoSwift`.
-Read the relevant section of [versions.md](references/versions.md) for package pins,
-platform minimums or version differences.
+SwiftPM: `https://github.com/getditto/DittoSwiftPackage`, product `DittoSwift`. Pins,
+platform minimums and version differences: [versions.md](references/versions.md).
 
-**5.2.0 is the latest version this skill knows about**, not a claim about today's latest.
-Existing project pins win; for a new app resolve the latest stable SwiftPM tag (the
-generator does this) as in [setup.md](references/setup.md). If lookup is unavailable, say
-so rather than calling 5.2.0 “latest”.
+**5.2.0 is the latest stable version this skill knows about**, not a claim about today's
+latest; **5.3.0-rc.5** is a release candidate. Existing project pins win; for a new app
+resolve the latest stable SwiftPM tag (the generator does this, [setup.md](references/setup.md)).
+If lookup is unavailable, say so rather than calling 5.2.0 “latest”.
 
-Read [sdk-5.2.md](references/sdk-5.2.md) when adopting 5.2.0 features or reviewing an
-upgrade: encryption, store deletion, startup configuration and behavior fixes.
-The 5.2.0 public Swift API lacks `Ditto.close()` despite the release notes; release
-all strong references before `Ditto.deleteStore`.
+Read [sdk-5.2.md](references/sdk-5.2.md) when adopting 5.2.0 (encryption, store
+deletion, startup configuration; note the public API lacks `Ditto.close()` — release
+all strong references before `Ditto.deleteStore`). Read [sdk-5.3.md](references/sdk-5.3.md)
+for the 5.3.0-rc.5 candidate: priorities, nonblocking async `execute`/`login`, classified
+login errors; full RC leg passed on macOS, all-Apple-platform compile, no physical-device run.
 
 ## Capability exceptions
 
@@ -71,7 +70,7 @@ Full twenty-row evidence map: [README.md](README.md), for capability reviews onl
 | CAP-03 | Connecting: config, opening, persistence directory | preview | 4.14.x config/open is preview, no opt-in; prefer it to the deprecated identity initializer. GA on v5. |
 | CAP-04 | Authentication and identity | preview | 4.14.x provider/expirationHandler is preview; GA on v5. |
 | CAP-13 | Presence graph and connection requests | partial | Graph, peer metadata and observe are available; connectionRequestHandler only takes effect with a second peer. |
-| CAP-20 | Preview and platform-specific APIs | preview | passphrase is not for production; multicast beta is 5.1.0+, default off, restricted entitlement required. Data Streams: 5.2.0+, `@_spi(PreviewDataStreams) import DittoSwift`, executed on macOS. [preview.md](references/preview.md), [data-streams.md](references/data-streams.md) |
+| CAP-20 | Preview and platform-specific APIs | preview | passphrase is not for production; multicast beta is 5.1.0+, off by default, entitlement required. Data Streams: 5.2.0+ SPI, executed on macOS ([preview.md](references/preview.md), [data-streams.md](references/data-streams.md)) |
 
 ## Minimum viable app
 
@@ -100,11 +99,11 @@ try await ditto.store.execute(query: "INSERT INTO cars DOCUMENTS (:car)",
                               arguments: ["car": ["make": "Toyota", "mileage": 120]])
 ```
 
-Hold `ditto`, `subscription` and `observer` — see § Object lifetimes. Starting this once
-from SwiftUI and hopping to the main actor without losing ordering are both in
-[`references/concurrency.md`](references/concurrency.md). Complete runnable programs:
-[`examples/minimal-app.md`](examples/minimal-app.md) and
-[`examples/swiftui-app.md`](examples/swiftui-app.md).
+Hold `ditto`, `subscription` and `observer` — see § Object lifetimes. Starting this
+once from SwiftUI and actor-hopping without losing ordering:
+[concurrency.md](references/concurrency.md). Complete programs:
+[examples/minimal-app.md](examples/minimal-app.md) and
+[examples/swiftui-app.md](examples/swiftui-app.md).
 
 ## Concurrency and threading model
 
@@ -113,25 +112,23 @@ observer→stream→consumer bridge. Core constraints:
 
 - Never assume main-actor delivery. `deliverOn:` is ignored on **5.0.x**; hop
   explicitly inside callbacks.
-- Extract Sendable values from `[String: Any?]` inside the callback. Do expensive
-  conversion there; send only the final UI assignment to the main actor.
+- Extract Sendable values from `[String: Any?]` inside the callback; send only the
+  final UI assignment to the main actor.
 - Use one stream consumer, not one unordered Task per delivery. `.bufferingNewest(1)`
   coalesces UI snapshots. `Ditto` is Sendable on v5; no actor wrapper/shim is needed.
 - On 4.14.x use `@preconcurrency import DittoSwift` for Swift 6.
 - For `handlerWithSignalNext`, call `signalNext()` exactly once per delivery.
-  `auth.expirationHandler` is async, Sendable and off-main: it must not touch UI state.
+  `auth.expirationHandler` is off-main; it must not touch UI state.
 
 ## Object lifetimes and retention
 
-Keep one app-lived strong `Ditto` reference at the composition root. Its `store`,
-`sync`, `presence`, `auth`, `smallPeerInfo` and `experimental` hold weak parent references:
-retaining a child does not keep Ditto alive; using it after release can `fatalError`.
-
-Dropping observer/subscription handles **does not cancel** them; work/captures remain
-until cancelled or Ditto is destroyed. Releasing `AnyCancellable` does cancel.
-Cancel at the owning scope's boundary (`onDisappear`/`viewDidDisappear`; deinit only
-where actor isolation permits). Do not cache computed `sync.subscriptions` or
-`store.observers` snapshots. Handle table/teardown: [lifetimes.md](references/lifetimes.md).
+Keep one app-lived strong `Ditto` at the composition root; its `store`, `sync`,
+`presence`, `auth`, `smallPeerInfo` and `experimental` hold weak parents — using one
+after release can `fatalError`. Dropping observer/subscription handles **does not
+cancel** them; work/captures remain until cancelled or Ditto is destroyed (releasing
+`AnyCancellable` does cancel). Cancel at the owning scope's boundary. Do not cache
+computed `sync.subscriptions` or `store.observers` snapshots. Handle table:
+[lifetimes.md](references/lifetimes.md).
 
 ## Anti-patterns
 
@@ -143,30 +140,28 @@ Read [anti-patterns.md](references/anti-patterns.md) for wrong/right forms.
 - Dematerializing before `DittoDiffer.diff` crashes; diff → extract → dematerialize.
 - `sync.isActive` means started, not connected.
 
-The Sendable-shim and portal-URL mistakes are covered there too.
-
 ## Version differences
 
 [versions.md](references/versions.md) owns deltas and upgrade/rollback results.
-On 4.14.x call `try ditto.disableSyncWithV3()` before mutating DQL. 5.1.0/5.2.0 are arm64-only;
-4.14.x/5.0.x also ship x86_64. 4.14.6 throws for some use-after-release calls where v5
-calls `fatalError`; preserve parent ownership on every line.
+On 4.14.x call `try disableSyncWithV3()` before mutating DQL. 5.1.0 and later are arm64-only.
+4.14.6 throws for some use-after-release calls where v5 calls `fatalError`.
 
 ## References
 
-Pick one row; these are alternatives, not a reading list.
+Pick one row; alternatives, not a reading list.
 
 | Task | Read |
 |---|---|
-| Install/package pin, platform minimums, Info.plist/entitlements | [setup.md](references/setup.md); keep signing on or the XCFramework aborts at launch |
-| Open/authenticate, re-auth or logout | [connect.md](references/connect.md); one instance, re-authenticate in place |
+| Install/package pin, platform minimums, entitlements | [setup.md](references/setup.md) |
+| Open/authenticate, re-auth or logout | [connect.md](references/connect.md) |
 | Actor crossing or starting SwiftUI exactly once | [concurrency.md](references/concurrency.md) |
 | Retention/cancellation | [lifetimes.md](references/lifetimes.md) |
 | Store observer, signalNext, UI diffing | [observers.md](references/observers.md) |
 | Diagnose a symptom | [anti-patterns.md](references/anti-patterns.md), then [errors.md](references/errors.md) if needed |
 | Compare core versions | [versions.md](references/versions.md), only the relevant delta |
+| Adopt 5.3.0-rc.5 features (priorities, nonblocking execute/login) | [sdk-5.3.md](references/sdk-5.3.md) |
 | Presence/Combine compatibility and patch fixes | [api-compatibility.md](references/api-compatibility.md) |
-| Run Swift tests | [testing.md](references/testing.md); unset `NO_COLOR` for `swift test` |
+| Run Swift tests | [testing.md](references/testing.md) |
 | Execute DQL, transact, index or evict | [store.md](references/store.md) |
 | Subscribe, scope sync or track status | [sync.md](references/sync.md) |
 | Update radios/endpoints | [transports.md](references/transports.md) |
@@ -178,4 +173,4 @@ Pick one row; these are alternatives, not a reading list.
 | Preview/platform APIs | [preview.md](references/preview.md) |
 | Architectural tradeoffs | [best-practices.md](best-practices.md), matching section |
 | Run/configure the minimal example | [minimal-app-running.md](references/minimal-app-running.md) |
-| Build a complete example | [minimal-app.md](examples/minimal-app.md) (compiled/run) or [swiftui-app.md](examples/swiftui-app.md) (compile checked) |
+| Build a complete example | [minimal-app.md](examples/minimal-app.md) (compiled/run) or [swiftui-app.md](examples/swiftui-app.md) |

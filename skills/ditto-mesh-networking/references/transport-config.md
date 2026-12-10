@@ -89,8 +89,10 @@ no-op** — the runtime diff looks only at `isEnabled`; stop and re-enable the t
 apply them.
 
 The `maxOutgoing` field on the Java/Kotlin BLE config has been **removed** from current SDKs
-and is inert in core. Use the `mesh_chooser_max_active_ble_clients` system parameter instead
-(see [`mesh-formation.md`](mesh-formation.md)).
+and is inert in core. On 5.3+, use `mesh_chooser_max_ble_connections` to cap inbound and
+outbound BLE connections together. The deprecated `mesh_chooser_max_active_ble_clients`
+remains an outgoing-only fallback when the new setting is absent (see
+[`mesh-formation.md`](mesh-formation.md)).
 
 ---
 
@@ -237,7 +239,8 @@ fields on the config object. They are the same on every SDK.
 |---|---|
 | `ALTER SYSTEM SET TRANSPORTS_DISCOVERED_PEERS = [{'address': 'tcp://10.0.0.143:12345', 'type': 'force'}]` | Point this peer at peers by address, bypassing mDNS. `address` is a URL (`tcp://`, `ws://`, `wss://`); `type` is `candidate` (default — attempt; may persist after removal) or `force` (always attempt; drops on removal); optional `discovery_hint` carries the remote peer's hint. SDK 4.12.0+. |
 | `SELECT * FROM system:transports_info WHERE _id = 'discovery_hint'` | Read this peer's opaque discovery hint, for out-of-band peer exchange. It survives stop/start sync cycles; refresh it when the peer is recreated (new `Ditto` instance) or its local announce (listen address/port) changes — re-read rather than cache. |
-| `ALTER SYSTEM SET mesh_chooser_max_active_ble_clients = <n>` | Cap outgoing BLE client connections. |
+| `ALTER SYSTEM SET mesh_chooser_max_ble_connections = <n>` | **5.3+:** cap inbound + outbound BLE connections together. Prefer this over the deprecated outgoing-only setting. |
+| `ALTER SYSTEM SET mesh_chooser_max_active_ble_clients = <n>` | Through 5.2, cap outgoing BLE client connections; in 5.3+, fallback only when the new combined cap is absent. |
 | `ALTER SYSTEM SET mesh_chooser_avoid_redundant_bluetooth = true` | Suppress BLE connections to peers already well connected by a faster transport. |
 | `ALTER SYSTEM SET document_size_soft_limit_bytes = <n>` / `document_size_hard_limit_bytes = <n>` | Document size thresholds. **Keep identical across your small peers.** Ditto Server has no such parameter and applies its own limit. |
 

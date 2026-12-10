@@ -10,6 +10,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using DittoSDK;
 using DittoSDK.Auth;
+using DittoSDK.Exceptions;
 using DittoSDK.Store;
 using DittoSDK.Sync;
 using DittoSDK.Transport;
@@ -118,6 +119,26 @@ public class ReferenceSnippetTests
         ditto.Sync.Stop();
         ditto.Dispose();
     }
+
+#if DITTO_53
+    // Compile-only: a classified login failure requires a real authentication webhook.
+    private static async Task LoginWithClassificationCompileOnly(Ditto ditto, string token,
+        DittoAuthenticationProvider provider, Action<Exception> Report, Action<string> ReportClientInfo)
+    {
+        // snippet:start csharp-connect-login-errors
+        try { await ditto.Auth.LoginAsync(token, provider); }
+        catch (DittoAuthenticationException error)
+        {
+            if (error.ClientInfoJson is string clientInfoJson)
+                ReportClientInfo(clientInfoJson); // webhook data may be sensitive; do not log it blindly
+            if (error.FailureCode == DittoAuthenticationFailureCode.CredentialsRejected)
+                Report(error); // obtain fresh credentials; do not retry the rejected token
+            else
+                Report(error); // RetryableOrUnknown (or an unclassified error): bounded retry only
+        }
+        // snippet:end csharp-connect-login-errors
+    }
+#endif
 
     [Fact]
     public async Task CrudWithParametersAndMutationCheck()
@@ -307,6 +328,67 @@ public class ReferenceSnippetTests
         Assert.NotNull(commitId);
         ditto.Sync.Stop();
     }
+
+#if DITTO_53
+    private static DittoSyncSubscription SubscribeWithPriority(Ditto ditto,
+        DittoSyncSubscriptionPriority priority)
+    {
+        // snippet:start csharp-sync-subscription-priority
+        var subscription = ditto.Sync.RegisterSubscription(
+            "SELECT * FROM tasks WHERE done = :done",
+            new Dictionary<string, object> { ["done"] = false },
+            new DittoSyncSubscriptionOptions { Priority = priority });
+        Console.WriteLine($"registered priority: {subscription.Priority}");
+        // Before replacing this handle: subscription.Cancel(); subscription.Dispose();
+        // snippet:end csharp-sync-subscription-priority
+        return subscription;
+    }
+
+    [Fact]
+    public async Task SubscriptionPrioritiesDefaultInspectCancelAndReplace()
+    {
+        using var peer = await Peer.Open();
+        var ditto = peer.Db;
+        Assert.Null(new DittoSyncSubscriptionOptions().Priority);
+        using var defaultSubscription = ditto.Sync.RegisterSubscription("SELECT * FROM tasks");
+        Assert.Equal(DittoSyncSubscriptionPriority.Normal, defaultSubscription.Priority);
+
+        foreach (var priority in new[] {
+            DittoSyncSubscriptionPriority.High, DittoSyncSubscriptionPriority.Normal,
+            DittoSyncSubscriptionPriority.Low, DittoSyncSubscriptionPriority.Bulk })
+        {
+            using var subscription = SubscribeWithPriority(ditto, priority);
+            Assert.Equal(priority, subscription.Priority);
+            subscription.Cancel();
+            Assert.True(subscription.IsCancelled);
+            subscription.Cancel(); // cancellation is idempotent
+        }
+
+        var original = SubscribeWithPriority(ditto, DittoSyncSubscriptionPriority.Low);
+        original.Cancel();
+        original.Dispose();
+        using var replacement = SubscribeWithPriority(ditto, DittoSyncSubscriptionPriority.High);
+        Assert.Equal(DittoSyncSubscriptionPriority.High, replacement.Priority);
+        Assert.False(replacement.IsCancelled);
+        replacement.Cancel();
+        defaultSubscription.Cancel();
+    }
+
+    [Fact]
+    public async Task DiskUsageObserverCanStopRepeatedly()
+    {
+        using var peer = await Peer.Open();
+        var ditto = peer.Db;
+        // snippet:start csharp-observability-disk-usage
+        var observer = ditto.DiskUsage.Observe(usage =>
+            Console.WriteLine($"store size: {usage.SizeInBytes} bytes"));
+        observer.Stop();
+        observer.Stop(); // safe on 5.3.0-rc.5, including the Dispose that follows
+        observer.Dispose();
+        // snippet:end csharp-observability-disk-usage
+        await Task.CompletedTask;
+    }
+#endif
 
     [Fact]
     public async Task ObserverLifetime()

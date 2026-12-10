@@ -14,7 +14,7 @@
 - [13. Worked examples (movies dataset)](#13-worked-examples-movies-dataset)
 
 Covers Ditto SDK 4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0; version-specific notes remain inline. Read only the topic needed.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-specific notes remain inline. Read only the topic needed.
 
 For movies/reviews examples, see the [schema](schema.md) only when adapting those examples; other examples define their own fields.
 
@@ -193,6 +193,11 @@ When `GROUP BY` is present:
 - Per-group memory grows with the cardinality of the grouping keys — keep an eye on high-cardinality keys.
 - A document whose grouping expression errors out is silently skipped.
 
+**SDK 5.3 numeric equality:** numerically equal integers and floats (`1` and `1.0`)
+form one group, including when nested in arrays or objects. Mixed numeric data can
+therefore produce fewer groups than earlier releases. The same equality rule applies
+to `DISTINCT` aggregates; see [sdk-5.3.md](sdk-5.3.md).
+
 ### 7.1 Single-key grouping
 
 ```sql
@@ -229,7 +234,7 @@ GROUP BY director.name, year - (year % 10)
 ORDER BY director, decade;
 ```
 
-See [`functions.md`](functions.md) for the aggregate function set (`count`, `sum`, `avg`, `min`, `max`, `mid`, `median`) available on all three supported SDK versions.
+See [`functions.md`](functions.md) for the aggregate function set (`count`, `sum`, `avg`, `min`, `max`, `mid`, `median`) available on all five supported SDK versions.
 
 ---
 
@@ -239,7 +244,9 @@ See [`functions.md`](functions.md) for the aggregate function set (`count`, `sum
 HAVING <expr>
 ```
 
-Post-grouping filter. Aggregates inside `HAVING` are evaluated per group.
+Post-grouping filter. Aggregates inside `HAVING` are evaluated per group. SDK 5.3
+fixes group-key references in `HAVING` (for example, `GROUP BY flag HAVING flag = true`)
+returning no rows.
 
 - **With `GROUP BY`:** the usual aggregate-filtering use case.
 - **Without `GROUP BY`:** `HAVING` cannot reference aggregates and degenerates into a `WHERE`-like filter — but **without index push-down**. Prefer `WHERE` when no aggregate is needed.

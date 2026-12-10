@@ -1,6 +1,6 @@
 ---
 title: DQL operators reference
-description: Complete operator catalog with precedence, NULL/MISSING semantics, and 4-valued logic. Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0; version-gated features are tagged inline.
+description: Complete operator catalog with precedence, NULL/MISSING semantics, and 4-valued logic. Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-gated features are tagged inline.
 ---
 
 # DQL operators reference
@@ -22,9 +22,9 @@ description: Complete operator catalog with precedence, NULL/MISSING semantics, 
 
 > All examples in this file query the `movies` / `reviews` schema documented in [`schema.md`](schema.md).
 
-Authoritative catalog of every operator usable on **Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0**. Sections are ordered so that the high-traffic answers (precedence, comparison, NULL/MISSING, logical) come first.
+Authoritative catalog of every operator usable on **Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0**. Sections are ordered so that the high-traffic answers (precedence, comparison, NULL/MISSING, logical) come first.
 
-Unless a section carries an "Available in:" note, the operator works identically on 4.14.x, 5.0.x, 5.1.x and 5.2.0. Functions referenced from this file (`array_contains`, `regexp_like`, conditional helpers, type predicates, etc.) live in [`functions.md`](functions.md).
+Unless a section carries an "Available in:" note, the operator works identically on 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. Functions referenced from this file (`array_contains`, `regexp_like`, conditional helpers, type predicates, etc.) live in [`functions.md`](functions.md).
 
 ---
 
@@ -375,7 +375,7 @@ WHERE ratings IS UNKNOWN                    -- absent or explicitly null
 
 ## 11. `XOR` — unsupported
 
-> **Unsupported on every tested release:** Ditto SDK 4.14.6, 5.0.3, 5.1.0 and 5.2.0.
+> **Unsupported on every tested release:** Ditto SDK 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5.
 
 The harness verifies that 4.14.6 rejects `XOR` with "XOR is not supported" and all
 three tested v5 releases reject it with a parser error. A recognized keyword does

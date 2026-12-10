@@ -7,7 +7,7 @@
 - [9. `ADVISE` / `ADVISE AND PROVISION` (SDK 5.1+)](#9-advise--advise-and-provision-sdk-51)
 
 Topic index: [indexing.md](indexing.md). Covers Ditto SDK 4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0; version-specific notes remain inline. Read only the topic needed.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-specific notes remain inline. Read only the topic needed.
 
 For movies/reviews examples, see the [schema](schema.md) only when adapting those examples; other examples define their own fields.
 
@@ -48,7 +48,7 @@ WHERE year = 2010
 ORDER BY ratings.imdb DESC;
 ```
 
-> **Available in:** all supported versions (4.14.x, 5.0.x, 5.1.x and 5.2.0) — the `EXPLAIN` examples below.
+> **Available in:** all supported versions (4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0) — the `EXPLAIN` examples below.
 
 Expect a single `IndexScan` operator referencing `movies_year_imdb`. No `Fetch`, no `Sort`.
 

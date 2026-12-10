@@ -11,7 +11,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -36,7 +37,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -61,7 +63,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -84,7 +87,8 @@
     "query": "UPDATE movies\nSET is_classic = true\nWHERE year < 1980\nRETURNING _id, title",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -103,7 +107,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -122,7 +127,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -147,7 +153,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -184,7 +191,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -202,7 +210,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -227,7 +236,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -245,7 +255,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -269,7 +280,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -287,7 +299,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -306,7 +319,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -324,7 +338,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -350,7 +365,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -369,7 +385,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -388,7 +405,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -407,7 +425,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -426,7 +445,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -451,7 +471,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -468,7 +489,8 @@
     "query": "SELECT r._id, r.score, r.user_id, m.title, m.year\nFROM reviews r\nINNER JOIN movies m ON r.movie_id = m._id\nORDER BY r.created_at DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -487,7 +509,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -504,7 +527,8 @@
     "query": "SELECT m._id, m.title,\n       COUNT(r._id)      AS review_count,\n       coalesce(AVG(r.score), 0) AS avg_score\nFROM movies m\nLEFT OUTER JOIN reviews r ON r.movie_id = m._id\nGROUP BY m._id, m.title\nORDER BY review_count DESC, m.title ASC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -527,7 +551,8 @@
     "query": "SELECT m._id, m.title, AVG(r.score) AS avg_score\nFROM movies m\nINNER JOIN reviews r ON r.movie_id = m._id\nGROUP BY m._id, m.title\nHAVING AVG(r.score) >= 8.0\nORDER BY avg_score DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -544,7 +569,8 @@
     "query": "SELECT m._id, m.title, m.year\nFROM movies m\nLEFT OUTER JOIN reviews r ON r.movie_id = m._id\nWHERE r._id IS MISSING\nORDER BY m.year DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -566,7 +592,8 @@
     "query": "CREATE INDEX IF NOT EXISTS reviews_movie_created\n  ON reviews (movie_id ASC, created_at DESC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -583,7 +610,8 @@
     "query": "SELECT r._id, r.score, r.user_id, m.title\nFROM reviews r\nINNER JOIN movies m ON r.movie_id = m._id\nWHERE r.movie_id = 'tt0111161'\nORDER BY r.created_at DESC\nLIMIT 20",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -602,7 +630,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -621,7 +650,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -640,7 +670,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -665,7 +696,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -684,7 +716,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -703,7 +736,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -722,7 +756,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -741,7 +776,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -764,7 +800,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -783,7 +820,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -806,7 +844,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -825,7 +864,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -844,7 +884,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -868,7 +909,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -891,7 +933,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -908,7 +951,8 @@
     "query": "SELECT o._id, o.total, s.store_name, s.location.city\nFROM orders AS o\nINNER JOIN stores AS s ON o.store_id = s._id\nWHERE o._id = 'order_20221210_0001'",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -925,7 +969,8 @@
     "query": "SELECT o._id, o.total, o.order_date, c.first_name, c.last_name\nFROM orders AS o\nINNER JOIN customers AS c ON o.customer_id = c._id\nWHERE o.deleted = false\nORDER BY o.order_date DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -951,7 +996,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -968,7 +1014,8 @@
     "query": "SELECT i._id, i.quantity, i.line_total, p.product_name, p.base_price\nFROM order_items AS i\nINNER JOIN products AS p ON i.product_id = p._id\nWHERE i.order_id = 'order_20221210_0001'\nORDER BY i._id",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -994,7 +1041,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1011,7 +1059,8 @@
     "query": "SELECT s._id, s.store_name, SUM(o.total) AS revenue\nFROM stores AS s\nINNER JOIN orders AS o ON o.store_id = s._id\nWHERE o.deleted = false\nGROUP BY s._id, s.store_name\nORDER BY revenue DESC",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1033,7 +1082,8 @@
     "query": "SELECT s._id, s.store_name, SUM(o.total) AS revenue\nFROM stores AS s\nINNER JOIN orders AS o ON o.store_id = s._id\nWHERE o.deleted = false\nGROUP BY s._id, s.store_name\nHAVING SUM(o.total) > 300000\nORDER BY revenue DESC",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1057,7 +1107,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1074,7 +1125,8 @@
     "query": "SELECT c._id, c.first_name, c.last_name\nFROM customers AS c\nLEFT OUTER JOIN orders AS o ON o.customer_id = c._id\nWHERE o._id IS MISSING AND c.deleted = false\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1091,7 +1143,8 @@
     "query": "SELECT o._id AS order_ref, o.total AS amount, s.store_name AS store\nFROM orders AS o\nINNER JOIN stores AS s ON o.store_id = s._id\nWHERE o.deleted = false\nORDER BY s.store_name\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1115,7 +1168,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1132,7 +1186,8 @@
     "query": "CREATE INDEX IF NOT EXISTS orders_store_date ON orders (store_id ASC, order_date DESC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1149,7 +1204,8 @@
     "query": "SELECT p._id, p.product_name, SUM(i.stock_level) AS units_on_hand, SUM(i.stock_level * p.cost) AS inventory_value\nFROM inventory AS i\nINNER JOIN products AS p ON i.product_id = p._id\nWHERE i.deleted = false\nGROUP BY p._id, p.product_name\nORDER BY inventory_value DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1174,7 +1230,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1193,7 +1250,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1212,7 +1270,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1231,7 +1290,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1250,7 +1310,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1269,7 +1330,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1288,7 +1350,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1307,7 +1370,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1318,7 +1382,7 @@
     "id": "sk_expressions_077f4b3a",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 52,
+      "line": 61,
       "heading": "## 1. Literals"
     },
     "query": "SELECT * FROM movies WHERE year = 1994",
@@ -1326,7 +1390,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1337,7 +1402,7 @@
     "id": "sk_expressions_ae09b4f1",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 84,
+      "line": 93,
       "heading": "## 2. Identifiers"
     },
     "query": "\nSELECT title, array_length(`cast`) AS cast_size FROM movies\nORDER BY cast_size DESC LIMIT 5",
@@ -1345,7 +1410,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1360,7 +1426,7 @@
     "id": "sk_expressions_af2b6349",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 105,
+      "line": 114,
       "heading": "## 3. Parameters"
     },
     "query": "\nSELECT title, ratings.imdb FROM movies\nWHERE year = 2010\nORDER BY ratings.imdb DESC\nLIMIT 25",
@@ -1368,7 +1434,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1379,7 +1446,7 @@
     "id": "sk_expressions_7fd01296",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 147,
+      "line": 156,
       "heading": "### Examples against `movies`"
     },
     "query": "\nSELECT title, director.name AS director FROM movies",
@@ -1387,7 +1454,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1398,14 +1466,15 @@
     "id": "sk_expressions_7fb0f1ef",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 177,
+      "line": 186,
       "heading": "## 5. `CASE` — simple form"
     },
     "query": "\nSELECT\n  title,\n  CASE genres[0]\n    WHEN 'Drama'  THEN 1\n    WHEN 'Comedy' THEN 2\n    WHEN 'Action' THEN 3\n    ELSE 0\n  END AS genre_score\nFROM movies\nORDER BY genre_score DESC, title",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1420,14 +1489,15 @@
     "id": "sk_expressions_80b3cf31",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 209,
+      "line": 218,
       "heading": "## 6. `CASE` — searched form"
     },
     "query": "\nSELECT\n  title,\n  CASE\n    WHEN ratings.imdb >= 9 THEN 'masterpiece'\n    WHEN ratings.imdb >= 7 THEN 'good'\n    WHEN ratings.imdb IS MISSING THEN 'unrated'\n    ELSE 'meh'\n  END AS verdict\nFROM movies\nORDER BY title",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1442,14 +1512,15 @@
     "id": "sk_expressions_813da7fa",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 246,
+      "line": 255,
       "heading": "## 7. `ANY ... IN ... SATISFIES ... END`"
     },
     "query": "\nSELECT title FROM movies\nWHERE ANY actor IN `cast` SATISFIES actor.name = 'Morgan Freeman' END",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1460,14 +1531,15 @@
     "id": "sk_expressions_3ecc3b11",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 266,
+      "line": 275,
       "heading": "## 8. `EVERY ... IN ... SATISFIES ... END`"
     },
     "query": "\nSELECT title FROM movies\nWHERE EVERY actor IN `cast` SATISFIES actor.role IS NOT MISSING AND actor.role <> '' END",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {}
@@ -1476,14 +1548,15 @@
     "id": "sk_expressions_5186ce42",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 286,
+      "line": 295,
       "heading": "## 9. `ANY AND EVERY ... IN ... SATISFIES ... END`"
     },
     "query": "\nSELECT title FROM movies\nWHERE ANY AND EVERY actor IN `cast`\n  SATISFIES actor.role IS NOT MISSING AND actor.role <> '' END",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {}
@@ -1492,14 +1565,15 @@
     "id": "sk_expressions_2f74bffa",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 304,
+      "line": 313,
       "heading": "## 10. `IN` vs `WITHIN` inside quantifiers and comprehensions"
     },
     "query": "\nSELECT title FROM movies\nWHERE ANY v IN ratings SATISFIES v IS NULL END",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1510,14 +1584,15 @@
     "id": "sk_expressions_eb4b6205",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 340,
+      "line": 349,
       "heading": "## 11. `ARRAY expr FOR ... IN ... [WHEN ...] END`"
     },
     "query": "\nSELECT\n  _id,\n  title,\n  ARRAY actor.name FOR actor IN `cast` END AS cast_names\nFROM movies",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1528,14 +1603,15 @@
     "id": "sk_expressions_cb3e7cd7",
     "source": {
       "file": "skills/write-dql/references/expressions.md",
-      "line": 376,
+      "line": 385,
       "heading": "## 12. `OBJECT NameExpr : ValueExpr FOR ... IN ... [WHEN ...] END`"
     },
     "query": "\nSELECT\n  _id,\n  title,\n  OBJECT actor.name : actor.role FOR actor IN `cast` END AS cast_by_name\nFROM movies",
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1554,7 +1630,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1573,7 +1650,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1592,7 +1670,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1611,7 +1690,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1630,7 +1710,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1649,7 +1730,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1668,7 +1750,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1687,7 +1770,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1706,7 +1790,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1729,7 +1814,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1748,7 +1834,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1767,7 +1854,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1786,7 +1874,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1805,7 +1894,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1824,7 +1914,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1843,7 +1934,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1862,7 +1954,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1881,7 +1974,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1900,7 +1994,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1922,7 +2017,8 @@
     "query": "\nCREATE INDEX IF NOT EXISTS movies_year_imdb\n  ON movies (year ASC, ratings.imdb DESC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1941,7 +2037,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1958,7 +2055,8 @@
     "query": "CREATE INDEX IF NOT EXISTS movies.movies_year_imdb\n  (year ASC, ratings.imdb DESC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1977,7 +2075,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -1996,7 +2095,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2015,7 +2115,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2032,7 +2133,8 @@
     "query": "CREATE INDEX IF NOT EXISTS movies_year_imdb\n  ON movies (year ASC, ratings.imdb DESC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2051,7 +2153,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2068,7 +2171,8 @@
     "query": "CREATE INDEX movies_year_director_box\n  ON movies (year DESC, director.name ASC, box_office_millions ASC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2087,7 +2191,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2106,7 +2211,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2125,7 +2231,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2136,13 +2243,14 @@
     "id": "sk_joins_62a39f82",
     "source": {
       "file": "skills/write-dql/references/joins.md",
-      "line": 45,
+      "line": 50,
       "heading": "### 14.1 Inner join — projection from both sides"
     },
     "query": "\nSELECT r._id, r.score, r.user_id, m.title, m.year\nFROM reviews r\nINNER JOIN movies m ON r.movie_id = m._id\nORDER BY r.score DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2153,7 +2261,7 @@
     "id": "sk_joins_89fbff20",
     "source": {
       "file": "skills/write-dql/references/joins.md",
-      "line": 60,
+      "line": 65,
       "heading": "### 14.2 Inner join — FK on the right side needs an index"
     },
     "query": "CREATE INDEX IF NOT EXISTS reviews_movie_id ON reviews (movie_id)",
@@ -2161,7 +2269,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2172,13 +2281,14 @@
     "id": "sk_joins_1feb69d6",
     "source": {
       "file": "skills/write-dql/references/joins.md",
-      "line": 66,
+      "line": 71,
       "heading": "### 14.2 Inner join — FK on the right side needs an index"
     },
     "query": "\nSELECT m._id, m.title, r.score, r.user_id\nFROM movies m\nINNER JOIN reviews r ON r.movie_id = m._id\nORDER BY m.title ASC, r.score DESC\nLIMIT 20",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2189,13 +2299,14 @@
     "id": "sk_joins_e6d62436",
     "source": {
       "file": "skills/write-dql/references/joins.md",
-      "line": 79,
+      "line": 84,
       "heading": "### 14.3 Outer join + aggregation — reviews per movie"
     },
     "query": "\nSELECT m._id, m.title,\n       COUNT(r._id) AS review_count,\n       coalesce(AVG(r.score), 0) AS avg_score\nFROM movies m\nLEFT OUTER JOIN reviews r ON r.movie_id = m._id\nGROUP BY m._id, m.title\nORDER BY review_count DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false
   },
@@ -2203,13 +2314,14 @@
     "id": "sk_joins_b1447007",
     "source": {
       "file": "skills/write-dql/references/joins.md",
-      "line": 95,
+      "line": 100,
       "heading": "### 14.4 Join + HAVING — keep only well-reviewed movies"
     },
     "query": "SELECT m._id, m.title, AVG(r.score) AS avg_score\nFROM movies m\nINNER JOIN reviews r ON r.movie_id = m._id\nGROUP BY m._id, m.title\nHAVING AVG(r.score) >= 8.0\nORDER BY avg_score DESC",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2220,13 +2332,14 @@
     "id": "sk_joins_2cf819dc",
     "source": {
       "file": "skills/write-dql/references/joins.md",
-      "line": 108,
+      "line": 113,
       "heading": "### 14.5 Anti-join — movies with no reviews"
     },
     "query": "SELECT m._id, m.title, m.year\nFROM movies m\nLEFT OUTER JOIN reviews r ON r.movie_id = m._id\nWHERE r._id IS MISSING\nORDER BY m.year DESC\nLIMIT 10",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2268,7 +2381,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2294,7 +2408,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2319,7 +2434,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2344,7 +2460,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -2366,7 +2483,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2385,7 +2503,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2410,7 +2529,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2436,7 +2556,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2461,7 +2582,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2486,7 +2608,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2505,7 +2628,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2524,7 +2648,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2551,7 +2676,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -2576,7 +2702,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -2598,7 +2725,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2617,7 +2745,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2635,7 +2764,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -2657,7 +2787,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2676,7 +2807,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2694,7 +2826,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {}
@@ -2710,7 +2843,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2729,7 +2863,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2748,7 +2883,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2767,7 +2903,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2786,7 +2923,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2805,7 +2943,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2824,7 +2963,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2843,7 +2983,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2862,7 +3003,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2881,7 +3023,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2900,7 +3043,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2919,7 +3063,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {}
@@ -2948,7 +3093,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2967,7 +3113,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -2989,7 +3136,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3023,7 +3171,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3045,7 +3194,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3064,7 +3214,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3083,7 +3234,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3102,7 +3254,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3119,7 +3272,8 @@
     "query": "\nCREATE INDEX IF NOT EXISTS movies_year_imdb\n  ON movies (year ASC, ratings.imdb DESC)",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3138,7 +3292,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3157,7 +3312,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3176,7 +3332,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3195,7 +3352,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3214,7 +3372,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3233,7 +3392,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3252,7 +3412,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3271,7 +3432,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3290,7 +3452,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3309,7 +3472,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3328,7 +3492,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3347,7 +3512,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3366,7 +3532,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3385,7 +3552,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3404,7 +3572,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3423,7 +3592,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3442,7 +3612,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -3467,7 +3638,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3486,7 +3658,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3505,7 +3678,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3524,7 +3698,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3543,7 +3718,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -3565,7 +3741,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3584,7 +3761,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3603,7 +3781,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3622,7 +3801,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3641,7 +3821,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {}
@@ -3658,7 +3839,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3677,7 +3859,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3695,7 +3878,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3706,7 +3890,7 @@
     "id": "sk_select_basics_6fd5fb19",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 198,
+      "line": 203,
       "heading": "### 7.1 Single-key grouping"
     },
     "query": "\nSELECT year, count(*) AS n\nFROM movies\nGROUP BY year\nORDER BY n DESC, year DESC",
@@ -3714,7 +3898,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3729,7 +3914,7 @@
     "id": "sk_select_basics_46c615a9",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 214,
+      "line": 219,
       "heading": "### 7.2 Multi-key grouping"
     },
     "query": "\nSELECT year, genres[0] AS primary_genre, count(*) AS n\nFROM movies\nGROUP BY year, genres[0]\nORDER BY year DESC, n DESC",
@@ -3737,7 +3922,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3753,7 +3939,7 @@
     "id": "sk_select_basics_00b7c745",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 247,
+      "line": 254,
       "heading": "## 8. HAVING"
     },
     "query": "\nSELECT\n  director.name      AS director,\n  count(*)           AS films,\n  avg(ratings.imdb)  AS avg_imdb\nFROM movies\nGROUP BY director.name\nHAVING count(*) >= 3\n   AND avg(ratings.imdb) > 8.0\nORDER BY avg_imdb DESC",
@@ -3761,7 +3947,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3772,7 +3959,7 @@
     "id": "sk_select_basics_b47e687f",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 281,
+      "line": 288,
       "heading": "## 9. ORDER BY"
     },
     "query": "\nSELECT title, ratings.imdb AS imdb\nFROM movies\nORDER BY imdb DESC, title ASC\nLIMIT 10",
@@ -3780,7 +3967,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3795,7 +3983,7 @@
     "id": "sk_select_basics_745e6a78",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 303,
+      "line": 310,
       "heading": "### NULL / MISSING in ORDER BY"
     },
     "query": "SELECT title, box_office_millions\nFROM movies\nWHERE box_office_millions IS NOT MISSING\nORDER BY box_office_millions DESC\nLIMIT 20",
@@ -3803,7 +3991,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3818,7 +4007,7 @@
     "id": "sk_select_basics_958b2142",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 322,
+      "line": 329,
       "heading": "## 10. LIMIT / OFFSET"
     },
     "query": "\nSELECT _id, title, year FROM movies\nORDER BY released DESC\nLIMIT 20",
@@ -3826,7 +4015,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3842,7 +4032,7 @@
     "id": "sk_select_basics_1ee66282",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 367,
+      "line": 374,
       "heading": "## 11. Cross-type sort order"
     },
     "query": "\n\nSELECT title, box_office_millions FROM movies\nORDER BY box_office_millions ASC",
@@ -3850,7 +4040,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3861,7 +4052,7 @@
     "id": "sk_select_basics_2eb0da73",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 379,
+      "line": 386,
       "heading": "## 11. Cross-type sort order"
     },
     "query": "SELECT title, box_office_millions FROM movies\nORDER BY ifmissingornull(box_office_millions, -1) DESC",
@@ -3869,7 +4060,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3884,7 +4076,7 @@
     "id": "sk_select_basics_3371cb83",
     "source": {
       "file": "skills/write-dql/references/select-basics.md",
-      "line": 392,
+      "line": 399,
       "heading": "## 13. Worked examples (movies dataset)"
     },
     "query": "\nSELECT _id, title, ratings.imdb AS imdb\nFROM movies\nWHERE ratings.imdb IS NOT MISSING\nORDER BY imdb DESC\nLIMIT 10",
@@ -3892,7 +4084,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3916,7 +4109,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -3935,7 +4129,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -3960,7 +4155,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -3985,7 +4181,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4012,7 +4209,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4035,7 +4233,8 @@
     "query": "INSERT INTO reviews DOCUMENTS\n  ({ 'movie_id': 'tt0111161', 'user_id': 'u-99', 'score': 5,\n     'comment': 'Perfect.', 'created_at': '2024-06-01T12:00:00Z' })\nRETURNING _id, movie_id, score",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4055,7 +4254,8 @@
     "query": "\nINSERT INTO movies_archive SELECT * FROM movies WHERE year < 1950",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4074,7 +4274,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4099,7 +4300,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4124,7 +4326,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4150,7 +4353,8 @@
     "query": "\nUPDATE movies\nSET is_classic = true\nWHERE year < 1980\nRETURNING _id, title, year, is_classic",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4172,7 +4376,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4213,7 +4418,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4235,7 +4441,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4257,7 +4464,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4279,7 +4487,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4298,7 +4507,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4324,7 +4534,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4350,7 +4561,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4369,7 +4581,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4388,7 +4601,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4414,7 +4628,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4440,7 +4655,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4459,7 +4675,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4478,7 +4695,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4497,7 +4715,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4516,7 +4735,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4535,7 +4755,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4554,7 +4775,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4573,7 +4795,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4592,7 +4815,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4611,7 +4835,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4630,7 +4855,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4649,7 +4875,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4668,7 +4895,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4687,7 +4915,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false
   },
@@ -4703,7 +4932,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4722,7 +4952,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [
@@ -4744,7 +4975,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4761,7 +4993,8 @@
     "query": "\nSHOW ALL LIKE 'transport_%'",
     "availableIn": [
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4791,7 +5024,8 @@
     "availableIn": [
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4810,7 +5044,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4829,7 +5064,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4854,7 +5090,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4873,7 +5110,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4892,7 +5130,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4911,7 +5150,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4930,7 +5170,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -4949,7 +5190,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4974,7 +5216,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -4999,7 +5242,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -5025,7 +5269,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -5051,7 +5296,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -5078,7 +5324,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -5103,7 +5350,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -5128,7 +5376,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "preQueries": [
@@ -5155,7 +5404,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -5166,7 +5416,7 @@
     "id": "sk_versions_3e752b65",
     "source": {
       "file": "skills/write-dql/references/versions.md",
-      "line": 99,
+      "line": 107,
       "heading": "### 7.2 Detect the strict-mode flip from inside DQL"
     },
     "query": "\nSHOW dql_strict_mode",
@@ -5174,7 +5424,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "expect": {
@@ -5185,7 +5436,7 @@
     "id": "sk_versions_a7a6d942",
     "source": {
       "file": "skills/write-dql/references/versions.md",
-      "line": 112,
+      "line": 120,
       "heading": "### 7.2 Detect the strict-mode flip from inside DQL"
     },
     "query": "\nALTER SYSTEM SET dql_strict_mode = false",
@@ -5193,7 +5444,8 @@
       "4.14.x",
       "5.0.x",
       "5.1.x",
-      "5.2.x"
+      "5.2.x",
+      "5.3.x"
     ],
     "expectError": false,
     "postQueries": [

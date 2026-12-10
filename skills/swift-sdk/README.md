@@ -36,18 +36,21 @@ Deliberately **out of scope** — these have their own skills:
 ## Supported versions
 
 New apps/POCs use the latest stable release checked through SwiftPM. **5.2.0 is
-the latest release known to this skill**, not a hard-coded recommendation. The
-generator resolves stable package tags and writes the selected exact version.
+the latest stable release known to this skill**; **5.3.0-rc.5** is a release
+candidate and may change before 5.3.0 final — not a hard-coded recommendation. The
+generator resolves stable package tags by default and writes the selected exact
+version; an explicit `major.minor.patch-rc.N` pin is supported for RC validation.
 
 | Ditto SDK | Verified patch | Status |
 |---|---|---|
 | 5.1.x | 5.1.0 | Historical compatibility baseline. |
 | 5.0.x | 5.0.3 | Supported. `deliverOn:` is ignored on this line. |
 | 4.14.x | 4.14.6 | **LTS** — v4 receives 18 months of long-term support, extending to Dec 2027 (`sdk/latest/v5-whats-new.mdx:266`). No 5.x line is designated LTS anywhere. Do not pin 4.14.5; the release notes identify it as regressed. |
-| 5.2.x | 5.2.0 | Latest known baseline; stable additions and Data Streams preview. See [5.2 changes](references/sdk-5.2.md). |
+| 5.2.x | 5.2.0 | Latest known stable baseline; stable additions and Data Streams preview. See [5.2 changes](references/sdk-5.2.md). |
+| 5.3.x | 5.3.0-rc.5 | **Release candidate** — subscription priorities, nonblocking async `execute`/`login`, classified login errors. See [5.3 changes](references/sdk-5.3.md) for the RC evidence limits: the full RC leg (114 tests plus the minimal app) passed on macOS and the RC compiles on every supported Apple platform (iOS device with code signing disabled); no physical-device execution or radio behavior, and the login probes use a mocked rejecting server. |
 
 4.12.x and 4.13.x are **not** documented lines. A project on either is told that this
-skill's verified code targets 4.14.6, 5.0.3, 5.1.0 or 5.2.0.
+skill's verified code targets 4.14.6, 5.0.3, 5.1.0, 5.2.0 or 5.3.0-rc.5.
 
 ## Capability map
 
@@ -86,7 +89,7 @@ Rows that are not `Support: yes`:
   `Ditto.open(config:)`, `Ditto.openSync(config:)` and `Ditto.config` are labelled
   *(Preview)* in the release notes (`sdk/v4/release-notes/swift.mdx:419,421,427`). There
   is no opt-in flag — using the type is the opt-in. They are GA on 5.0.x and later. The
-  skill recommends them on all four lines because the alternative,
+  skill recommends them on all four stable lines through 5.2.0 because the alternative,
   `Ditto(identity:persistenceDirectory:)`, is deprecated on 4.14.x and removed in v5.
   **Stability:** the preview label means "this is the shape v5 standardizes on", which is
   what shipped; it does not mean the API is unstable.
@@ -124,8 +127,21 @@ beginning `sdk/` or `snippets/` are pages of the published documentation at
 
 **Executed against:** Ditto **4.14.6**, **5.0.3**, **5.1.0** and **5.2.0** on Apple silicon. The code
 samples and both examples are compiled for macOS, iOS Simulator, iOS device and Mac
-Catalyst on all four versions, and the minimal app is run in CI. Contributors: see
+Catalyst on those four stable versions, and the minimal app is run in CI. Contributors: see
 `tests/swift-sdk/README.md` in the agent-skills repository.
+
+**5.3.0-rc.5 (release candidate):** the full RC leg — 114 tests plus the minimal
+app — passed on macOS, Apple silicon, and `build-platforms.sh 5.3.0-rc.5` compiled
+every supported Apple platform (macOS AppKit, iOS Simulator, iOS device with code
+signing disabled, Mac Catalyst, all arm64). That covers the subscription-priority
+probes (default `.normal`, all four priorities round-tripping, cancel and
+replace), nonblocking `execute`/`login` yielding a `@MainActor` caller, and
+classified `.credentialsRejected`/`.retryableOrUnknown` login errors. The platform
+result is compile-only — no physical-device run, and radio behavior is unexecuted —
+and the login classification evidence comes from the fixture's intentionally mocked
+loopback server that rejects credentials, not a real Portal login. Nothing here
+licenses calling 5.3.0 features stable; anything may change before 5.3.0 final. See
+[5.3 changes](references/sdk-5.3.md).
 
 **Not covered by automated tests:**
 

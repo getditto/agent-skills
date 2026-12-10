@@ -18,11 +18,12 @@ this file carries the per-API table and the reasoning.
 |---|---|
 | `Ditto.open(config:)` | `async throws`, and **nonisolated**, so it runs on the cooperative pool rather than the caller's actor. Awaiting it from `@MainActor` does not block the main thread. |
 | `Ditto.openSync(config:)` | `throws`; blocks the calling thread for the whole open — on the main thread that is a launch-watchdog risk. |
-| `store.execute(query:arguments:)` | `async throws` and nonisolated, like `open`: it leaves your actor, then occupies one cooperative-pool thread for the whole statement — there is no suspension point inside it. Fine for ordinary statements; a very large one is worth keeping off a saturated pool. |
+| `store.execute(query:arguments:)` | `async throws` and nonisolated. On 5.2.0 and earlier it leaves your actor, then occupies one cooperative-pool thread for the whole statement. On 5.3.0-rc.5 it also suspends without blocking the caller while the query runs ([sdk-5.3.md](sdk-5.3.md)). |
 | `store.registerObserver(…, deliverOn:)`, `store.fetchAttachment(…, deliverOn:)` | the given `DispatchQueue`, default `.main` — **`registerObserver` ignores it on 5.0.x** |
 | `sync.registerSubscription` | synchronous, `throws`; no callback |
 | `presence.observe(didChangeHandler:)`, `DittoLogger.setCustomLogCallback` | an SDK thread; not `@Sendable`, not main-queue-guaranteed |
-| `auth.login(…, completion:)` | an SDK thread; the completion **is** `@Sendable` on 5.0.x and later, and is not on 4.14.x |
+| async `auth.login(token:provider:)` | on 5.3.0-rc.5, suspends without blocking a thread while awaiting authentication ([sdk-5.3.md](sdk-5.3.md)) |
+| `auth.login(…, completion:)` | an SDK thread; the completion **is** `@Sendable` on 5.0.x and later, and is not on 4.14.x. Deprecated on 5.3.0-rc.5. |
 | `auth.expirationHandler` | `async`, off the main actor; `@Sendable` on 5.0.x and later, not on 4.14.x |
 | `presence.connectionRequestHandler` | an SDK thread; `@Sendable` on 5.0.x and later, not on 4.14.x |
 

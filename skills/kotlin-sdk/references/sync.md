@@ -4,6 +4,7 @@
 
 - [CAP-07 Sync subscriptions and sync scopes](#cap-07-sync-subscriptions-and-sync-scopes)
   - [Registering](#registering)
+  - [Subscription priorities — 5.3.0-rc.5 only](#subscription-priorities--530-rc5-only)
   - [Cancelling — `close()`, not `cancel()`](#cancelling--close-not-cancel)
   - [Subscription query restrictions](#subscription-query-restrictions)
   - [Sync scopes — DQL, not a Kotlin type](#sync-scopes--dql-not-a-kotlin-type)
@@ -45,6 +46,17 @@ plain `Map<String, Any?>` or a `DittoCborSerializable.Dictionary`
 (<https://docs.ditto.live/sdk/latest/migration-guides/kotlin-v4>).
 
 **Retain the handle.** It is the only way to cancel the subscription later.
+
+### Subscription priorities — 5.3.0-rc.5 only
+
+The trailing registration-options lambda sets
+`DittoSyncSubscriptionPriority` (`High`, `Normal`, `Low`, `Bulk`), defaulting
+to `Normal`, plus `subscription.priority` to read it back and **close +
+replace** to change it — call shapes, executed evidence and the RC caveats
+are in [sdk-5.3.md](sdk-5.3.md). Level semantics and monitoring belong to the
+`sync-subscriptions` [priority reference](../../sync-subscriptions/references/priority.md)
+when installed, or the
+[5.3 RC priority guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority).
 
 ### Cancelling — `close()`, not `cancel()`
 

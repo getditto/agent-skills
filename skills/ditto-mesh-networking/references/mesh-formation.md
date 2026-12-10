@@ -117,7 +117,7 @@ by transport because the underlying radio constraints differ:
 |---|---|---|
 | **LAN** (TCP over Wi-Fi or Ethernet) | Most generous | Ordinary TCP over infrastructure the device is already associated with. Counts inbound + outbound together. |
 | **P2P Wi-Fi** (AWDL, Wi-Fi Aware) | Tighter than LAN | AWDL and Wi-Fi Aware **share a single budget** — they are the Apple and Android implementations of the same idea, a given device only ever runs one of them, and they never interoperate. Counts inbound + outbound together. |
-| **Bluetooth LE** | Tightest | The OS Bluetooth controller has few connection slots, and Ditto shares them with every other BLE app on the device — hence the advice to lower the cap if your app coexists with non-Ditto peripherals. Ditto budgets only the connections it **initiates**; inbound is bounded by the OS Bluetooth stack, not by Ditto. |
+| **Bluetooth LE** | Tightest | The OS Bluetooth controller has few connection slots, and Ditto shares them with every other BLE app on the device — hence the advice to lower the cap if your app coexists with non-Ditto peripherals. Through 5.2, the public setting budgets only outgoing connections. In 5.3+, `mesh_chooser_max_ble_connections` caps inbound + outbound together. |
 | **WebSocket → Ditto Server** | No SDK-side cap | No radio constraint — the connection set is exactly the URLs you configure. |
 
 The exact numbers are internal defaults that change between releases, so they are not
@@ -125,10 +125,13 @@ documented here — design for the *ordering*, not for a count. The practical co
 the one that matters: **on BLE a peer holds only a handful of direct neighbours**, so which
 peers occupy those slots matters far more than it does on LAN.
 
-Two BLE parameters are publicly documented and intended for tuning:
+These BLE parameters are intended for tuning:
 
 ```sql
--- Cap outgoing BLE client connections
+-- 5.3+: cap inbound + outbound BLE connections together
+ALTER SYSTEM SET mesh_chooser_max_ble_connections = 3
+
+-- Through 5.2, or a 5.3 fallback when the new setting is absent: outgoing only
 ALTER SYSTEM SET mesh_chooser_max_active_ble_clients = 3
 
 -- Skip BLE connections to peers that already have a better route into the mesh
@@ -138,14 +141,16 @@ ALTER SYSTEM SET mesh_chooser_avoid_redundant_bluetooth = true
 Lower BLE caps leave more radio capacity for non-Ditto BLE peripherals and reduce overhead,
 at the cost of slower convergence in dense meshes.
 
-**These two behave differently, and the difference is easy to get wrong:**
+**Do not assume these all behave alike:**
 
 - `mesh_chooser_avoid_redundant_bluetooth` is read on **every** mesh-chooser pass, so
   `ALTER SYSTEM` takes effect immediately, whenever you set it.
-- `mesh_chooser_max_active_ble_clients` is **snapshotted when the Ditto instance is
-  constructed**. Setting it afterwards — even before `startSync()` — silently does nothing.
-  Supply it through your SDK's pre-construction configuration layer (environment variable or
-  config file), not via `ALTER SYSTEM` at runtime.
+- The legacy `mesh_chooser_max_active_ble_clients` is **snapshotted when the Ditto instance
+  is constructed**. Setting it afterwards — even before `startSync()` — silently does nothing.
+  Supply connection-limit settings through the pre-open configuration layer rather than
+  relying on runtime `ALTER SYSTEM`.
+- In 5.3+, configure `mesh_chooser_max_ble_connections`; only when it is absent does the
+  deprecated outgoing-only setting act as a fallback.
 
 ### Which peers get chosen
 

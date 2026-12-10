@@ -1,6 +1,6 @@
 ---
 title: DQL expressions reference
-description: Literals, identifiers, parameters, path expressions, CASE, quantifiers (ANY/EVERY SATISFIES), and comprehensions (ARRAY/OBJECT FOR). Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0; some features are 5.0+ only and tagged accordingly.
+description: Literals, identifiers, parameters, path expressions, CASE, quantifiers (ANY/EVERY SATISFIES), and comprehensions (ARRAY/OBJECT FOR). Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0; some features are 5.0+ only and tagged accordingly.
 ---
 
 # DQL expressions reference
@@ -23,11 +23,11 @@ description: Literals, identifiers, parameters, path expressions, CASE, quantifi
 
 > All examples in this file query the `movies` / `reviews` schema documented in [`schema.md`](schema.md).
 
-An **expression** evaluates to a value (or `NULL` / `MISSING`). This file catalogs the expression grammar usable on **Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0** — literals, identifiers, parameters, path expressions, conditional `CASE`, the array/object quantifiers (`ANY`/`EVERY ... SATISFIES`), and the comprehension forms (`ARRAY ... FOR ...`, `OBJECT k:v FOR ...`).
+An **expression** evaluates to a value (or `NULL` / `MISSING`). This file catalogs the expression grammar usable on **Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0** — literals, identifiers, parameters, path expressions, conditional `CASE`, the array/object quantifiers (`ANY`/`EVERY ... SATISFIES`), and the comprehension forms (`ARRAY ... FOR ...`, `OBJECT k:v FOR ...`).
 
 Operators (arithmetic, comparison, logical, `IN`, `LIKE`, `IS NULL`, etc.) live in [`operators.md`](operators.md). Functions (`array_contains`, `cast`, `coalesce`, `regexp_like`, type predicates, aggregates, date helpers) live in [`functions.md`](functions.md). Statement-level clauses (`SELECT`, `WHERE`, `ORDER BY`, `INSERT … DOCUMENTS`, mutators) live in `statements.md` / `select.md`.
 
-Version-gated sections carry an "Available in" callout. Everything else works identically on 4.14.x, 5.0.x, 5.1.x and 5.2.0.
+Version-gated sections carry an "Available in" callout. Everything else works identically on 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 
 ---
 
@@ -48,6 +48,15 @@ DQL literals match JSON for arrays and objects; identifiers and quoting follow S
 | Object       | `{}`, `{ 'name': 'Alice', 'age': 30 }`         |
 
 Array and object literals accept a trailing comma. Both forms can mix any expression types — including nested literals and (for parameters and path expressions) computed values. Object keys must be string literals or parameters; duplicate keys raise an error.
+
+**String escaping on SDK 5.3+:** use a doubled apostrophe inside a single-quoted
+string, as in `'O''Reilly'`. Double-quoted strings do not support doubled double
+quotes; use a backslash escape such as `"O\"Reilly"`. Unrecognized escapes such as
+`\q` remain accepted in 5.3 (currently decoded as `q`) but are deprecated and will
+become errors; write `\\q` for a literal backslash. In double-quoted strings, `\'`
+and raw U+0000–U+001F control characters are also deprecated but accepted in 5.3;
+use an unescaped apostrophe and JSON escapes (`\n`, `\t`, `\u0000`) instead. `\'`
+remains supported in single-quoted strings. See [sdk-5.3.md](sdk-5.3.md).
 
 ```sql
 SELECT * FROM movies WHERE year = 1994

@@ -4,7 +4,7 @@ How to express Ditto Data Streams in Kotlin, on Android and the JVM. Concepts, l
 rules and design patterns live in the `data-streams` skill
 (<https://docs.ditto.live/sdk/latest/sync/data-streams>); this file is the Kotlin spelling
 and what the two-peer Data Streams test CI runs on the JVM reference project
-proved (**executed** on the JVM with 5.0.3, 5.1.0 and 5.2.0). Everything here is
+proved (**executed** on the JVM with 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5). Everything here is
 **Public Preview** and may change without notice.
 
 ## Contents
@@ -235,7 +235,7 @@ Package `com.ditto.kotlin`; entry point `ditto.dataStreams: DittoDataStreamsEndp
 
 ## Observed on the JVM
 
-All **executed** with 5.0.3, 5.1.0 and 5.2.0, same results on each:
+All **executed** with 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5, same results on each:
 
 - Reliability mismatch: `Failed to connect stream: Rejected(ConnectionRejected)`.
 - Invalid topic (`has-dash`, 16 characters, empty, non-ASCII): `Failed to bind topic: Err(InvalidTopic)`;

@@ -43,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: ['5.0.3', '5.1.0', '5.2.0']
+        sdk: ['5.0.3', '5.1.0', '5.2.0', '5.3.0-rc.5']
     defaults:
       run:
         working-directory: tests/js-sdk
@@ -57,13 +57,19 @@ jobs:
           cache: npm
           cache-dependency-path: tests/js-sdk/package-lock.json
       - run: npm ci
+      # The committed lockfile pins 5.3.0-rc.5; older matrix legs downgrade in place.
       - name: Select exact SDK release without changing the committed lockfile
+        if: matrix.sdk != '5.3.0-rc.5'
         run: npm install --no-save --package-lock=false @dittolive/ditto@${{ matrix.sdk }}
-      - run: npm run typecheck
+      - run: npm run typecheck${{ matrix.sdk == '5.3.0-rc.5' && ':rc5' || '' }}
       - run: npm test
+      - run: npm run test:rc5
+        if: matrix.sdk == '5.3.0-rc.5'
       - run: node minimal.mjs
       - run: npx playwright install chromium
       - run: npm run test:browser
+      - run: npm run test:browser:rc5
+        if: matrix.sdk == '5.3.0-rc.5'
       - run: python3 test_artifacts.py
 
   mobile:

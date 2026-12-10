@@ -4,7 +4,7 @@ import path from "node:path";
 
 const dir = path.resolve(import.meta.dirname, "..", "results");
 if (!fs.existsSync(dir)) { console.error("No results/ directory yet"); process.exit(1); }
-const files = fs.readdirSync(dir).filter(f => /^[0-9]+\.[0-9]+\.[0-9]+\.json$/.test(f)).sort();
+const files = fs.readdirSync(dir).filter(f => /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?\.json$/.test(f)).sort();
 if (!files.length) { console.error("No version-result files in results/"); process.exit(1); }
 
 const byId = {};

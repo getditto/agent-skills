@@ -13,7 +13,7 @@
 - [Task 10 — Two-step "join" (top movies by review average)](#task-10--two-step-join-top-movies-by-review-average)
 
 Topic index: [movies-cookbook.md](movies-cookbook.md). Covers Ditto SDK 4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0; version-specific notes remain inline. Read only the topic needed.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-specific notes remain inline. Read only the topic needed.
 
 ## Read patterns
 
@@ -66,7 +66,7 @@ ORDER BY year ASC;
 **v4 fallback:** Quantifier expressions don't exist on 4.14.x. If you must support v4, denormalise an `actor_names` array of strings at write time and use `array_contains`:
 
 ```sql
--- Available in: SDK 4.14+ (all three lines) — array_contains is portable
+-- Available in: SDK 4.14+ (all five lines) — array_contains is portable
 SELECT _id, title, year
 FROM movies
 WHERE array_contains(actor_names, :actor_name)
@@ -92,14 +92,14 @@ WHERE ANY g IN genres SATISFIES g IN ('Drama', 'Crime') END;
 **v4-portable form (also works on 5.0+):**
 
 ```sql
--- Available in: SDK 4.14+ (all three lines)
+-- Available in: SDK 4.14+ (all five lines)
 SELECT _id, title, genres
 FROM movies
 WHERE array_contains(genres, 'Drama')
    OR array_contains(genres, 'Crime');
 ```
 
-**Notes:** The `OR`/`array_contains` form is portable across all three SDK versions and is what to ship when your peer fleet is mixed. The quantifier form scales more cleanly when the candidate list is large or comes from a parameter. See [`functions.md`](../references/functions.md) §5 (array functions) and [`expressions.md`](../references/expressions.md) §7.
+**Notes:** The `OR`/`array_contains` form is portable across all five SDK versions and is what to ship when your peer fleet is mixed. The quantifier form scales more cleanly when the candidate list is large or comes from a parameter. See [`functions.md`](../references/functions.md) §5 (array functions) and [`expressions.md`](../references/expressions.md) §7.
 
 ### Task 7 — Flat view with computed fields
 
@@ -126,7 +126,7 @@ FROM movies
 ORDER BY year DESC;
 ```
 
-**Notes:** Searched `CASE` (no operand between `CASE` and the first `WHEN`) works identically on 5.0.x, 5.1.x and 5.2.0; 4.14.x rejects every `CASE` form (see the note above). `IS MISSING` is the right way to test "field absent" — `IS NULL` matches only an explicit null. See [`expressions.md`](../references/expressions.md) §6.
+**Notes:** Searched `CASE` (no operand between `CASE` and the first `WHEN`) works identically on 5.0.x, 5.1.x, 5.2.0 and 5.3.0; 4.14.x rejects every `CASE` form (see the note above). `IS MISSING` is the right way to test "field absent" — `IS NULL` matches only an explicit null. See [`expressions.md`](../references/expressions.md) §6.
 
 ### Task 8 — Director leaderboard
 
@@ -202,6 +202,6 @@ const topIds = topReviews.items.map(r => r.value.movie_id);
 const movies = await store.execute(step2Query, { top_ids: topIds });
 ```
 
-**Notes:** Use `WHERE _id IN (...)` rather than `USE IDS LIST` — `USE IDS LIST` accepts a single list parameter on SELECT, but the `IN (...)` form is universal across SELECT/UPDATE/DELETE/EVICT/TOMBSTONE and works the same on all three SDK versions. For very long id lists, see the `#max_inlist` directive in [`planner-hints.md`](../references/planner-hints.md) §3.4.
+**Notes:** Use `WHERE _id IN (...)` rather than `USE IDS LIST` — `USE IDS LIST` accepts a single list parameter on SELECT, but the `IN (...)` form is universal across SELECT/UPDATE/DELETE/EVICT/TOMBSTONE and works the same on all five SDK versions. For very long id lists, see the `#max_inlist` directive in [`planner-hints.md`](../references/planner-hints.md) §3.4.
 
 ---

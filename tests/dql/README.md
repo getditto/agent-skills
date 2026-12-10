@@ -10,6 +10,7 @@ Automated tests that run every DQL example query in the `ditto-dql` skill agains
 | `@dittolive/ditto@5.0.3`  | 222 | 36 | 0 | 0 | 0 |
 | `@dittolive/ditto@5.1.0`  | 252 | 6  | 0 | 0 | 0 |
 | `@dittolive/ditto@5.2.0`  | 252 | 6  | 0 | 0 | 0 |
+| `@dittolive/ditto@5.3.0-rc.5` | 252 | 6 | 0 | 0 | 0 |
 
 Catalog size: **258 entries** (plus 18 ignored) extracted from `skills/write-dql/**/*.md`, covering two datasets: `movies-pedagogical` (194 docs) and `retail-1k` (4,859 docs across 8 collections — from the dql-metrics `retail-joins-1k` benchmark fixture).
 
@@ -20,6 +21,8 @@ clock/request timestamps use bounded-time or format checks. Every query has a `F
 clause. A coverage check fails if the index gains a name without a corresponding
 probe or a probe stops calling its named function. This supplements the query catalog;
 it does not exhaust every function overload, null combination or input edge case.
+The 5.3 RC run also executes `runner/sdk53.mjs`, covering numeric equality in scalar
+and nested `GROUP BY`/`DISTINCT` expressions and the new/deprecated string-literal forms.
 
 **Strict-mode baseline:** the runner sets `ALTER SYSTEM SET dql_strict_mode = false` at startup and re-asserts it before every catalog entry, matching the skill's documented assumption (lenient mode on every peer — the 5.x default and the 4.x migration target). On 4.14.6 this flips the peer off its strict factory default; the catalog's own `ALTER SYSTEM` examples can therefore not leak flag state into neighboring entries.
 
@@ -31,7 +34,7 @@ it does not exhaust every function overload, null combination or input edge case
 
 3. **Transformation.** `scripts/transform-dataset.mjs` reads the real `~/Developer/dql-metrics/benchmarks/skills-test/movies.ndjson`, strides across it for an even era distribution, and writes 194 pedagogical-schema docs to `fixtures/movies-pedagogical.ndjson`. This is committed to the repo. The `fixtures/retail/*.ndjson` files come from the dql-metric's `retail-joins-1k` benchmark suite (committed as-is) and are seeded alongside the movies data by `seed-store.mjs`.
 
-4. **Execution.** `runner/run.mjs` (one invocation per SDK version) opens a Ditto Small Peer using the version-shim, seeds the movies dataset, and runs every catalog entry as `[preQueries], query, [postQueries]`. Results are classified and written to `results/<version>.json`.
+4. **Execution.** `runner/run.mjs` (one invocation per SDK version) opens a Ditto Small Peer using the version-shim, seeds the movies dataset, and runs every catalog entry as `[preQueries], query, [postQueries]`. Results are classified and written to `results/<version>.json`. The 5.3 RC runners hold a referenced timer because that RC's native async queries do not keep Node's event loop alive by themselves.
 
 5. **Reporting.** `scripts/report.mjs` produces a unified pass/fail table across versions.
 
@@ -52,9 +55,9 @@ Consequences worth knowing:
 
 - `@dittolive/ditto@4.14.6` (LTS)
 - `@dittolive/ditto@5.0.3`
-- `@dittolive/ditto@5.1.0` ( JOINs, composite indexes, RETURNING, ADVISE)
-
-- `@dittolive/ditto@5.2.0` (latest known baseline; mutation, planner and diagnostics fixes)
+- `@dittolive/ditto@5.1.0` (JOINs, composite indexes, RETURNING, ADVISE)
+- `@dittolive/ditto@5.2.0` (mutation, planner and diagnostics fixes)
+- `@dittolive/ditto@5.3.0-rc.5` (string-literal, numeric-equality and correctness changes)
 
 The 4.14.6 directory is a **Node-only fixture**. Its `.npmrc` disables automatic peer
 installation, preventing unused React Native/Expo applications and their dependencies
@@ -108,6 +111,7 @@ cd tests/dql
 (cd sdks/v5.0.3 && npm ci)
 (cd sdks/v5.1.0 && npm ci)
 (cd sdks/v5.2.0 && npm ci)
+(cd sdks/v5.3.0-rc.5 && npm ci)
 
 # Transform the real movies dataset to pedagogical schema (committed; only re-run if source changes)
 npm run transform
@@ -116,10 +120,11 @@ npm run transform
 ## Running the tests
 
 ```bash
-# All four versions (license picked up from repo-root .env)
+# All five versions (license picked up from repo-root .env)
 npm test
 
-# Single version (v52 also runs runner/sdk52.mjs regression assertions)
+# Single version (v52/v53 also run their dedicated regression assertions)
+npm run test:v53
 npm run test:v52
 npm run test:v51
 npm run test:v5
@@ -135,7 +140,7 @@ npm run check:function-coverage
 DITTO_SDK_VERSION=5.2.0 node runner/functions.mjs
 
 # Capture expected outputs after content changes (rebuilds catalog goldens)
-for v in 4.14.6 5.0.3 5.1.0 5.2.0; do
+for v in 4.14.6 5.0.3 5.1.0 5.2.0 5.3.0-rc.5; do
   DITTO_SDK_VERSION=$v node runner/run.mjs --capture-expected
 done
 node scripts/merge-captured.mjs
@@ -179,6 +184,7 @@ tests/dql/
 ├── runner/
 │   ├── run.mjs                            main runner (one version per invocation)
 │   ├── functions.mjs                      all indexed names: semantic probes + coverage check
+│   ├── sdk53.mjs                          5.3 numeric-equality and string-literal probes
 │   ├── version-shim.mjs                   loads @dittolive/ditto from versioned tree
 │   └── assertions.mjs                     rowCount + firstRow checks
 ├── fixtures/
@@ -188,12 +194,14 @@ tests/dql/
 │   ├── v4.14.6/                           isolated node_modules
 │   ├── v5.0.3/                            isolated node_modules
 │   ├── v5.1.0/                            isolated node_modules
-│   └── v5.2.0/                            isolated node_modules
+│   ├── v5.2.0/                            isolated node_modules
+│   └── v5.3.0-rc.5/                       isolated node_modules
 └── results/                               generated, gitignored
     ├── 4.14.6.json
     ├── 5.0.3.json
     ├── 5.1.0.json
     ├── 5.2.0.json
+    ├── 5.3.0-rc.5.json
     └── report.json
 ```
 

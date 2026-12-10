@@ -105,8 +105,9 @@ where
 // snippet:end rust-observe-channel
 
 // snippet:start rust-heavy-query
-/// `Store::execute` does its work inside the first poll, on the polling thread. Move
-/// large scans and bulk writes off the async workers.
+/// Before 5.3.0, `Store::execute` does its work inside the first poll, on the polling
+/// thread. This helper keeps large scans and bulk writes off async workers on those
+/// releases; on 5.3.0+, execution suspends without blocking the runtime.
 pub async fn count_off_the_runtime(store: Store, query: String) -> anyhow::Result<usize> {
     let runtime = tokio::runtime::Handle::current();
     let result =

@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@dittolive/ditto": "5.2.0",
+    "@dittolive/ditto": "5.3.0-rc.5",
     "expo": "57.0.31",
     "expo-dev-client": "57.0.20",
     "@expo/config-plugins": "57.0.11",

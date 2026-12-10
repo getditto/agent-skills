@@ -14,7 +14,7 @@
 > and Android harness projects, whose build files are in
 > [reference-projects.md](reference-projects.md) — prefer copying them to typing from
 > memory. The Android project builds either line
-> (`-PdittoLine=v4|v5`) and pins AGP 9.5.1; its v5 leg was last run on a Pixel 10a
+> (`-PdittoLine=v4|v5`) and pins AGP 9.5.3; its v5 leg was last run on a Pixel 10a
 > (5.2.0, 5.1.0, 5.0.3) with AGP 9.4.1 at `compileSdk 36`.
 
 ## Mandatory rules, in order
@@ -22,8 +22,9 @@
 1. **Determine the version line before writing any code.** Grep the existing build
    files: `com.ditto:ditto-kotlin` → v5; `live.ditto:ditto` → 4.14.x (Android-only).
    If neither exists, resolve the latest stable release from Maven Central as described
-   in [setup.md](setup.md); 5.2.0 is the latest version this skill knows about. Never mix
-   namespaces: v5 is `com.ditto.kotlin.*`, v4 is `live.ditto.*`.
+   in [setup.md](setup.md); 5.2.0 is the latest stable version this skill knows about,
+   and 5.3.0-rc.5 is a release candidate. Never mix namespaces: v5 is
+   `com.ditto.kotlin.*`, v4 is `live.ditto.*`.
 2. **Use only coordinates from [`versions.md`](versions.md).** Do not invent
    artifacts. v5 JVM requires **two** dependencies — `com.ditto:ditto-kotlin` plus the
    `ditto-binaries` classifier artifact for the host — or the first
@@ -31,8 +32,9 @@
    'libdittoall.dylib' …` (executed).
 3. **Pin the toolchain that is known to work:** JDK 17, `kotlinx-coroutines` 1.11.x,
    Android `minSdk` 24 / `compileSdk` 36 (<https://docs.ditto.live/sdk/latest/install-guides/kotlin>;
-   the 5.x AARs enforce the 36 floor through AAR metadata — a 35 build fails
-   `CheckAarMetadata`, executed; the v4 leg still builds at 35).
+   the 5.0.x–5.2.x AARs enforce the 36 floor through AAR metadata — a 35 build fails
+   `CheckAarMetadata`, executed; 5.3.0-rc.5 declares 34, but that consumer floor was not
+   executed; the v4 leg still builds at 35).
    Kotlin Gradle plugin **≥ 2.2 for 5.1.0 and 5.2.0** — their artifacts depend on `kotlin-stdlib`
    2.3.21 and the compiler reads metadata at most one minor newer; security-updated JVM pin 2.4.21
    on JVM (see [`versions.md`](versions.md) § Kotlin toolchain). Android projects on

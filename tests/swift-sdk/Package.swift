@@ -4,9 +4,10 @@
 //
 // The Ditto version under test is selected by the DITTO_SWIFT_VERSION environment
 // variable, which is read when SwiftPM evaluates this manifest. Supported values are
-// 4.14.6, 5.0.3, 5.1.0 and 5.2.0. The 5.2.0 leg also covers raw-key encryption,
-// startup parameters and Data Streams. All resolve from the same SwiftPM URL, so
-// only the reproducible fixture pin changes between runs.
+// 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5. The 5.2.0+ legs also cover raw-key
+// encryption, startup parameters and Data Streams; 5.3.0-rc.5 adds subscription
+// priorities and nonblocking store/login probes. All resolve from the same SwiftPM URL,
+// so only the reproducible fixture pin changes between runs.
 //
 //   DITTO_SWIFT_VERSION=5.1.0 ./scripts/run.sh
 //
@@ -21,12 +22,14 @@ let dittoVersion = ProcessInfo.processInfo.environment["DITTO_SWIFT_VERSION"] ??
 // 4.14.x is a different API in a handful of places (`activated` vs `isActivated`,
 // `disableSyncWithV3()`), so the sources compile against it behind an explicit flag
 // rather than by probing for symbols.
-// Data Streams exist in DittoSwift from 5.2.0 only (as `@_spi(PreviewDataStreams)`), so
+// Data Streams exist in DittoSwift from 5.2.0 (as `@_spi(PreviewDataStreams)`), so
 // Tests/SwiftSDKSkillTests/DataStreamsTests.swift compiles behind DITTO_DATA_STREAMS.
+// SDK53Tests.swift uses APIs introduced in 5.3 and compiles only behind DITTO_53.
 let versionFlags: [SwiftSetting] = {
     if dittoVersion.hasPrefix("4.") { return [.define("DITTO_V4")] }
     if dittoVersion.hasPrefix("5.0.") || dittoVersion.hasPrefix("5.1.") { return [] }
-    return [.define("DITTO_DATA_STREAMS")]
+    if dittoVersion.hasPrefix("5.2.") { return [.define("DITTO_DATA_STREAMS")] }
+    return [.define("DITTO_DATA_STREAMS"), .define("DITTO_53")]
 }()
 
 let package = Package(

@@ -8,7 +8,7 @@
 - [Running it](#running-it)
 - [Expected output](#expected-output)
 - [The v4 leg (Android, 4.14.7)](#the-v4-leg-android-4147)
-- [The v5 leg on Android (5.2.0, 5.1.0 and 5.0.3)](#the-v5-leg-on-android-520-510-and-503)
+- [The v5 leg on Android](#the-v5-leg-on-android)
 - [Verified on](#verified-on)
 
 A complete, runnable program. Every line needed to build it is present: imports,
@@ -24,7 +24,8 @@ dependency declaration, and the enclosing `main` context. CI compiles and runs i
 
 Longer form of `SKILL.md` § *Minimum viable app*.
 
-CI compiles and runs the program below against 5.0.3, 5.1.0 and 5.2.0.
+CI compiles and runs the program below against 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5
+(release candidate).
 
 ## What it does
 
@@ -37,11 +38,12 @@ closes everything in reverse order.
 For a new app, resolve the latest stable Maven Central release using
 [setup.md](../references/setup.md) and set `dittoVersion` in `gradle.properties`.
 The transcripts/fixture pins below are historical validation baselines, not a
-recommendation to use a fixed release. This skill knows through 5.2.0.
+recommendation to use a fixed release. This skill's stable baseline is 5.2.0; it also
+covers the 5.3.0-rc.5 release candidate.
 
 The complete, tested `build.gradle.kts` is in
 [reference-projects.md](../references/reference-projects.md#jvm-v5-project): Kotlin
-2.4.21, `kotlinx-coroutines-core`, `com.ditto:ditto-kotlin`, and the host's
+2.5.0, `kotlinx-coroutines-core`, `com.ditto:ditto-kotlin`, and the host's
 `com.ditto:ditto-binaries` classifier, which the JVM requires.
 
 ## Program
@@ -189,12 +191,13 @@ I DittoMinimal: EXIT=0
 Note the v4 version string is platform-tagged (`AndJ4.14.7_7506fa2fd0`), not the plain
 semver v5 prints.
 
-## The v5 leg on Android (5.2.0, 5.1.0 and 5.0.3)
+## The v5 leg on Android
 
-The same Android project builds the v5 API with `-PdittoLine=v5` (`compileSdk` 36 — the
-5.x AARs enforce it). Its activity runs the JVM program's flow and adds two probes for
-the claims the JVM cannot answer for Android: which thread a `registerObserver` handler
-starts on, and whether `.flowOn(Dispatchers.IO)` moves an `observe()` transform.
+The same Android project builds the v5 API with `-PdittoLine=v5` and `compileSdk` 36.
+The 5.0.3–5.2.0 AARs enforce that floor; 5.3.0-rc.5 also compiled with it. The activity
+runs the JVM program's flow and adds two probes for the claims the JVM cannot answer for
+Android: which thread a `registerObserver` handler starts on, and whether
+`.flowOn(Dispatchers.IO)` moves an `observe()` transform.
 
 ```bash
 # from the Android project root
@@ -222,6 +225,8 @@ main thread, and `flowOn` does not reach the transform.
 
 | Line | Patch | Target | Host | Date |
 |---|---|---|---|---|
+| 5.3.x | 5.3.0-rc.5 | JVM | macOS arm64, JDK 17, Gradle 9.9.3 | 2026-12-10 |
+| 5.3.x | 5.3.0-rc.5 | Android `assembleDebug` only; no device run | macOS arm64, AGP 9.5.3, compileSdk 36 | 2026-12-10 |
 | 5.2.x | 5.2.0 | JVM | macOS arm64, OpenJDK 17.0.20.1, Gradle 9.8.2; CI Linux x64 | 2026-10-27 |
 | 5.2.x | 5.2.0 | Android, Pixel 10a (Android 17, arm64) | macOS, AGP 9.4.1, compileSdk 36 | 2026-10-27 |
 | 5.1.x | 5.1.0 | JVM | macOS arm64, OpenJDK 17.0.20.1, Gradle 9.8.2; CI Linux x64 | 2026-10-27 |

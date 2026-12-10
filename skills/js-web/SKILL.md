@@ -8,8 +8,10 @@ allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 # Ditto in browsers and React websites
 
 Use [js-sdk](../js-sdk/SKILL.md) for common APIs. **Browser storage is memory-only**:
-closing/reloading loses unsynchronized local data. Do not promise IndexedDB, persistent
-PWA offline relaunch, or native mesh radios. Sync uses WebSockets.
+closing/reloading loses local data. Do not promise IndexedDB, persistent PWA offline
+relaunch, or native mesh radios. Sync uses WebSockets. In 5.3, subscription priority and
+explicit resource cleanup are available, but native encryption at rest, `Ditto.deleteStore`,
+and Data Streams remain unsupported; the RC Chromium suite asserts those boundaries.
 
 ## Workflow
 
@@ -29,8 +31,9 @@ PWA offline relaunch, or native mesh radios. Sync uses WebSockets.
 5. Production auth obtains a fresh user token through a backend. VITE_/NEXT_PUBLIC_
    variables are public client data. Use the supplied server URL; do not synthesize it.
 6. Test Strict Mode, route remount, filter/account changes, failed WASM loading,
-   network loss/reconnect, and reload data loss. Verify a production build with its
-   actual base path, not only the development server.
+   network loss/reconnect, and reload data loss. On 5.3+, close query results and other
+   owned resources as described in [lifetimes](../js-sdk/references/lifetimes.md). Verify
+   a production build with its actual base path, not only the development server.
 
 ## SSR and framework boundaries
 
@@ -48,8 +51,9 @@ complete production auth implementation. A tab refresh is a new memory store.
 
 ## Verification
 
-The browser test drives real Chromium/WASM and React Strict Mode. Local query success
-is distinct from remote sync; check an authenticated second peer for the latter.
+The browser test drives real Chromium/WASM and React Strict Mode. A separate RC5 test checks
+priority plus unsupported native key import, store deletion and Data Streams. Local query
+success is distinct from remote sync; check an authenticated second peer for the latter.
 Node-only tests cannot establish browser storage or WASM delivery behavior.
 
 Sources: <https://docs.ditto.live/sdk/latest/install-guides/js>,

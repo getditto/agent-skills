@@ -11,11 +11,13 @@ or Mac Catalyst; SwiftUI/UIKit/AppKit; existing SDK pin; and small-peers-only or
 Ditto Server connection. Inspect the workspace/toolchain first. A reasonable new-demo
 default is SwiftUI, the latest stable SwiftPM release and an iOS Simulator destination.
 The generator resolves stable package tags at generation time and records the exact
-selected release; an explicit `--sdk-version` preserves a requested pin. It needs
-Python 3.9+, Git and Swift 6/Xcode 16+. 5.2.0 is the latest baseline known to this skill. Confirm compatibility using [versions.md](versions.md); do not downgrade or
-upgrade a customer's dependencies merely to match the demo.
-SDK 5.1.0/5.2.0’s published binary is arm64-only, so that starter pin requires Apple
-silicon for Mac/Simulator builds. State this before selecting it on an Intel host.
+selected release; an explicit `--sdk-version` preserves a requested stable or `rc.N` pin.
+It needs Python 3.9+, Git and Swift 6/Xcode 16+ (Xcode 26+ for 5.3.0-rc.5's Swift tools
+6.2 package). 5.2.0 is the latest stable baseline known to this skill. Confirm
+compatibility using [versions.md](versions.md); do not downgrade or upgrade a customer's
+dependencies merely to match the demo. SDK 5.1.0+ published binaries are arm64-only, so
+those starter pins require Apple silicon for Mac/Simulator builds. State this before
+selecting one on an Intel host.
 
 ## New project: create the deliverable
 

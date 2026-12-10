@@ -19,13 +19,17 @@ Every fallible SDK call returns `Result<_, dittolive_ditto::error::DittoError>`
 |---|---|
 | `error.kind()` | `ErrorKind` (`Copy`, `PartialEq`, `#[non_exhaustive]`) |
 | `error.to_string()` | `"<CoreApiErrorKind>: <description>"` for core errors |
-| `error.get_authentication_client_feedback()` | provider payload after a failed login |
-| `error.is_encryption_error()` / `encryption_error_kind()` | 5.2.0; not reachable from Rust, which has no encryption at rest |
+| `error.get_authentication_client_feedback()` | parsed provider payload after a failed login |
+| `error.as_authentication_login_error()` | 5.3.0+; optional token-login details with `failure_code()` and raw `client_info_json()` |
+| `error.is_encryption_error()` / `encryption_error_kind()` | 5.2.0+; not evidence of encryption-at-rest configuration, which Rust does not expose |
 
 `ErrorKind` variants: `Authentication`, `Config`, `FfiLegacy`, `Internal`,
 `InvalidInput`, `IO`, `License`, `NotActivated`, `NonExtant`, `ReleasedDittoInstance`,
 `Deprecation`, and `CoreApi(CoreApiErrorKind)`. Most query and store failures are
-`CoreApi(..)`.
+`CoreApi(..)`. On 5.3.0+, `login_async` failures retain `ErrorKind::Authentication`;
+use the optional login-error downcast to distinguish rejected credentials from
+retryable/unknown failures. See [Server mode](connect.md#server-mode) for the executed
+form and its cloud-test limits.
 
 ## Matching
 
@@ -67,7 +71,7 @@ right outcome for a bug in a constant query and the wrong one for anything input
 
 ## The failures you will actually hit
 
-All executed on 5.0.4, 5.1.0 and 5.2.0 (the 4.14.x row on 4.14.7):
+All executed on 5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5 (the 4.14.x row on 4.14.7):
 
 | Situation | `kind()` | Display (abridged) |
 |---|---|---|

@@ -8,6 +8,7 @@
 - [When a document stops matching](#when-a-document-stops-matching)
 - [Attachments](#attachments)
 - [Observing vs subscribing](#observing-vs-subscribing)
+- [SDK 5.3.0 priority](#sdk-530-priority)
 - [SDK 5.2.0 diagnostics and behavior](#sdk-520-diagnostics-and-behavior)
 
 
@@ -162,6 +163,19 @@ apps need both.
 
 Typical pattern: a broad, stable subscription brings the data in; observers
 with narrower, changing queries present slices of it to the user.
+
+## SDK 5.3.0 priority
+
+Registration accepts a requested priority: `High`, `Normal` (default), `Low`, or `Bulk`.
+The sender applies the **receiver's** priorities when changes compete for bandwidth.
+Priority is a preference rather than an ordering guarantee, does not interrupt an active
+transfer, and does not prioritize attachment downloads. Identical live queries use their
+highest requested priority. Cancel and re-register to change a handle's priority.
+
+Sustained higher-priority traffic can starve lower priorities. Inspect the lowercase
+`high` / `normal` / `low` / `bulk` entries under `documents.per_priority_status` in
+`system:data_sync_info`; aggregate progress alone can hide a stalled level. See
+[priority.md](priority.md) for overlap, transaction-visibility and monitoring semantics.
 
 ## SDK 5.2.0 diagnostics and behavior
 

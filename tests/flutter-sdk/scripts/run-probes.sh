@@ -11,6 +11,7 @@
 #   5.0  v50
 #   5.1  v50 v51
 #   5.2  v50 v51 v52
+#   5.3  v50 v51 v52 v53
 #
 # The harness turns Ditto logging off (README, Findings that changed a research
 # lead, entry 1). PROBE_DEFAULT_LOGGING=true in the environment keeps the default
@@ -30,8 +31,9 @@ case "$LINE" in
   5.0) DIRS=(v50) ;;
   5.1) DIRS=(v50 v51) ;;
   5.2) DIRS=(v50 v51 v52) ;;
+  5.3) DIRS=(v50 v51 v52 v53) ;;
   *)
-    echo "no probe directories for line '$LINE' (5.0, 5.1, 5.2)" >&2
+    echo "no probe directories for line '$LINE' (5.0, 5.1, 5.2, 5.3)" >&2
     exit 2
     ;;
 esac

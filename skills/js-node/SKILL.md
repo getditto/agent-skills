@@ -13,8 +13,9 @@ Use [js-sdk](../js-sdk/SKILL.md) for API contracts. This recipe owns Node deploy
 
 1. Inspect package.json, lockfile, Node version, OS and architecture. Use an active or
    maintenance Node LTS; the fixture uses Node 22+. For a new project pin the version the
-   user asked for, or else the latest stable (npm `latest`, 5.2.0 when authored); keep an
-   existing project's version. Preserve CommonJS/ESM conventions (`.mjs` or type:module for ESM).
+   user asked for, or else the latest stable (npm `latest`); keep an existing project's
+   version. The RC fixture explicitly pins 5.3.0-rc.5. Preserve CommonJS/ESM conventions
+   (`.mjs` or type:module for ESM).
 2. Run the [minimal program](../js-sdk/assets/minimal-app.mjs) with a development offline
    license. For a service use the [runtime](../js-sdk/assets/runtime.ts) and a stable,
    writable absolute directory on a persistent volume. One owner per directory.
@@ -28,10 +29,30 @@ Use [js-sdk](../js-sdk/SKILL.md) for API contracts. This recipe owns Node deploy
 6. Restart and verify persistence; run a second peer with the same database identity
    and a different directory to prove synchronization, not just local inserts.
 
+## Encryption at rest (5.3+)
+
+Use the shared [encryption guide](../js-sdk/references/encryption.md) and tested
+[open/reset helpers](../js-sdk/assets/5.3/encryption.ts). Generate 32 bytes with
+`node:crypto`'s `randomBytes(32)`, persist them in a secret/secure-storage facility outside
+the Ditto directory, and have the loader return a fresh `Uint8Array` on every open. Set
+`DittoConfig.encryptionKey = DittoEncryptionKey.raw(bytes)`, clear the input copy, and await
+`destroy()` after open whether it succeeds or fails. Reopening requires the same key.
+
+The RC Node suite executes encrypted persistence/reopen, wrong-key/no-key/unencrypted-key
+errors, decrypted attachment reads, unsupported encrypted `copyToPath`, async key disposal,
+and deliberate `Ditto.deleteStore` reset. Do not log keys or delete a store merely because
+opening failed; reset loses unsynced changes and local peer identity.
+
+Electron uses the identical API in its **main process**, with an application-owned persistent
+path and OS-backed secret storage. Keep keys and Ditto handles out of renderer IPC; expose
+only scoped operations/DTOs. No Electron binary/runtime test is claimed by the Node fixture.
+Data Streams are not available on Node or Electron in this RC.
+
 ## Deployment traps
 
 The package uses a native `.node` binding. The 5.2.0 distribution includes macOS ARM64,
-Linux x64/ARM64, and Windows x64 binaries. Inspect package contents for an existing
+Linux x64/ARM64, and Windows x64 binaries; RC5 support must be checked in its own package.
+Inspect package contents for an existing
 release before promising a different architecture; do not copy a development machine's
 node_modules to a different target. Use a compatible glibc Linux base; don't assume
 Alpine/musl compatibility. Native bindings are not an edge-runtime/WASM substitute.
@@ -47,9 +68,10 @@ persistence/lifetime limitations before choosing this deployment.
 
 ## Verification
 
-The repository's JS test harness runs the [minimal program](../js-sdk/assets/minimal-app.mjs) in CI. It
-uses a disposable directory; production examples must choose an application data path.
-No real customer backend or cloud resources are provisioned by this recipe.
+The repository's JS test harness runs the [minimal program](../js-sdk/assets/minimal-app.mjs)
+on 5.0.3–5.2.0 and RC5, plus a dedicated RC5 feature suite. It uses disposable directories;
+production examples must choose an application data path. No real customer backend, Electron
+app, or cloud resources are provisioned by this recipe.
 
 Sources: <https://docs.ditto.live/sdk/latest/install-guides/js>,
 <https://docs.ditto.live/sdk/latest/compatibility/nodejs> and the published package.

@@ -5,7 +5,7 @@ projects cover the two version lines, because `live.ditto:ditto` (4.14.x) ships 
 Android AAR and `com.ditto:ditto-kotlin` (5.x) ships Android and JVM variants:
 
 ```
-minimal-app/                       v5 on the JVM — 5.0.3, 5.1.0 and 5.2.0
+minimal-app/                       v5 on the JVM — 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5
   gradlew, gradle/wrapper/         Gradle 9.9.3 wrapper (committed)
   build.gradle.kts                 version from -PdittoVersion (default 5.2.0);
                                    host-detected ditto-binaries classifier; .env loading
@@ -16,17 +16,20 @@ minimal-app/                       v5 on the JVM — 5.0.3, 5.1.0 and 5.2.0
                                    the Data Streams claims (10 tests)
   src/test52/kotlin/…SystemParametersTest.kt  5.2.0+ only: NGN via DittoConfig.systemParameters
   src/test52/kotlin/SDK52Test.kt    encryption, deletion, negative bindings, startup and metadata
+  src/test53/kotlin/SDK53Test.kt    5.3.0-rc.5 only (compiled in by the version pin):
+                                   subscription priorities, nonblocking execute/login,
+                                   classified login failures, attachment availability
 android-app/                       both lines on a device or emulator
   gradlew, gradle/wrapper/         Gradle 9.9.3 wrapper (committed)
   build.gradle.kts                 -PdittoLine=v4|v5 selects dependency, source set and
-                                   compileSdk (35 / 36); AGP 9.5.1 built-in Kotlin
+                                   compileSdk (35 / 36); AGP 9.5.3 built-in Kotlin
   src/v4/kotlin/.../MainActivity.kt   4.14.7 flow, v4 API shape
   src/v5/kotlin/.../MainActivity.kt   5.x flow plus the on-device thread probes
 ```
 
 ## Prerequisites
 
-- JDK 17. The committed wrapper downloads Gradle 9.9.3 (AGP 9.5.1 needs ≥ 9.6).
+- JDK 17. The committed wrapper downloads Gradle 9.9.3 (AGP 9.5.3 needs ≥ 9.6).
 - `DITTO_OFFLINE_LICENSE` in the environment or in the gitignored repo-root `.env`
   (copy `.env-sample`). Environment variables take precedence over `.env`, matching
   `tests/lib/load-env.mjs`. Everything here runs offline-only. If the license is bound
@@ -38,7 +41,7 @@ android-app/                       both lines on a device or emulator
 
 ## Security dependency pins
 
-The fixtures select KGP 2.4.21 (including AGP's buildscript classpath), align v5 Java
+The fixtures select KGP 2.5.0 (including AGP's buildscript classpath), align v5 Java
 OpenTelemetry modules through BOM 1.68.0, and align v4 Android Jackson modules through
 BOM 2.18.12. Jackson 2.22.4 fails Android dexing at this fixture's `minSdk` 24:
 its Kotlin module uses `MethodHandle.invokeExact`, which requires API 26. Keep
@@ -63,9 +66,9 @@ See [GitHub's Dependabot troubleshooting guidance](https://docs.github.com/en/co
 Gradle version updates are grouped across both fixture directories so related
 runtime and test dependencies can be reviewed and validated in one PR. The
 three-day cooldown and separate security-update group remain enabled.
-CI also assembles Android debug APKs against 4.14.7, 5.0.3, 5.1.0 and 5.2.0,
-without a license or emulator, to catch dexing failures that dependency resolution
-alone cannot detect. Device execution remains a separate manual check.
+CI also assembles Android debug APKs against 4.14.7, 5.0.3, 5.1.0, 5.2.0 and
+5.3.0-rc.5, without a license or emulator, to catch dexing failures that dependency
+resolution alone cannot detect. Device execution remains a separate manual check.
 
 ## Running the JVM leg (v5)
 
@@ -77,6 +80,8 @@ cd tests/kotlin-sdk/minimal-app
 ./gradlew test -PdittoVersion=5.1.0
 ./gradlew run  -PdittoVersion=5.0.3 --console=plain -q
 ./gradlew test -PdittoVersion=5.0.3
+./gradlew run  -PdittoVersion=5.3.0-rc.5 --console=plain -q   # release candidate; SDK version: 5.3.0-rc.5
+./gradlew test -PdittoVersion=5.3.0-rc.5                      # 24 tests: adds the SDK53 source set
 ```
 
 Expected `run` output (the observer fires once with the empty store, then with the write):
@@ -105,6 +110,7 @@ source here, then run the script; CI fails when a copy drifts. Code outside the 
 | `DataStreamsTest` (10) | Data Streams: round-trip both ways, `sendAndForget`, monitoring send, `closeSync`/`waitUntilClosed`, reliability mismatch, invalid topics, one acceptor per topic, candidate ownership with `take()`, acceptor close vs open streams, arguments, `maxSendSize` (`references/data-streams.md`, `skills/data-streams`) |
 | `DataStreamsSystemParametersTest` (5.2.0+) | NGN enabled through `DittoConfig.systemParameters` instead of the environment |
 | `SDK52Test` (4, 5.2.0+) | Negative integer bindings agree with DQL literals; encrypted reopen and deletion; invalid startup settings; string-only attachment metadata |
+| `SDK53Test` (5, 5.3.0-rc.5 only) | Subscription priorities (default `Normal`, all four values, close-and-replace); nonblocking suspend `execute`/`login`; classified `CredentialsRejected`/`RetryableOrUnknown` login failures and unclassified non-login auth errors; local attachment availability without a fetch (`skills/kotlin-sdk/references/sdk-5.3.md`) |
 
 The Data Streams tests run two Ditto instances in the test JVM: one listens on a TCP
 loopback port, the other dials it, LAN discovery is off, and the Gradle test task sets
@@ -121,6 +127,7 @@ cd tests/kotlin-sdk/android-app
 ./gradlew installDebug -PdittoLine=v5 -PdittoVersion=5.1.0 -PdittoAbi=arm64-v8a
 ./gradlew installDebug -PdittoLine=v5 -PdittoVersion=5.0.3 -PdittoAbi=arm64-v8a
 ./gradlew installDebug -PdittoLine=v4 -PdittoVersion=4.14.7 -PdittoAbi=arm64-v8a
+./gradlew assembleDebug -PdittoLine=v5 -PdittoVersion=5.3.0-rc.5 -PdittoAbi=arm64-v8a  # RC compile-only check
 # after each install:
 adb shell am start -n live.ditto.minimal/.MainActivity
 adb logcat -d | grep DittoMinimal
@@ -146,13 +153,18 @@ Expected logcat, v4: `observer: 0 car(s)`, `observer: 1 car(s)`, `read-back make
 `SDK version: AndJ4.14.7_7506fa2fd0`, `EXIT=0`.
 
 Recorded runs: Pixel 10a (Android 17) for 5.2.0, 5.1.0, 5.0.3 and 4.14.7; emulator API 35 for
-4.14.7. A `compileSdk` 35 build of the v5 leg fails `CheckAarMetadata` — the 5.x AARs
-enforce 36 — which is why `compileSdk` follows the line.
+4.14.7. A `compileSdk` 35 build of the 5.0.x–5.2.x leg fails `CheckAarMetadata` — those
+AARs enforce 36. The 5.3.0-rc.5 AAR declares 34, but this fixture keeps 36 and its RC leg
+was assembled only, not installed or run.
 
 ## CI
 
 `.github/workflows/kotlin-skill-tests.yml` runs the JVM leg on `ubuntu-latest` for
-5.0.3, 5.1.0 and 5.2.0 whenever `skills/kotlin-sdk/**`,
-`tests/kotlin-sdk/**` or the workflow changes, using the `DITTO_OFFLINE_LICENSE`
-repository secret. The Android leg needs a device and is run manually; its transcripts
-are recorded in `skills/kotlin-sdk/examples/minimal-app.md`.
+5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5 (the RC adds the `SDK53Test` source set; its
+run locally passed 24 tests plus the minimal app) whenever
+`skills/kotlin-sdk/**`, `tests/kotlin-sdk/**` or the workflow changes, using the
+`DITTO_OFFLINE_LICENSE` repository secret. The Android leg assembles debug APKs
+in CI for those same versions — the 5.3.0-rc.5 `assembleDebug`
+(`-PdittoLine=v5 -PdittoAbi=arm64-v8a`) also passed locally, compile-only — and
+device execution is manual; its transcripts are recorded in
+`skills/kotlin-sdk/examples/minimal-app.md`.

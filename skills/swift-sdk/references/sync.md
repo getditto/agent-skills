@@ -4,6 +4,7 @@
 
 - [CAP-07 Sync subscriptions and sync scopes](#cap-07-sync-subscriptions-and-sync-scopes)
   - [Registering](#registering)
+  - [Subscription priorities — 5.3.0-rc.5 only](#subscription-priorities--530-rc5-only)
   - [Introspecting and cancelling](#introspecting-and-cancelling)
   - [`ditto.sync.subscriptions` is computed — do not cache it](#dittosyncsubscriptions-is-computed--do-not-cache-it)
   - [Sync scopes are DQL, not a Swift type](#sync-scopes-are-dql-not-a-swift-type)
@@ -38,11 +39,24 @@ let subscription = try ditto.sync.registerSubscription(
 )
 ```
 
-4.14.x has only the `[String: Any?]` overload, so this does not compile there. If one source tree must build against all four lines, use the dictionary form.
+4.14.x has only the `[String: Any?]` overload, so this does not compile there. If one
+source tree must build against all four stable lines through 5.2.0, use the dictionary
+form.
 
 `registerSubscription` is `@discardableResult`, which makes it easy to drop the handle by
 accident. Keep it: **the handle is the only way to cancel**, not the thing that keeps the
 subscription alive.
+
+### Subscription priorities — 5.3.0-rc.5 only
+
+`DittoSyncSubscriptionOptions(priority:)` with `DittoSyncSubscriptionPriority`
+(`.high`, `.normal`, `.low`, `.bulk`), defaulting to `.normal`, plus
+`subscription.priority` to read it back and **cancel + replace** to change it —
+call shapes, executed evidence and the RC caveats are in
+[sdk-5.3.md](sdk-5.3.md). Level semantics and monitoring belong to the
+`sync-subscriptions` [priority reference](../../sync-subscriptions/references/priority.md)
+when installed, or the
+[5.3 RC priority guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority).
 
 ### Introspecting and cancelling
 
@@ -127,3 +141,7 @@ set regardless of which peer caused it.
 Whether this peer currently has a route to Ditto Server is
 `presence.graph.localPeer.isConnectedToDittoServer` (renamed from
 `isConnectedToDittoCloud` in v5). See [presence.md](presence.md).
+
+On 5.3.0-rc.5+, `system:data_sync_info` also exposes the lowercase
+`documents.per_priority_status` keys for per-priority progress —
+[sdk-5.3.md](sdk-5.3.md).

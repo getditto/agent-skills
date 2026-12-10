@@ -65,6 +65,35 @@ async fn open_online(url: &str, database_id: &str, login: Login) -> anyhow::Resu
 }
 // snippet:end rust-server-mode
 
+#[cfg(ditto_53)]
+// snippet:start rust-login-async-errors
+async fn login_async_with_classification(
+    auth: &DittoAuthenticator,
+    token: &str,
+    provider: &str,
+) -> Result<auth::AuthenticationClientFeedback, DittoError> {
+    match auth.login_async(token, provider).await {
+        Ok(feedback) => Ok(feedback),
+        Err(error) => {
+            if let Some(login) = error.as_authentication_login_error() {
+                match login.failure_code() {
+                    AuthenticationLoginFailureCode::CredentialsRejected => {
+                        eprintln!("credentials rejected; fetch a fresh token before retrying")
+                    }
+                    AuthenticationLoginFailureCode::RetryableOrUnknown => {
+                        eprintln!("login failed; use a bounded retry policy")
+                    }
+                    _ => eprintln!("unrecognized login failure; use a bounded retry policy"),
+                }
+                // Raw webhook JSON may be sensitive. Parse it deliberately; do not log it blindly.
+                let _client_info = login.client_info_json();
+            }
+            Err(error)
+        }
+    }
+}
+// snippet:end rust-login-async-errors
+
 // snippet:start rust-typed-query
 #[derive(Debug, Serialize, Deserialize)]
 struct Order {
@@ -179,6 +208,26 @@ fn subscribe_to_customer(
     ))
 }
 // snippet:end rust-subscription-args
+
+#[cfg(ditto_53)]
+// snippet:start rust-subscription-priority
+fn subscribe_with_priority(
+    ditto: &Ditto,
+    customer: &str,
+    priority: SyncSubscriptionPriority,
+) -> Result<std::sync::Arc<dittolive_ditto::sync::SyncSubscription>, DittoError> {
+    let subscription = ditto.sync().register_subscription_with_options(
+        (
+            "SELECT * FROM orders WHERE customer = :customer",
+            json!({ "customer": customer }),
+        ),
+        SyncSubscriptionOptions::default().with_priority(priority),
+    )?;
+    println!("registered priority: {:?}", subscription.priority());
+    // Cancel this handle before replacing it; dropping the Arc is not cancellation.
+    Ok(subscription)
+}
+// snippet:end rust-subscription-priority
 
 // snippet:start rust-sync-info
 fn watch_sync_info(
@@ -541,6 +590,43 @@ async fn observer_samples_run() {
     presence.cancel();
 }
 
+#[cfg(ditto_53)]
+#[tokio::test(flavor = "multi_thread")]
+async fn subscription_priorities_default_inspect_cancel_and_replace() {
+    let peer = test_peer().await;
+    let ditto = &peer.ditto;
+    assert_eq!(SyncSubscriptionOptions::default().priority, None);
+
+    let default = ditto
+        .sync()
+        .register_subscription("SELECT * FROM orders")
+        .unwrap();
+    assert_eq!(default.priority(), SyncSubscriptionPriority::Normal);
+
+    for priority in [
+        SyncSubscriptionPriority::High,
+        SyncSubscriptionPriority::Normal,
+        SyncSubscriptionPriority::Low,
+        SyncSubscriptionPriority::Bulk,
+    ] {
+        let subscription = subscribe_with_priority(ditto, "ada", priority).unwrap();
+        assert_eq!(subscription.priority(), priority);
+        assert!(ditto.sync().subscriptions().contains(&subscription));
+        subscription.cancel();
+        assert!(subscription.is_cancelled());
+        subscription.cancel(); // cancellation is idempotent
+    }
+
+    let original = subscribe_with_priority(ditto, "ada", SyncSubscriptionPriority::Low).unwrap();
+    original.cancel();
+    let replacement =
+        subscribe_with_priority(ditto, "ada", SyncSubscriptionPriority::High).unwrap();
+    assert_eq!(replacement.priority(), SyncSubscriptionPriority::High);
+    assert!(!replacement.is_cancelled());
+    replacement.cancel();
+    default.cancel();
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn attachment_sample_runs() {
     let peer = test_peer().await;
@@ -553,7 +639,7 @@ async fn attachment_sample_runs() {
 async fn support_bundle_sample_runs_and_is_rate_limited() {
     let peer = test_peer().await;
     let out = tempfile::tempdir().unwrap();
-    if !Ditto::version().starts_with("5.2.") {
+    if Ditto::version().starts_with("5.0.") || Ditto::version().starts_with("5.1.") {
         // Support bundles are new in 5.2.0: older lines have no such DQL function.
         let error = save_support_bundle(&peer.ditto, &out.path().join("bundle.tar"))
             .await
