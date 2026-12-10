@@ -64,7 +64,7 @@ store; no file-path attachments or `exportLogs`.
 
 ## Minimum viable app
 
-<!-- dart-prelude: ditto-flutter -->
+<!-- dart-prelude: ditto -->
 ```dart
 await Ditto.init(); // required on 5.0.x; memoized
 final ditto = await Ditto.open(const DittoConfig());
