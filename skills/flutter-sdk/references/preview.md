@@ -34,7 +34,7 @@ and Android a multicast change applies only after `sync.stop()` and the next
   documented in the dartdoc as "undocumented and for internal use only" (5.0.4, 5.1.0)
   and "retained for configuration compatibility" (5.2.0). Executed (macOS, debug):
   `Ditto.open` with a passphrase succeeded on 5.0.4 and 5.1.0 (whether the store was
-  encrypted was not checked) and failed on 5.2.0 with
+  encrypted was not checked) and failed on 5.2.0 (macOS) and 5.3.0 GA (Linux) with
   ``DittoException(Invalid DittoConfig: Passphrase-based encryption is no longer supported. Remove the `experimental.passphrase` entry from the Ditto config and use an encryption key instead.)``.
   5.2.0 exports `DittoEncryptionException` and `DittoEncryptionErrorReason`, but
   `DittoConfig` has no field for a key, so they cannot be produced from Dart. Do not set

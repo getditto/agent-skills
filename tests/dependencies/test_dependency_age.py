@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -66,6 +66,24 @@ class DependencyAgeTests(unittest.TestCase):
                 with self.subTest(artifact=artifact), self.assertRaisesRegex(ValueError, "differs"):
                     AGE.npm_check("example", {"1.0.0": {artifact}}, self.cutoff)
 
+    def test_new_ditto_npm_release_bypasses_age_but_not_integrity(self):
+        url = "https://registry.npmjs.org/@dittolive/ditto/-/ditto-5.3.0.tgz"
+        metadata = {"time": {"5.3.0": "2026-12-11T04:56:51Z"},
+                    "versions": {"5.3.0": {"dist": {"tarball": url, "integrity": "sha512-reviewed"}}}}
+        with patch.object(AGE, "fetch_json", return_value=metadata):
+            AGE.npm_check("@dittolive/ditto", {"5.3.0": {(url, "sha512-reviewed")}}, self.cutoff)
+            with self.assertRaisesRegex(ValueError, "differs"):
+                AGE.npm_check("@dittolive/ditto", {"5.3.0": {(url, "sha512-other")}}, self.cutoff)
+
+    def test_new_ditto_maven_release_bypasses_age(self):
+        response = MagicMock()
+        response.__enter__.return_value.headers = {"Last-Modified": "Fri, 11 Dec 2026 04:35:16 GMT"}
+        for group in ("com.ditto", "live.ditto"):
+            with self.subTest(group=group), patch.object(AGE, "request", return_value=response):
+                AGE.maven_check(group, "ditto", "5.3.0", self.cutoff)
+        with patch.object(AGE, "request", return_value=response), self.assertRaisesRegex(ValueError, "after"):
+            AGE.maven_check("com.example", "library", "1.0.0", self.cutoff)
+
     def test_npm_alias_is_rejected(self):
         import json
         with tempfile.TemporaryDirectory() as directory:
@@ -122,7 +140,8 @@ class DependencyAgeTests(unittest.TestCase):
     version: "0.0.0"
 """
 
-    def pub_stub(self, published="2026-10-01T00:00:00Z", sha="abc123"):
+    def pub_stub(self, published="2026-10-01T00:00:00Z", sha="abc123",
+                 ditto_published="2026-10-01T00:00:00Z"):
         url = "https://pub.dev/api/packages/provider/versions/6.1.5"
         ditto = "https://pub.dev/api/packages/ditto_live/versions/5.2.0"
 
@@ -130,7 +149,7 @@ class DependencyAgeTests(unittest.TestCase):
             if requested == url:
                 return {"published": published, "archive_sha256": sha}
             if requested == ditto:
-                return {"published": "2026-10-01T00:00:00Z", "archive_sha256": "def456"}
+                return {"published": ditto_published, "archive_sha256": "def456"}
             return self.fail(requested)
         return respond
 
@@ -142,6 +161,12 @@ class DependencyAgeTests(unittest.TestCase):
     def test_pub_ok_passes(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(AGE, "fetch_json", side_effect=self.pub_stub()):
+                AGE.pub_check(self.write_lock(directory), self.cutoff)
+
+    def test_new_ditto_pub_release_bypasses_age(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(AGE, "fetch_json",
+                              side_effect=self.pub_stub(ditto_published="2026-12-11T04:56:51Z")):
                 AGE.pub_check(self.write_lock(directory), self.cutoff)
 
     def test_pub_too_new_flagged(self):

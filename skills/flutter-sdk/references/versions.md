@@ -85,9 +85,11 @@ compile error text is the analyzer's (Flutter 3.50.0 against 5.0.4: `undefined_m
 
 See [sdk-5.3.md](sdk-5.3.md) for subscription priority, native Data Streams,
 asynchronous execution and shutdown, classified login failures, callback delivery,
-and Apple Swift Package Manager support. These findings were recorded against the
-5.3.0-rc.5 fixture (2026-12-10); no separate GA rerun of the probes is recorded.
-Data Streams remain a preview feature on this line.
+and Apple Swift Package Manager support. The v53 findings were recorded against the
+5.3.0-rc.5 macOS fixture (2026-12-10). A full 5.3.0 GA macOS probe run on
+2026-12-11 passed all 63 tests, including the shared authentication, passphrase and
+callback assertions; GA Linux CI also observed the latter two behaviors. Data Streams
+remain a preview feature on this line.
 
 ### Behaviour that changed between lines
 

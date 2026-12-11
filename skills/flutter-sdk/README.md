@@ -118,8 +118,7 @@ Rows that are not `Support: yes`
   ([preview.md](references/preview.md#data-streams-530-native-preview)):
   executed on macOS (a two-peer stream) and Chrome (the `UnsupportedError` boundary),
   still `@experimental` and subject to change. Missing: supported encryption at rest
-  (5.2.0 rejects `experimental.passphrase`; no key
-  field exists).
+  (5.2.0 and 5.3.0 reject `experimental.passphrase`; no key field exists).
 
 Web degradations, which do not change Support ([web.md](references/web.md)):
 

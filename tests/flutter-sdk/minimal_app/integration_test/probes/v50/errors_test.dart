@@ -93,14 +93,14 @@ void main() {
 
   // 5.0.x and 5.1.0 open with a passphrase (the dartdoc calls it internal
   // and undocumented; whether the store is encrypted is not checked here).
-  // 5.2.0 rejects it.
+  // 5.2.0 and 5.3.0 reject it.
   testWidgets('experimental passphrase, per line', (t) async {
     await withProbeDirectory((path) async {
       final config = DittoConfig(
         persistenceDirectory: path,
         experimental: const DittoConfigExperimental(passphrase: 'secret'),
       );
-      if (pinnedLine == '5.2') {
+      if (pinnedLine == '5.2' || pinnedLine == '5.3') {
         final error = await _failureOf(() => Ditto.open(config));
         expect(error, isA<DittoException>());
         expect(

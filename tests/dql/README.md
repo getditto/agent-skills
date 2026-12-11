@@ -64,7 +64,9 @@ installation, preventing unused React Native/Expo applications and their depende
 from entering the test tree. The remaining `fast-uri`, `glob`, `minimatch` and `uuid`
 overrides select audited security fixes. These settings are specific to this fixture;
 they are not installation guidance for React Native apps. Use `npm ci` to reproduce the
-reviewed lockfile. `scripts/check-dependency-age.py` enforces the 72-hour release policy.
+reviewed lockfile. `scripts/check-dependency-age.py` enforces the 72-hour release policy
+for third-party packages; Ditto SDK packages are exempt so new releases can be tested
+immediately, but their registry identity and integrity are still verified.
 
 Each SDK lives in its own `node_modules` tree under `sdks/v<version>/` because they cannot coexist in the same Node process (objc class conflict on macOS, and APIs differ enough that one shim wouldn't suffice anyway).
 

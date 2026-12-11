@@ -515,11 +515,15 @@ version → report.
 
 ### Security dependency updates
 
-Accept dependency releases only after **72 hours**. Apply this to security fixes too:
-Dependabot's cooldown applies to version updates, so CI independently enforces release
-age. GitHub Actions use immutable commit SHAs with exact release comments; npm fixture
-installs use committed lockfiles and `npm ci`. Keep the historical Ditto fixture pins
-unless the change deliberately revises SDK coverage.
+Accept third-party dependency releases only after **72 hours**. Apply this to security
+fixes too: Dependabot's cooldown applies to version updates, so CI independently enforces
+release age. Ditto SDK packages (`@dittolive/ditto`, Maven groups `com.ditto` and
+`live.ditto`, and pub package `ditto_live`) are exempt from the waiting period because
+this repository validates new Ditto releases as they ship. Their registry/repository
+identity, archive integrity and OSV vulnerability checks still apply. GitHub Actions use
+immutable commit SHAs with exact release comments; npm fixture installs use committed
+lockfiles and `npm ci`. Keep the historical Ditto fixture pins unless the change
+deliberately revises SDK coverage.
 
 Run `python3 scripts/check-dependency-age.py` to verify tracked npm versions, Action
 releases and commits, direct Maven pins, the MCP snapshot cutoff, npm tarball identities

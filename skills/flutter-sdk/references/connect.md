@@ -199,8 +199,9 @@ Imports: `dart:developer` (`log`) and `package:ditto_live/ditto_live.dart`.
   handler is allowed, but nothing awaits it.
 - **`login({required String token, required String provider})` returns
   `Future<AuthResponse>`.** A rejected login is `response.exception`, not a throw
-  (executed against an unreachable server, all three lines:
-  `DittoException(Error logging in. Status code 1. Client info: null)`). It does throw
+  (executed against an unreachable server on 5.0.4–5.2.0:
+  `DittoException(Error logging in. Status code 1. Client info: null)`; on 5.3.0 GA
+  macOS: `DittoException(Could not connect to authentication server)`). It does throw
   `DittoClosedException` once the instance is closed: on 5.0.4 the handler ran after
   `close()` and the unguarded `login` failed the test, hence the `isClosed` check and
   the `try`.

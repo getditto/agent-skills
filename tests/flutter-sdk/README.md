@@ -311,6 +311,12 @@ default logging.
 | 5.2.0 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
 | 5.3.0 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4), `v53` (6) | pass, 2026-12-10 (macOS, `run-fixture.sh ... 5.3 integration_test/probes/init_once integration_test/probes/v53`; the older directories run in CI's 5.3 leg). Ditto logging disabled in the harness (see Finding 1). The `v53` probes: the Data Streams guard message (names both `ngn_data_streams_enabled` and the active sync session), sync-not-started with the parameter set, use-after-close (`ditto.dataStreams` throws `DittoClosedException`; an endpoint held from before the close throws `DittoException(Attempted to use a DataStreamsEndpoint after it was closed.)`), a two-peer Data Streams round-trip (TCP loopback, reliable topic, `send` → `sent`, reply received), and the two subscription-priority probes |
 
+**5.3.0 GA rerun, 2026-12-11:** `scripts/run-probes.sh macos 5.3` passed all 63
+tests (`init_once` 1, `v50` 45, `v51` 7, `v52` 4 and `v53` 6) on macOS with the
+same logging setup. This run executed the corrected passphrase, authentication and
+callback assertions; it is native desktop evidence, not physical-device or radio
+validation. The table's 43-test `v50` counts describe the earlier 2026-11-18 runs.
+
 Other targets: Linux and Windows run the same directories in CI on 5.2.0; the Android
 emulator and the iOS Simulator run `v50/store_test.dart` and `v50/observers_test.dart`
 only ([CI runners](#ci-runners-2026-11-17)); Chrome has its own probes
@@ -335,8 +341,9 @@ harness (see Finding 1):
 - `login failure in AuthResponse.exception`: deterministic offline. With
   `DittoConfigConnectServer(url: 'https://REPLACE_ME.invalid')`, `auth.login` returns
   `exception` whose `toString()` is
-  `DittoException(Error logging in. Status code 1. Client info: null)`, compared per
-  line; the same string on all three lines.
+  `DittoException(Error logging in. Status code 1. Client info: null)` on 5.0.4–5.2.0;
+  5.3.0 GA macOS returns `DittoException(Could not connect to authentication server)`.
+  The probe compares the expected value per line.
 - `signalNext gates delivery and coalesces` (5.1.0, 5.2.0): callbacks deliver item
   counts `[0]`, nothing more for 2 s after three inserts while the first render is
   unfinished, then exactly `[0, 3]` once that render ends (by throwing; the feed logs
@@ -356,12 +363,12 @@ harness (see Finding 1):
 - `v1 observer isCancelled after close, per line`: after `close()`, a V1 observer's
   `isCancelled` stays `false` on 5.0.4 and is `true` on 5.1.0 and 5.2.0.
 - `close and customLogCallback, per line`: `close()` leaves
-  `DittoLogger.customLogCallback` set on 5.0.4 and resets it to `null` on 5.1.0 and
-  5.2.0.
+  `DittoLogger.customLogCallback` set on 5.0.4 and 5.3.0 and resets it to `null` on
+  5.1.0 and 5.2.0. The 5.3.0 behavior was observed in GA Linux CI on 2026-12-11.
 - `server connect without expiration handler: sync.start throws DittoException`
-  (rerun alone, `v50/auth_test.dart`, 5.0.4, 5.1.0, 5.2.0, after the exact string was
-  added): `DittoException(<authentication> The operation failed because an
-  authentication expiration handler has not yet been set.)`, the same on all three lines.
+  (rerun alone, `v50/auth_test.dart`, 5.0.4, 5.1.0, 5.2.0 and 5.3.0 GA macOS):
+  `DittoException(<authentication> The operation failed because an
+  authentication expiration handler has not yet been set.)`, the same on all four lines.
 - Widget integration (`v50/widgets_test.dart`, rerun alone on 5.0.4, 5.1.0 and 5.2.0
   after these were added; regions `flutter-widgets-1` to `-3`, `flutter-transports-1`):
   `DittoService closes the instance when configure throws` (the failed open rethrows and
@@ -380,7 +387,7 @@ harness (see Finding 1):
   `DittoException(<dql> Unsupported feature: non-SELECT statement in store observer)`.
 - `experimental passphrase, per line`: `Ditto.open` with
   `DittoConfigExperimental(passphrase: 'secret')` succeeds on 5.0.4 and 5.1.0 (whether
-  the store is encrypted is not checked) and fails on 5.2.0 with
+  the store is encrypted is not checked) and fails on 5.2.0 and 5.3.0 with
   ``DittoException(Invalid DittoConfig: Passphrase-based encryption is no longer supported. Remove the `experimental.passphrase` entry from the Ditto config and use an encryption key instead.)``.
 - Subscriptions (`v50/sync_test.dart`, regions `flutter-sync-1`, `flutter-sync-2`): a
   subscription is listed in `ditto.sync.subscriptions` with its `queryString` and
@@ -842,7 +849,7 @@ Results that contradict the docs, the SDK's dartdoc, or what the code suggests.
   holder (statics are reset by the restart) nor a retry for 20 s recovers; only a full
   restart does. Details: [Manual records](#manual-records).
 
-- **`experimental.passphrase` is rejected only on 5.2.0.** 5.0.4 and 5.1.0 open with
+- **`experimental.passphrase` is rejected on 5.2.0 and 5.3.0.** 5.0.4 and 5.1.0 open with
   it (`experimental passphrase, per line` in
   [Native behavior probes](#native-behavior-probes-2026-11-17)). The skill still says
   the Flutter SDK has no supported encryption at rest: the 5.0/5.1 dartdoc calls the

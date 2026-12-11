@@ -19,6 +19,14 @@ The harness reads credentials from the environment (CI variables) or a gitignore
 local file. Fail an expected integration job when its license is absent;
 do not turn it into a green skipped test. Never commit credentials into generated apps.
 
+On Node 22 with Ditto 5.3.0, a pending native asynchronous store operation can leave
+Node's event loop with no referenced handle after sync stops. The repository's Node
+launchers therefore preload `keep-alive.mjs`, whose root test hook clears the timer on
+exit. This is a test-harness workaround, not an application fix: an application that
+has no other active handle can still exit with an unsettled store promise. Keep that
+runtime limitation separate from test results and do not describe the workaround as
+proof that the SDK retains the event loop.
+
 ## Sources
 
 Published `@dittolive/ditto@5.2.0` and `5.3.0`, `types/ditto.d.ts` (public API

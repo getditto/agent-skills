@@ -59,8 +59,8 @@ void main() {
     });
   });
 
-  // 5.0.x Correction: close() keeps DittoLogger.customLogCallback; 5.1.0+
-  // resets it to null.
+  // 5.0.x and 5.3.0 keep DittoLogger.customLogCallback; 5.1.0 and 5.2.0
+  // reset it to null.
   testWidgets('close and customLogCallback, per line', (t) async {
     await withDitto(t, (ditto) async {
       DittoLogger.customLogCallback = (level, message) {};
@@ -70,7 +70,7 @@ void main() {
         await ditto.close();
         expect(
           DittoLogger.customLogCallback,
-          pinnedLine == '5.0' ? isNotNull : isNull,
+          pinnedLine == '5.0' || pinnedLine == '5.3' ? isNotNull : isNull,
         );
       } finally {
         // Later probes in this process must not inherit the callback.

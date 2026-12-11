@@ -31,8 +31,9 @@ isolate (`lib/src/logger.dart` @ `sdk-release-5.2.0`; the same members on 5.1.0 
   for `isEnabled` only (macOS, 5.0.4, 5.1.0, 5.2.0): `DittoLogger.isEnabled` threw synchronously
   ``DittoError(Ditto not initialized. Call `Ditto.init()` and await the `Future` before using any Ditto functionality)``.
   Configure logging after `await Ditto.init()`, before `Ditto.open`.
-- **`close()` resets `customLogCallback` to `null` on 5.1.0 and 5.2.0; on 5.0.4 it
-  stays set** (executed). Set it again after opening a new instance.
+- **`close()` resets `customLogCallback` to `null` on 5.1.0 and 5.2.0; on 5.0.4 and
+  5.3.0 it stays set** (executed; 5.3.0 on Linux GA). Set it again after opening a new
+  instance on 5.1.0/5.2.0.
 - 4.14.x `DittoLogger.setLogFile` is gone in v5; there is no file logging other than
   `exportLogs` ([versions.md](versions.md#removed-apis)).
 - **Do not turn logging off to work around a crash or hang.** The one hazard tied to
@@ -58,7 +59,7 @@ import 'package:ditto_live/ditto_live.dart';
 import 'package:flutter/foundation.dart';
 
 /// Routes Ditto's warnings and errors into the app's log. Call after
-/// `await Ditto.init()`, and again after re-opening on 5.1.0+.
+/// `await Ditto.init()`, and again after re-opening on 5.1.0/5.2.0.
 void forwardDittoLogs() {
   DittoLogger.minimumLogLevel = LogLevel.warning;
   DittoLogger.customLogCallback = (level, message) =>

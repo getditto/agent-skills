@@ -57,13 +57,13 @@ remain in [versions.md](versions.md).
 | V1 observer without `onChange` starts | at registration | on first `listen` | on first `listen` | on first `listen` | executed (≤5.2.0); source (5.3.0) |
 | V1 observer, and `SyncSubscription`, `isCancelled` after `close()` | `false` | `true` | `true` | `true` | executed (≤5.2.0) |
 | V1 `cancel()` after `close()` | throws `DittoClosedException` | no-op | no-op | no-op | source |
-| `close()` resets `DittoLogger.customLogCallback` | no | yes | yes | no: native logging is process-global across instance shutdown | source (5.3.0, `ditto.dart`); executed (≤5.2.0) |
+| `close()` resets `DittoLogger.customLogCallback` | no | yes | yes | no: native logging is process-global across instance shutdown | executed (5.3.0 GA Linux, 2026-12-11; ≤5.2.0) |
 | `setAllPeerToPeerEnabled(false)` | leaves AWDL / Wi-Fi Aware on | correct | correct | correct | source |
 | `execute` on native | new isolate per call | per-`Ditto` worker isolate | worker isolate | asynchronous on the calling isolate, no worker isolate | source (5.3.0, `bridge/native/store.dart`) |
 | `logout()` | logs out | also stops sync | also stops sync; `cleanup` | also stops sync; `cleanup` | source |
 | Default persistence root | Documents | Documents | Application Support (reads an existing Documents store in place) | same (source: unchanged in 5.3.0) | executed (5.1.0 → 5.2.0; a fresh 5.2.0 open on macOS only) |
 | Web: enabling a P2P transport throws from | `updateTransportConfig` | `updateTransportConfig` | `sync.start()` | not run | executed |
-| `experimental.passphrase` | accepted | accepted | rejected with `DittoException` | rejected (source: the validation is unchanged) | executed |
+| `experimental.passphrase` | accepted | accepted | rejected with `DittoException` | rejected with the same `DittoException` | executed (5.3.0 GA Linux, 2026-12-11; earlier lines) |
 | Hot restart, re-open of the same directory | `File already locked` | `Ditto.open` hangs | `File already locked` | not run | executed (macOS) |
 | Hot restart, orphaned V1 observer on a remote change | no crash | crashes | no crash | no crash by source (hot-restart-safe ports, `bridge/native/store.dart`) | executed (macOS) |
 | `ConnectionType` values | 4 | 5 (`multicast`) | 5 | 5 | executed |

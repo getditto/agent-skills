@@ -16,6 +16,7 @@ when dispatching on SDK `code`. Do not parse English error messages for program 
 | JS module loads but native module is missing | Rebuild native binary with autolinking; Expo Go cannot load it. |
 | Browser WASM fetch/compile fails | Check version-matched WASM URL, MIME, CORS and CSP. |
 | Process abort before JS catch | Inspect native startup environment/logs; JS cannot catch a native abort. |
+| Node 22 exits with an unsettled 5.3.0 store promise after sync stops | Observed when no referenced handle remains; keep the process alive with application work and verify the SDK fix before relying on pending native async operations. The repository test launcher uses a scoped keep-alive only to execute its assertions. |
 
 ### Classified login failures (5.3+)
 

@@ -44,7 +44,9 @@ class SDK53Test {
     }
 
     private fun openServer(port: Int): Ditto = DittoFactory.create(DittoConfig(
-        databaseId = databaseId,
+        // Server mode requires a UUID even when no DITTO_DATABASE_ID override is set.
+        databaseId = System.getenv("DITTO_DATABASE_ID")
+            ?: "00000000-1111-2222-3333-444444444444",
         connect = DittoConfig.Connect.Server("http://127.0.0.1:$port"),
         persistenceDirectory = directory.absolutePath,
     ))

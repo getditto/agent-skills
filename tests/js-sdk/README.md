@@ -48,7 +48,7 @@ Neither native command is replaced by a successful TypeScript/Metro check.
 | Layer | What it proves | Status at authoring |
 |---|---|---|
 | Node 5.0.3 / 5.1.0 / 5.2.0 | Actual SDK CRUD/parameters, observer delivery, rollback, index, attachment bytes, eviction, persistence reopen, shutdown race, missing auth handler, two-peer TCP replication and signalNext | Passed |
-| Node 5.3.0 (ga suite) | Priority registration/inspection/cancellation, explicit async result/item/differ/attachment/observer/subscription cleanup, classified login errors, encrypted open/reopen/reset, key-required/invalid/unexpected failures, decrypted attachments, encrypted copyToPath rejection, async key disposal, Node Data Streams boundary | Passed locally |
+| Node 5.3.0 (main + ga suites) | Main CRUD/persistence/runtime coverage plus priority registration/inspection/cancellation, explicit async result/item/differ/attachment/observer/subscription cleanup, classified login errors, encrypted open/reopen/reset, key-required/invalid/unexpected failures, decrypted attachments, encrypted copyToPath rejection, async key disposal, Node Data Streams boundary | Passed locally on Node 22.23.5 (6 + 6 tests) with the harness keep-alive |
 | Browser 5.0.3 / 5.1.0 / 5.2.0 / Chromium | Actual WASM plus React StrictMode, query replacement, cleanup/remount and reload data loss | Passed |
 | Browser 5.3.0 / Chromium (ga.spec.ts) | Memory-only store, subscription priority, unsupported native key import, store deletion and Data Streams | Passed locally |
 | Expo 57.0.31 / RN 0.86.3 / React 19.2.3 | TypeScript and Hermes bundles for iOS + Android | Passed |
@@ -83,6 +83,11 @@ Keep skill source assertions separate from evidence. Compiling TypeScript verifi
 method signatures; real runtime tests verify behavior; physical devices verify radios.
 Tests fail rather than silently skipping when a required license/native output is absent.
 The test launcher normalizes NO_COLOR to a boolean accepted by the native logger.
+Both Node launchers preload `keep-alive.mjs`: Ditto 5.3.0 native async callbacks can
+leave Node 22 with no referenced event-loop handle after sync stops, so a pending store
+promise otherwise gets cancelled when the process exits. The root test hook clears the
+timer, and this workaround is not evidence that an application without active handles
+is unaffected.
 
 ## Optional server authentication
 

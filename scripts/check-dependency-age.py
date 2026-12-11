@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify repository dependency pins are at least 72 hours old; never install code."""
+"""Verify non-Ditto dependency pins are at least 72 hours old; never install code."""
 
 import argparse
 import concurrent.futures
@@ -20,6 +20,13 @@ import urllib.error
 from mcp_snapshot import validate_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# This repository tests new Ditto SDK releases as they ship. Ditto artifacts still
+# require registry/repository identity, integrity and vulnerability checks; only the
+# waiting period is waived. Every third-party dependency remains subject to it.
+DITTO_NPM_PACKAGES = {"@dittolive/ditto"}
+DITTO_MAVEN_GROUPS = {"com.ditto", "live.ditto"}
+DITTO_PUB_PACKAGES = {"ditto_live"}
 
 
 def timestamp(value):
@@ -60,7 +67,8 @@ def npm_check(name, versions, cutoff):
         for resolved, integrity in artifacts:
             if resolved != dist["tarball"] or integrity != dist.get("integrity"):
                 raise ValueError(f"npm {name}@{version}: tarball or integrity differs from registry release")
-        require_mature(f"npm {name}@{version}", timestamp(data["time"][version]), cutoff)
+        if name not in DITTO_NPM_PACKAGES:
+            require_mature(f"npm {name}@{version}", timestamp(data["time"][version]), cutoff)
 
 
 def action_check(repo, sha, tag, cutoff):
@@ -92,7 +100,8 @@ def maven_check(group, artifact, version, cutoff):
                 raise ValueError(f"{group}:{artifact}:{version}: {error}") from error
     if not modified:
         raise ValueError(f"{group}:{artifact}:{version}: repository has no publication evidence")
-    require_mature(f"{group}:{artifact}:{version}", parsedate_to_datetime(modified), cutoff)
+    if group not in DITTO_MAVEN_GROUPS:
+        require_mature(f"{group}:{artifact}:{version}", parsedate_to_datetime(modified), cutoff)
 
 
 def gradle_check(path, cutoff):
@@ -167,7 +176,8 @@ def pub_check(lockfile, cutoff, required=("ditto_live",)):
             raise ValueError(f"pub {name}@{version}: missing sha256 in lockfile or archive_sha256 from pub.dev")
         if sha256 != data["archive_sha256"]:
             raise ValueError(f"pub {name}@{version}: lockfile sha256 differs from pub.dev archive_sha256")
-        require_mature(f"pub {name}@{version}", timestamp(data["published"]), cutoff)
+        if name not in DITTO_PUB_PACKAGES:
+            require_mature(f"pub {name}@{version}", timestamp(data["published"]), cutoff)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(one, *job) for job in jobs]
