@@ -37,7 +37,7 @@ and the wrong forms are never executed because they misbehave by design.
 
 ### Disposing an observer without cancelling it
 
-On the tested 5.0.4–5.2.0 releases, leaving a `using` scope disposes the handle but the callback keeps firing. SDKS-5635 tracks changing this API so disposal also cancels; until then, explicitly cancel before disposing.
+On the tested 5.0.4–5.2.0 releases, leaving a `using` scope disposes the handle but the callback keeps firing. Explicitly cancel before disposing.
 
 Wrong:
 
@@ -62,7 +62,7 @@ finally { observer.Cancel(); observer.Dispose(); }
 
 ### Touching a handle after Dispose
 
-On 5.0.4–5.2.0, any member access on a disposed observer or subscription crashes the process natively (SIGSEGV). No managed exception is thrown, so try/catch cannot help. SDKS-5635 also tracks replacing this native crash with a managed .NET exception; do not rely on that future behavior in current applications.
+On 5.0.4–5.2.0, any member access on a disposed observer or subscription crashes the process natively (SIGSEGV). No managed exception is thrown, so try/catch cannot help. A future SDK may replace this native crash with a managed .NET exception; do not rely on that in current applications.
 
 Wrong:
 

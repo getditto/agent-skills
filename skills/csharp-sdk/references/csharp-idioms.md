@@ -46,7 +46,7 @@ representations round-trip. Do not imply the SDK automatically preserves every C
 numeric/date type or arbitrary JsonElement. For exact decimal money, choose a tested
 representation such as integer minor units or invariant decimal strings; do not promise
 lossless decimal-to-double conversion. Before 5.1.0, DateTimeOffset/DateOnly/TimeOnly arguments were
-stored as empty objects and decimal as a CBOR decimal-fraction array (SDKS-3538); data
+stored as empty objects and decimal as a CBOR decimal-fraction array; data
 written by older apps may contain those shapes. Arbitrary binary values and attachments are
 separate concepts; use the documented EJSON/attachment representation for the task.
 
