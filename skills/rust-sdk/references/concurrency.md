@@ -78,8 +78,10 @@ FFI completion callback sends into. If the future was dropped, the send fails, a
 `src/utils/mod.rs` (`make_continuation`) panics on that failure — on a Ditto thread,
 where a panic aborts. Executed outcomes:
 
-- `tokio::time::timeout(Duration::from_micros(1), Ditto::open(config))` → the process
-  dies with SIGABRT when the open finishes.
+- A `Ditto::open` future polled once, confirmed pending and then dropped (the cancellation
+  performed by `timeout`/`select!`) → the process dies with SIGABRT when the open finishes.
+  The probe polls explicitly because a very short timeout can expire before the async fn's
+  first poll, in which case no native open was started.
 - A `transaction` future dropped by `timeout` while its closure awaits → the next
   `transaction` never starts (the child test is killed by its watchdog after 8 s).
 - Before 5.3.0, `execute` is unaffected: it has already completed when first polled.

@@ -322,8 +322,13 @@ fn cancelling_ditto_open_aborts() {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         runtime.block_on(async {
             let dir = tempfile::tempdir().unwrap();
-            let _ = tokio::time::timeout(Duration::from_micros(1), Ditto::open(config(dir.path())))
-                .await;
+            let mut opening = Box::pin(Ditto::open(config(dir.path())));
+            // A very short timeout can expire before it polls the async fn at all.
+            // Poll once so this probe always drops an actually in-flight native open.
+            if futures::poll!(opening.as_mut()).is_ready() {
+                std::process::exit(ERRORED);
+            }
+            drop(opening);
             tokio::time::sleep(Duration::from_secs(2)).await;
             std::process::exit(COMPLETED);
         });
