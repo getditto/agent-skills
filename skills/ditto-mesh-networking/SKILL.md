@@ -19,8 +19,9 @@ opens physical connections; the multiplexer combines links to the same peer into
 virtual connection and selects a path for traffic (the rainbow connection). Presence
 and multihop routing let peers sync without a direct connection or a server.
 
-For 5.2.0 connection limits, keepalive defaults, wireless fixes and NGN settings, read
-[versions.md](references/versions.md#sdk-520). Knowledge baseline: **5.2.0**; check release notes for anything newer.
+For 5.3.0 BLE limits, discovery identity and wireless fixes, read
+[versions.md](references/versions.md#sdk-530); 5.2.0 keepalive and NGN settings remain
+in the same reference. Knowledge baseline: **5.3.0**; check release notes for anything newer.
 
 ## When this skill applies
 
@@ -72,7 +73,7 @@ for schema design use `data-modeling`. These are separate skills, not prerequisi
 
 ## Version awareness
 
-Supports Ditto SDK **4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0**. Confirm the SDK when a claim
+Supports Ditto SDK **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0**. Confirm the SDK when a claim
 turns on version or platform: hard document-limit behavior, transport availability and
 `TRANSPORTS_DISCOVERED_PEERS` (4.12.0+) are not universal. Consult the matching row in
 `references/versions.md`; defaults are not a permanent contract.

@@ -126,8 +126,11 @@ that a hang becomes an exit code.
 ## The skill's own suite
 
 This skill's claims are assertions in a Rust test suite in the agent-skills repository
-(`tests/rust-sdk/`), executed with its `run-fixture.sh` against 5.0.4, 5.1.0 and 5.2.0
-on macOS arm64 and 5.2.0 on Linux x86_64, and wired into a CI workflow for Ubuntu: the minimal app, 27 behavior probes (threads, drop semantics,
-`signal_next`, panics, error kinds), 9 async-semantics probes (first-poll completion,
-cancellation, deadlock, `TransportConfig::default`, attachments), the published Tokio
-patterns and every reference sample. A 4.14.7 program checks the v4 claims.
+(`tests/rust-sdk/`), executed with its `run-fixture.sh` against 5.0.4, 5.1.0, 5.2.0 and
+5.3.0 on macOS arm64 and 5.2.0 on Linux x86_64, and wired into a CI workflow for
+Ubuntu. The 5.3.0 run passes the minimal app, 29 behavior probes (threads, drop semantics,
+`signal_next`, panics, error kinds and classified login), 10 async-semantics probes
+(version-specific execution and cancellation, deadlock, `TransportConfig::default`,
+attachments), 5 Tokio-pattern tests and 7 reference-sample tests. The 5.2.0 compatibility
+rerun passes 47 tests with the pre-5.3 first-poll probe. A 4.14.7 program checks the v4
+claims.

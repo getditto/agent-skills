@@ -1,6 +1,8 @@
 # Store: executing DQL, transactions, indexing and eviction — Ditto Kotlin SDK
 
-For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md).
+For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). On
+5.3.0, `execute` suspends without blocking the calling thread and the negative-integer
+CBOR regression checks pass again — [sdk-5.3.md](sdk-5.3.md).
 
 
 ## Contents
@@ -102,6 +104,13 @@ ditto.store.execute("SELECT * FROM cars WHERE color = :color", CarArgs("red")) {
 
 Nested maps bind document-valued arguments (e.g. `INSERT INTO cars DOCUMENTS
 (:newCar)` with `mapOf("newCar" to mapOf("color" to "blue"))`).
+
+Negative integers in map-based arguments had an off-by-one CBOR encoding bug before
+5.2.0, with a matching read-side bug that could hide it in Kotlin-only round trips.
+The fixture compares `-5` and `Int.MIN_VALUE` against DQL literals on 5.2.0 and
+5.3.0. Existing documents are not repaired by upgrading; follow the migration and
+data-audit guidance in [sdk-5.2.md](sdk-5.2.md) and the 5.3.0 confirmation in
+[sdk-5.3.md](sdk-5.3.md).
 
 (<https://docs.ditto.live/sdk/latest/crud/read>, <https://docs.ditto.live/sdk/latest/crud/create>, <https://docs.ditto.live/sdk/latest/migration-guides/kotlin-v4>)
 

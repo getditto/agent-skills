@@ -29,11 +29,14 @@ Deliberately **out of scope** — these have their own skills:
 ## Supported versions
 
 For new apps/POCs check Maven Central for the latest stable release; **5.2.0 is
-this skill’s knowledge baseline**, not a permanent dependency recommendation.
+this skill’s previous stable knowledge baseline**, with **5.3.0** as the latest stable release
+([5.3 changes](references/sdk-5.3.md)) — not a
+permanent dependency recommendation.
 
 | Ditto SDK | Package version | Status |
 |---|---|---|
-| 5.2.x | 5.2.0 | Latest known baseline — executed (JVM, Android) |
+| 5.3.x | 5.3.0 | Stable release — executed on the JVM against the GA (24 tests plus the minimal app, 2026-12-11); Android `assembleDebug` compiled, but no Android device run. [5.3 changes](references/sdk-5.3.md) |
+| 5.2.x | 5.2.0 | Previous stable baseline — executed (JVM, Android) |
 | 5.1.x | 5.1.0 | Supported — executed |
 | 5.0.x | 5.0.3 | Supported — executed |
 | 4.14.x | 4.14.7 | LTS — executed (Android; no JVM artifact exists for this line) |
@@ -75,7 +78,7 @@ Rows that are not `Support: yes`:
   no two-peer run was executed — the handler samples are docs-sourced only
   ([`references/presence.md`](references/presence.md)).
 - **CAP-20 `preview`** — Data Streams is opt-in preview: 5.1.0+ (docs floor; executed
-  on 5.0.3, 5.1.0 and 5.2.0 on the JVM), requires
+  on 5.0.3, 5.1.0, 5.2.0 and 5.3.0 on the JVM), requires
   `@file:OptIn(com.ditto.kotlin.PreviewDataStreams::class)` and NGN, and the docs warn
   "breaking changes without notice". Multicast is beta (5.1.0). The opt-in mechanism
   and stability warning are quoted in [`references/preview.md`](references/preview.md);
@@ -108,6 +111,9 @@ Evidence notes (spec §7 requires the tier's extra information inline for
   Android `Os.setenv` form and multicast are docs-sourced.
 - **CAP-04 `executed`** covers offline-license activation; the cloud
   `expirationHandler`/`login` round-trip needs a Ditto Cloud app and is docs-sourced.
+  On 5.3.0 the classified `AuthenticationException` failure codes were executed
+  against the fixture's intentionally mocked rejecting loopback server
+  ([`references/sdk-5.3.md`](references/sdk-5.3.md)).
 - **CAP-15 `executed`** covers logger enable/disable behavior observed during the
   minimal-app runs; `exportToFile` and disk-usage APIs are docs-sourced.
 - **CAP-19 `executed`** covers building and running both version lines; the on-disk
@@ -135,7 +141,19 @@ Evidence notes (spec §7 requires the tier's extra information inline for
   documents was removed; the additions are listed in
   [`references/versions.md`](references/versions.md#new-in-520). The GA sources are
   identical to `5.2.0-rc.2`'s, which was executed the same way before GA.
-- JUnit pattern (5.0.3, 5.1.0 and 5.2.0, same JVM host):
+- **5.3.0** (JVM, same host): the full 5.3.0 leg — 24 tests
+  plus the minimal app, which reports SDK version `5.3.0` — passed. Covers
+  subscription priorities (default `Normal`, all four values round-tripping through
+  the options lambda, close-and-replace), nonblocking suspend `execute`/`login`,
+  classified `CredentialsRejected`/`RetryableOrUnknown` login failures fed by the
+  fixture's intentionally mocked rejecting loopback server, unclassified non-login
+  authentication errors, local attachment availability without a fetch, and the
+  negative-integer literal/binding regression checks. Android `assembleDebug`
+  (`-PdittoLine=v5 -PdittoVersion=5.3.0 -PdittoAbi=arm64-v8a`) compiled
+  successfully, but no Android device run was performed; anything may change
+  before 5.3.0 final —
+  [`references/sdk-5.3.md`](references/sdk-5.3.md).
+- JUnit pattern (5.0.3, 5.1.0, 5.2.0 and 5.3.0, same JVM host):
   `tests/kotlin-sdk/minimal-app/src/test/kotlin/DittoStoreTest.kt`
   — `insertThenReadBack`, `observerReportsTheWrite`, `observerReportsTheWriteUnderRunTest`
   and `flowOnDoesNotReachTheObserveTransform`, 4 tests green on macOS arm64 and in CI on
@@ -145,7 +163,7 @@ Evidence notes (spec §7 requires the tier's extra information inline for
 - Executed failure modes: missing `ditto-binaries` classifier on JVM; plain re-INSERT
   FAIL-conflict `UnknownException`; v4 INSERT without `disableSyncWithV3()`.
   Transcripts: [`examples/minimal-app.md`](examples/minimal-app.md).
-- **Data Streams, two peers in one JVM** (5.0.3, 5.1.0 and 5.2.0, same results; NGN via
+- **Data Streams, two peers in one JVM** (5.0.3, 5.1.0, 5.2.0 and 5.3.0, same results; NGN via
   `DITTO_NETWORK_ENABLE_NGN` on the test task, TCP loopback listener, LAN off):
   bytes round-trip both ways on one reliable stream; `sendAndForget` delivers; the
   monitoring `send` reaches `Sent`; `closeSync()` is `ClosedByRemote` on the other side;

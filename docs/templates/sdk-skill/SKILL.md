@@ -91,7 +91,7 @@ version lines**, including package coordinates per version and the minimum toolc
 This section is a pointer, not a claim.
 
 For a new app/POC, resolve the latest stable release through the package manager.
-**5.2.0 is the latest known baseline**, not a permanent dependency recommendation.
+**5.3.0 is the latest known baseline**, not a permanent dependency recommendation.
 Preserve existing pins; check release notes and validate code for newer releases.
 v4 and v5 are different APIs, not two versions of one.
 

@@ -1,7 +1,7 @@
 # C# concurrency
 
-Source: published Ditto 5.2.0 callback/task signatures and
-[observing data](https://docs.ditto.live/sdk/latest/crud/observing-data-changes).
+Source: published Ditto 5.2.0 and 5.3.0 callback/task signatures, executed async
+probes and [observing data](https://docs.ditto.live/sdk/latest/crud/observing-data-changes).
 No UI synchronization-context guarantee is assumed by the starters.
 
 Callback threads observed with Ditto 5.2.0 (macOS ARM64, console host):
@@ -20,7 +20,7 @@ and do not assume the first presence callback is deferred.
 |---|---|
 | OpenAsync | **Completes synchronously on tested v5 releases** (5.0.4–5.2.0 return already-finished tasks), and 4.x blocks for much of initialization. Awaiting alone keeps the work on the UI thread: from UI code, run it via `Task.Run(() => ...)`, as the starters do |
 | ExecuteAsync before 5.3.0 | 5.0.4–5.2.0 return already-finished tasks. From UI code, use `Task.Run(() => ...)` to keep native query work off the UI thread |
-| ExecuteAsync 5.3.0 and later | SDK guidance (not covered by the current fixture matrix) is to await directly; the synchronous-completion recommendation for earlier releases no longer applies |
+| ExecuteAsync 5.3.0 and later | Await directly. Executed on 5.3.0: with a write transaction holding its lock, invocation returns an incomplete task without blocking the caller, which completes after the transaction commits. The synchronous-completion recommendation for earlier releases no longer applies |
 | TransactionAsync, LoginAsync | Await; do not block a UI synchronization context |
 | Store callback | Copy data and dispose the result inside the callback; catch exceptions |
 | Task observer callback | Return/await its Task; do not turn it into async void |
@@ -29,7 +29,7 @@ and do not assume the first presence callback is deferred.
 | Permission prompt | Open the SDK first where required; invoke the platform helper on the main thread before sync |
 | Shutdown | Cancel observation, drain application operations and dispose from an awaited path. Never dispose Ditto on one of its own callback threads (for example inside an observer or presence callback): it deadlocks. Hand teardown to the thread pool, as `TaskStore.StopAsync` does |
 
-ExecuteAsync does not expose CancellationToken in 5.2.0. Task.WaitAsync(token) cancels
+ExecuteAsync does not expose CancellationToken in 5.2.0 or 5.3.0. Task.WaitAsync(token) cancels
 waiting, not the native query. Do not dispose the store while abandoned work is still
 running; retain responsibility for observing its completion and disposing its result.
 For ordinary CRUD prefer awaiting the operation directly. For bounded tests, use an

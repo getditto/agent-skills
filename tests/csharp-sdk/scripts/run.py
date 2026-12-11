@@ -48,7 +48,7 @@ if __name__ == "__main__":
     parser.add_argument("--framework", choices=["net8.0", "net10.0", "net11.0"], default="net10.0")
     args = parser.parse_args()
     runs = []
-    for version in (["4.14.7", "5.0.4", "5.1.0", "5.2.0"] if args.all else [args.version]):
+    for version in (["4.14.7", "5.0.4", "5.1.0", "5.2.0", "5.3.0"] if args.all else [args.version]):
         runs.append((version, "Core", version + "-" + args.framework))
         # The WinForms starter's C# 7.3 copy uses v5 APIs; run the same starter tests on it.
         if not version.startswith("4."):

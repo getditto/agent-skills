@@ -4,14 +4,20 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "typecheck:ga": "tsc --noEmit -p tsconfig.ga.json",
     "test": "node run.mjs",
+    "test:ga": "node run-ga.mjs",
     "test:browser": "playwright test",
+    "test:browser:ga": "playwright test --config playwright.ga.config.ts",
     "pretypecheck": "node stage.mjs",
+    "pretypecheck:ga": "node stage.mjs",
     "pretest": "node stage.mjs",
-    "pretest:browser": "node stage.mjs"
+    "pretest:ga": "node stage.mjs",
+    "pretest:browser": "node stage.mjs",
+    "pretest:browser:ga": "node stage.mjs"
   },
   "dependencies": {
-    "@dittolive/ditto": "5.2.0",
+    "@dittolive/ditto": "5.3.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },

@@ -10,17 +10,17 @@
 - [Configuration](#configuration)
 
 Each entry: the symptom you will see, the wrong form, the right form. Executed on
-5.0.4, 5.1.0 and 5.2.0 unless marked otherwise.
+5.0.4, 5.1.0, 5.2.0 and 5.3.0 unless marked otherwise.
 
 ## Build
 
 **rustc 1.98 or newer.**
-Symptom (4.14.7, 5.0.4, 5.1.0 and 5.2.0 alike):
+Symptom (4.14.7, 5.0.4, 5.1.0 and 5.2.0 alike; 5.3.0 also fails on 1.99.1):
 `error[E0690]: transparent struct needs at most one non-trivial field, but has 2` at
 `dittoffi.rs:396` and `:769` in `dittolive-ditto-sys`. 1.97 warns "packages contain code
 that will be rejected by a future version of Rust". Right: a `rust-toolchain.toml` with
-`channel = "1.91.0"` (any of 1.91.0–1.97.x builds). Changing `safer-ffi` versions does
-not help. Details: [setup.md](setup.md#the-toolchain-pin).
+`channel = "1.91.0"` (the prebuilt library's compiler and the tested pin). Changing
+`safer-ffi` versions does not help. Details: [setup.md](setup.md#the-toolchain-pin).
 
 **Homebrew or distro `cargo` ahead of rustup on `PATH`.**
 Symptom: the pin above is ignored and E0690 persists; the build log shows
@@ -94,9 +94,12 @@ store.transaction(async |_txn| {
 
 Right: `txn.execute(..)`.
 
-**Large `execute` on a latency-sensitive runtime.** Symptom: timers and other tasks on
-that worker stall for the query's duration (`execute` completes inside its first poll).
-Right: `spawn_blocking` ([tokio.md](tokio.md#heavy-queries-off-the-async-workers)).
+**Large `execute` on a latency-sensitive runtime before 5.3.0.** Symptom: timers and
+other tasks on that worker stall for the query's duration (`execute` completes inside its
+first poll). Right: `spawn_blocking`
+([tokio.md](tokio.md#heavy-queries-off-the-async-workers)). On 5.3.0+, execution submits
+on first poll and can suspend without blocking the runtime; do not drop a pending future
+as a substitute for cancellation, because the native write can still complete.
 
 **`blocking_send`, `std::thread::sleep` or a contended `Mutex` in a callback.** Symptom:
 that observer's deliveries lag, and a Ditto thread is held. Right: `try_send`,

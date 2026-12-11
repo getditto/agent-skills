@@ -30,14 +30,14 @@ verification and remaining device checks are in the harness report, `tests/js-sd
 | CAP-17 | Device storage management and eviction | yes | executed | all |
 | CAP-18 | Testing | yes | executed | all |
 | CAP-19 | v4 to v5 migration, API and on-disk store | yes | docs-sample | all |
-| CAP-20 | Preview and platform-specific APIs | partial | api-dump | all |
+| CAP-20 | Preview and platform-specific APIs | partial | executed | all |
 
 - **CAP-04**: Authentication handler and login result contracts; cloud execution is separate from local tests. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
 - **CAP-06**: Native transport configuration exists; browser transport support is restricted to WebSockets. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
 - **CAP-13**: Presence graph and request handler are exposed; physical connection policy requires two-peer device testing. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
 - **CAP-14**: Partial: local commit IDs and active state exist, but there is no per-query sync-status/remote acknowledgement API in this JS surface. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
 - **CAP-15**: Logger callback is available on Node/web and explicitly rejected on RN; native logs are the workaround. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
-- **CAP-20**: Partial: native platform operations exist but Data Streams is not exported in this release; do not borrow Swift/Kotlin syntax. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
+- **CAP-20**: Partial: 5.3.0 exposes Data Streams public preview for native React Native only, plus encryption for Node/Electron/RN. Node and browser Data Streams are unsupported; browser remains memory-only. Source: published `@dittolive/ditto@5.3.0`, `types/ditto.d.ts`; 5.3.0 Node and Chromium checks execute the boundaries, while native stream delivery requires devices.
 
 ## Verification
 

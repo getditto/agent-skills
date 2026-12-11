@@ -13,16 +13,16 @@ customer use.**
 
 | Skill | Claude Code plugin | Description |
 |-------|--------------------|-------------|
-| [write-dql](skills/write-dql) | `ditto-dql` | DQL (Ditto Query Language) assistance for queries, subscriptions, and data operations. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0 (JOINs, composite indexes, RETURNING, ADVISE). |
+| [write-dql](skills/write-dql) | `ditto-dql` | DQL (Ditto Query Language) assistance for queries, subscriptions, and data operations. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (JOINs, composite indexes, RETURNING, ADVISE, numeric-grouping and string-literal changes). |
 | [ditto-mesh-networking](skills/ditto-mesh-networking) | `ditto-mesh` | Peer-to-peer mesh and transports — Bluetooth LE, LAN/mDNS, AWDL, Wi-Fi Aware, WebSocket, explicit TCP. Peer discovery and multihop routing, the transport configuration model and its runtime-update semantics, and how transport choice shapes your data model. |
-| [sync-subscriptions](skills/sync-subscriptions) (`sync-subscriptions`) | `ditto-subscriptions` | How Ditto sync subscriptions work: query rules and limitations, mesh propagation, multi-hop flooding, and troubleshooting missing documents. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
-| [data-streams](skills/data-streams) (`data-streams`) | `ditto-data-streams` | Ditto Data Streams (preview): low-latency, bidirectional raw-byte channels between two peers over named topics — lifecycle, candidate ownership, reliable vs unreliable, NGN setup, troubleshooting. Kotlin 5.1.0+ and Swift 5.2.0+ (SPI); code in the SDK skills. |
-| [data-modeling](skills/data-modeling) (`data-modeling`) | `ditto-data-modeling` | CRDT-aware data modeling: REGISTER/MAP/COUNTER/ATTACHMENT semantics, embed-vs-split decisions, document size budgets, and raw-JSON review. Covers Ditto SDK 4.14.x (LTS) and 5.0.x/5.1.x/5.2.0. |
-| [flutter-sdk](skills/flutter-sdk) (`flutter-sdk`) | `ditto-flutter` | Ditto Flutter SDK (`ditto_live`) for iOS, Android, macOS, Windows, Linux and web: pubspec and platform setup, connecting, authentication, transports, subscriptions, DQL execution, observers with streams and widgets, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
-| [kotlin-sdk](skills/kotlin-sdk) (`kotlin-sdk`) | `ditto-kotlin` | Ditto Kotlin SDK for Android and JVM: Gradle setup, connecting, authentication, transports, subscriptions, DQL execution, observers with coroutines/Flow, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
-| [rust-sdk](skills/rust-sdk) (`rust-sdk`) | `ditto-rust` | Ditto Rust SDK (`dittolive-ditto`) for Linux and macOS: Cargo, toolchain and linking, `DittoConfig`/`Ditto::open`, DQL execution, observers bridged into Tokio, transactions, attachments, presence, support bundles, panics and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
-| [swift-sdk](skills/swift-sdk) (`swift-sdk`) | `ditto-swift` | Ditto Swift SDK for iOS, iPadOS, macOS (AppKit) and Mac Catalyst: `DittoConfig`/`Ditto.open`, sync and subscriptions, DQL execution, store observers and `DittoDiffer`, attachments, presence, Swift 6 concurrency and object lifetimes. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. |
-| [csharp-sdk](skills/csharp-sdk) | `ditto-dotnet` | Ditto .NET SDK: Console, net48/modern WinForms, MAUI, Uno and Avalonia native starters; async observers, typed mapping, UI dispatch, native deployment and real SDK tests. Excludes WebAssembly. |
+| [sync-subscriptions](skills/sync-subscriptions) (`sync-subscriptions`) | `ditto-subscriptions` | How Ditto sync subscriptions work: query rules and limitations, mesh propagation, multi-hop flooding, 5.3 subscription priority and troubleshooting missing documents. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
+| [data-streams](skills/data-streams) (`data-streams`) | `ditto-data-streams` | Ditto Data Streams (preview): low-latency, bidirectional raw-byte channels between two peers over named topics — lifecycle, candidate ownership, reliable vs unreliable, NGN setup, troubleshooting. Kotlin 5.1.0+, Swift 5.2.0+ (SPI) and native Flutter/React Native 5.3.0+; code in the SDK skills. |
+| [data-modeling](skills/data-modeling) (`data-modeling`) | `ditto-data-modeling` | CRDT-aware data modeling: REGISTER/MAP/COUNTER/ATTACHMENT semantics, embed-vs-split decisions, document size budgets, and raw-JSON review. Covers Ditto SDK 4.14.x (LTS) and 5.0.x/5.1.x/5.2.0/5.3.0. |
+| [flutter-sdk](skills/flutter-sdk) (`flutter-sdk`) | `ditto-flutter` | Ditto Flutter SDK (`ditto_live`) for iOS, Android, macOS, Windows, Linux and web: pubspec and platform setup, connecting, authentication, transports, subscriptions and 5.3 priority, native Data Streams, DQL execution, observers with streams and widgets, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
+| [kotlin-sdk](skills/kotlin-sdk) (`kotlin-sdk`) | `ditto-kotlin` | Ditto Kotlin SDK for Android and JVM: Gradle setup, connecting, authentication, transports, subscriptions and 5.3 priority, DQL execution, observers with coroutines/Flow, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable, GA). |
+| [rust-sdk](skills/rust-sdk) (`rust-sdk`) | `ditto-rust` | Ditto Rust SDK (`dittolive-ditto`) for Linux and macOS: Cargo, toolchain and linking, `DittoConfig`/`Ditto::open`, 5.3 prioritized subscriptions and async authentication, DQL execution, observers bridged into Tokio, transactions, attachments, presence, support bundles, panics and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
+| [swift-sdk](skills/swift-sdk) (`swift-sdk`) | `ditto-swift` | Ditto Swift SDK for iOS, iPadOS, macOS (AppKit) and Mac Catalyst: `DittoConfig`/`Ditto.open`, sync and 5.3 prioritized subscriptions, DQL execution, store observers and `DittoDiffer`, attachments, presence, Swift 6 concurrency and object lifetimes. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable, GA). |
+| [csharp-sdk](skills/csharp-sdk) | `ditto-dotnet` | Ditto .NET SDK: Console, net48/modern WinForms, MAUI, Uno and Avalonia native starters; 5.3 prioritized subscriptions and classified login errors, async observers, typed mapping, UI dispatch, native deployment and real SDK tests. Excludes WebAssembly. |
 
 ## JavaScript and mobile app skills
 
@@ -32,11 +32,11 @@ The platform recipe selects the shared SDK/provider assets and native configurat
 
 | Skill | Responsibility |
 |---|---|
-| [js-sdk](skills/js-sdk) | JavaScript/TypeScript SDK contract and tested runtime/provider/query assets |
-| [js-node](skills/js-node) | Node services, native binaries, persistence and shutdown |
+| [js-sdk](skills/js-sdk) | JavaScript/TypeScript SDK contract, 5.3 prioritized subscriptions, encryption and cleanup APIs, and tested runtime/provider/query assets |
+| [js-node](skills/js-node) | Node services, native binaries, 5.3 encryption at rest, persistence and shutdown |
 | [js-web](skills/js-web) | Browser WASM, React/SSR boundaries and memory-only storage |
-| [js-react-native](skills/js-react-native) | Native integration, permissions, lifecycle and device acceptance |
-| [js-expo](skills/js-expo) | Runnable Expo starter, config plugin, prebuild and development builds |
+| [js-react-native](skills/js-react-native) | Native integration, 5.3 Data Streams and encryption at rest, permissions, lifecycle and device acceptance |
+| [js-expo](skills/js-expo) | Runnable Expo starter, config plugin, prebuild, development builds and native 5.3 feature integration |
 | [native-app-config](skills/native-app-config) | Reusable Apple plist/entitlements and Android manifest/runtime permissions |
 
 The native configuration skill also ships separately as **ditto-native-config** for
@@ -91,7 +91,7 @@ Standalone packages and per-skill upload ZIPs are generated from the canonical s
 
 The Kotlin skill covers Android (4.14.x and 5.x) and the JVM (5.x): Gradle setup,
 coroutine-native observers, lifetimes and threading, plus a Gradle project-generation
-guide. Its JVM fixture runs in CI against 5.0.3, 5.1.0 and 5.2.0.
+guide. Its JVM fixture runs in CI against 5.0.3, 5.1.0, 5.2.0 and 5.3.0.
 
 **[Install Ditto Kotlin in your agent](docs/install-kotlin.md)** — the same hosts as
 Swift; standalone packages are generated with `--plugin ditto-kotlin`.
@@ -121,7 +121,7 @@ platform build gates and device checks still to run.
 The Rust skill covers `dittolive-ditto` 4.14.x and 5.x on Linux and macOS: the toolchain
 pin and Linux link flag every build needs, Tokio integration patterns (observer →
 channel bridges with back-pressure, cancel-on-drop guards), lifetimes, panics and
-support bundles. Its fixture and behavior probes run in CI against 5.0.4, 5.1.0 and 5.2.0.
+support bundles. Its fixture and behavior probes run in CI against 5.0.4, 5.1.0, 5.2.0 and 5.3.0.
 
 **[Install Ditto Rust in your agent](docs/install-rust.md)** — the same hosts as Swift;
 standalone packages are generated with `--plugin ditto-rust`.

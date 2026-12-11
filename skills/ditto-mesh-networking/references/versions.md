@@ -4,14 +4,15 @@ Version-gated claims in this skill, in one place. Anything not listed here is
 version-independent as far as this skill is concerned.
 
 **Confirm the user's SDK line before answering a version-sensitive question.** This skill
-targets the same lines as the rest of this repo: **Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0**.
+targets the same lines as the rest of this repo: **Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0**.
 
 ## Feature and behavior gates
 
 | Claim | Applies to | Notes |
 |---|---|---|
 | `TRANSPORTS_DISCOVERED_PEERS` system parameter, and the `discovery_hint` / `system:transports_info` pattern for replacing mDNS | **SDK 4.12.0+** | Publicly documented as "supported in SDK version 4.12.0 and later". |
-| `mesh_chooser_max_active_ble_clients` replaces `DittoBluetoothLeConfig.maxOutgoing` | Java/Kotlin | `maxOutgoing` has been **removed** from current Kotlin/Java SDKs. The field survives in core but is never read. |
+| `mesh_chooser_max_active_ble_clients` replaces `DittoBluetoothLeConfig.maxOutgoing` | Java/Kotlin through 5.2; fallback in 5.3+ | `maxOutgoing` has been **removed** from current Kotlin/Java SDKs. In 5.3+, prefer `mesh_chooser_max_ble_connections`; the old name is used only when the new one is not configured. |
+| Combined inbound + outbound BLE cap | **SDK 5.3.0+** | `mesh_chooser_max_ble_connections` caps both directions. Inbound connections beyond the cap are rejected with an at-capacity signal and the connector backs off. |
 | **Document hard limit** | Local rejection: 5.1+; replication-diff rejection: 5.2.0 | Earlier releases log oversized local writes. In 5.2.0 an incoming diff that would push the resulting document over its hard limit is dropped; that document needs eviction/re-sync before more updates. See the 5.2.0 release notes below. |
 | Wi-Fi Aware transport | **Android API 29+** (Android 10), hardware support required | Below API 29 the SDK logs an error and continues; `startSync()` still succeeds. |
 | `BLUETOOTH_SCAN` / `BLUETOOTH_CONNECT` runtime permissions | **Android API 31+** | Below that, BLE scanning is gated on location permission instead. |
@@ -35,14 +36,16 @@ The per-transport connection budgets, churn interval, and at-capacity backoff be
 described in [`mesh-formation.md`](mesh-formation.md#connection-caps) rest on **internal
 defaults that change between releases**. Exact values are deliberately not documented here —
 design for the relative ordering (LAN > P2P Wi-Fi > BLE), not for a count. Only two
-parameters are publicly documented and intended for tuning:
+parameters are intended for tuning:
 
-- `mesh_chooser_max_active_ble_clients`
+- `mesh_chooser_max_ble_connections` (5.3+, combined inbound/outbound cap)
+- `mesh_chooser_max_active_ble_clients` (deprecated in 5.3; outgoing-only fallback)
 - `mesh_chooser_avoid_redundant_bluetooth`
 
-`mesh_chooser_avoid_redundant_bluetooth` takes effect immediately.
+`mesh_chooser_avoid_redundant_bluetooth` takes effect immediately. The legacy
 `mesh_chooser_max_active_ble_clients` is snapshotted at Ditto-instance construction, so
 `ALTER SYSTEM` cannot change it at runtime — configure it before the instance is built.
+Treat connection-limit settings as startup configuration rather than live tuning.
 
 Do not architect against an exact connection count; it is not a supported contract.
 
@@ -69,3 +72,25 @@ Do not architect against an exact connection count; it is not a supported contra
   are generally change-driven, so use explicit polling if a diagnostic needs a timer.
 
 Source: <https://docs.ditto.live/sdk/latest/release-notes-hub/swift> (5.2.0 common changes).
+
+## SDK 5.3.0
+
+- `mesh_chooser_max_ble_connections` caps inbound and outbound BLE connections together.
+  Inbound attempts beyond the cap receive an at-capacity rejection and back off. The
+  deprecated `mesh_chooser_max_active_ble_clients` remains a fallback only when the new
+  setting is absent.
+- Wi-Fi Aware recovery improves for stalled attempts, expired discovery, radio role changes
+  and link rotation; selection respects reported data-path capacity. BLE fixes repeated bytes
+  on partial reads and Linux notification/connection cleanup. IPv6 link-local fixes cover
+  Apple peer-to-peer Wi-Fi and affected Windows adapters. These are release-note claims, not
+  physical-radio verification by this repository.
+- Fleet-specific discovery identity is configurable with `transports_ble_service_uuid`,
+  `transports_ble_gatt_characteristic_uuids`, `transports_wifi_aware_service_name` and
+  `transports_wifi_aware_passphrase`. All six BLE characteristic UUIDs must be supplied
+  together and be distinct. Peers need compatible values to discover/connect over the
+  customized transport; plan a fleet-wide migration rather than changing one device.
+- `transports_mdns_omit_product_markers` defaults to false. When true, upgraded peers can
+  still discover older peers, but older peers cannot discover the renamed upgraded peers.
+  Do not enable it during a mixed-version rollout without accounting for that asymmetry.
+
+Source: [5.3.0 release notes](https://docs.ditto.live/release-notes).

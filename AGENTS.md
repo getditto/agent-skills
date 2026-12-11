@@ -46,7 +46,7 @@ tests/                         # Per-skill test harnesses
 ├── flutter-sdk/               # flutter-sdk: pins (versions.json, .fvmrc) and Flutter fixtures
 │   ├── minimal_app/  v4_app/  scripts/
 │   └── README.md
-├── csharp-sdk/                # csharp-sdk: xUnit suite against 4.14.7–5.2.0 + generated starters
+├── csharp-sdk/                # csharp-sdk: xUnit suite against 4.14.7–5.3.0 + generated starters
 │   ├── Core/  LegacyStarter/  LegacyStarterTests/  MinimalApp/  LegacySmoke/  scripts/
 │   └── README.md
 └── rust-sdk/                  # rust-sdk: Cargo fixture (5.x) + behavior probes, v4 fixture
@@ -163,10 +163,10 @@ rubric finding IDs in `skills/data-modeling/references/workflow.md` (see
 against the supported SDK versions; the published program is generated from the
 fixture by `scripts/sync-snippets.py`, and `--check` fails when it drifts.
 `tests/flutter-sdk` does the same for `flutter-sdk` with Flutter fixtures pinned in
-`versions.json` (`minimal_app` for 5.0.4, 5.1.0 and 5.2.0, `v4_app` for 4.14.7), and also
+`versions.json` (`minimal_app` for 5.0.4, 5.1.0, 5.2.0 and 5.3.0, `v4_app` for 4.14.7), and also
 formats and analyzes every hand-written Dart fence in the skill (see
 `tests/flutter-sdk/README.md`). `tests/csharp-sdk` runs an xUnit suite against Ditto
-4.14.7, 5.0.4, 5.1.0 and 5.2.0, including the shared starter code and every ```csharp block
+4.14.7, 5.0.4, 5.1.0, 5.2.0 and 5.3.0, including the shared starter code and every ```csharp block
 in the skill's references (`tests/csharp-sdk/scripts/verify-snippets.py` fails on drift),
 and builds the generated starters. The `data-streams` concept skill has no
 harness of its own: its executed claims come from the two-peer Data Streams tests in
@@ -178,21 +178,23 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 - `.github/workflows/dql-skill-tests.yml` — macOS matrix run of the DQL
   harness; triggers on changes to `skills/write-dql/**` or `tests/dql/**`.
 - `.github/workflows/swift-skill-tests.yml` — macOS matrix run of the Swift fixtures,
-  generated starter and platform builds; the test job also runs 5.2.0 for Data Streams.
+  generated starter and platform builds; the test job also runs 5.2.0 for Data Streams,
+  and the test/starter/platform matrices include the stable 5.3.0 (the starter
+  job accepts stable releases only).
 - `.github/workflows/kotlin-skill-tests.yml` — Ubuntu run of the Kotlin JVM fixture
-  against 5.0.3, 5.1.0 and 5.2.0, including the two-peer Data Streams tests; the
+  against 5.0.3, 5.1.0, 5.2.0 and 5.3.0, including the two-peer Data Streams tests; the
   Android (4.14.x) leg is manual.
 - `.github/workflows/flutter-skill-tests.yml` — Linux-only run of the Flutter fixtures
-  (5.0.4, 5.1.0, 5.2.0 and the 4.14.7 `v4_app`), plus the Dart fence analysis and a
+  (5.0.4, 5.1.0, 5.2.0, 5.3.0 and the 4.14.7 `v4_app`), plus the Dart fence analysis and a
   rebuild of the minimal app from the skill's Markdown. Platform coverage beyond Linux
   is owned by the ditto_live SDK's own test matrix; the multi-platform legs were
   removed on 2026-12-10 (the historical results are in tests/flutter-sdk/README.md).
 - `.github/workflows/csharp-skill-tests.yml` — Linux-only run of the .NET SDK suite
-  against 4.14.7–5.2.0, including .NET 8 compatibility and the published minimal
+  against 4.14.7–5.3.0, including .NET 8 compatibility and the published minimal
   program. The Windows/macOS desktop, net48 and MAUI legs were removed on 2026-12-10
   for the same reason.
 - `.github/workflows/rust-skill-tests.yml` — Ubuntu run of the Rust fixture against 5.0.4,
-  5.1.0 and 5.2.0 (minimal app, behavior probes, Tokio patterns, every published Rust
+  5.1.0, 5.2.0 and 5.3.0 (minimal app, behavior probes, Tokio patterns, every published Rust
   sample, `clippy -D warnings`), plus the 4.14.7 fixture.
 
 Local harness config lives in the repo-root `.env` (gitignored; copy
@@ -294,12 +296,12 @@ at the same remote endpoints with their own MCP config.
 - Never commit directly to `main`; work on a branch tied to a Linear issue
   (e.g. `sdks-4838/...`).
 - Minimal diffs; don't reformat unrelated content.
-- The DQL skill documents Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0. 5.1+
+- The DQL skill documents Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. 5.1+
   ships JOINs, composite (multi-column) indexes, `RETURNING` on INSERT/UPDATE,
-  and `ADVISE`; the harness also runs `@dittolive/ditto@5.2.0`, including its
-  mutation/index fixes and diagnostics.
+  and `ADVISE`; the harness also runs `@dittolive/ditto@5.2.0` and `5.3.0`,
+  including the 5.3 numeric-grouping and string-literal changes.
 - For new Swift/Kotlin/JavaScript/Flutter apps, resolve the latest stable release through
-  SwiftPM/Maven Central/npm/pub.dev unless the user names a version. 5.2.0 is the skills’
+  SwiftPM/Maven Central/npm/pub.dev unless the user names a version. 5.3.0 is the skills’
   knowledge baseline, not a fixed recommendation; keep exact pins in test fixtures for
   reproducibility.
 

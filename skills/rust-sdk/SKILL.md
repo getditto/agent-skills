@@ -2,11 +2,11 @@
 name: rust-sdk
 description: >
   Use ONLY for the Ditto Rust SDK (not Swift, Kotlin, Java, JS, C#, C++, Flutter or Go
-  — each has its own skill). Builds and troubleshoots Ditto apps in Rust with Tokio on
+  — each has its own skill). Builds and debugs Ditto apps in Rust with Tokio on
   Linux and macOS. Triggers on .rs files, Cargo.toml, dittolive-ditto, DittoConfig, Ditto::open, register_observer, signal_next, and errors
   like "transparent struct needs at most one non-trivial field", "Identifier conflict …
   FAIL conflict policy", "Process aborting due to panic".
-  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0.
+  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -25,7 +25,7 @@ Read only the reference sections a task needs; do not preload references or READ
 ## What this skill does
 
 Writes and reviews `dittolive-ditto` code, including Tokio integration and testing, for
-**4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0** on **Linux** (x86_64, aarch64) and **macOS**
+**4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0** on **Linux** (x86_64, aarch64) and **macOS**
 (aarch64; 4.14.x also x86_64).
 
 ## When to use this skill
@@ -47,9 +47,11 @@ Crate `dittolive-ditto` (crates.io); its `-sys` crate downloads the prebuilt
 `libdittoffi` at build time. API reference:
 <https://software.ditto.live/rust/Ditto/5.2.0/x86_64-unknown-linux-gnu/docs/dittolive_ditto/index.html>.
 **[`references/versions.md`](references/versions.md) owns every fact that differs
-across version lines.** 5.2.0 is the latest version this skill knows, not a claim about
-today's latest: existing `Cargo.lock` pins win; for a new app resolve the latest stable
-with `cargo add dittolive-ditto` ([setup.md](references/setup.md)), or say lookup failed.
+across version lines.** 5.2.0 is the previous stable baseline and 5.3.0 the latest
+stable release known to this skill, not a claim about today's latest: existing `Cargo.lock` pins win;
+for a new app resolve the latest stable with `cargo add dittolive-ditto`
+([setup.md](references/setup.md)), or say lookup failed. Do not select a prerelease
+implicitly; an explicit prerelease pin is supported for evaluation.
 
 ## Capability exceptions
 
@@ -97,15 +99,18 @@ transcripts (5.2.0, 5.1.0, 5.0.4): [`examples/minimal-app.md`](examples/minimal-
 
 ## Concurrency and threading model
 
-Per-API table: [concurrency.md](references/concurrency.md). Executed on 5.0.4–5.2.0:
+Per-API table: [concurrency.md](references/concurrency.md). Executed on 5.0.4–5.2.0 and
+5.3.0, with the version split below:
 
 - **Callbacks run on Ditto-owned threads outside any Tokio runtime** (observers:
   `live query callback N`). They are synchronous `FnMut + Send + Sync + 'static`, never
   concurrent per observer. `tokio::spawn` there panics; use `watch::send_replace`,
   `mpsc::try_send` or a captured `Handle`.
-- **`store().execute` is `async` but does all its work inside the first poll**, on the
-  polling thread. Small queries are fine; move bulk writes and large scans to
-  `spawn_blocking`. `Ditto::open` and transactions really suspend.
+- **Before 5.3.0, `store().execute` does all its work inside the first poll**, on the
+  polling thread; move bulk writes and large scans to `spawn_blocking`. On 5.3.0 it submits
+  on first poll and suspends without blocking the runtime. Dropping an unpolled future
+  does nothing; dropping a submitted 5.3.0 future abandons its result but does not cancel
+  the native write.
 - **Not cancel-safe:** cancelling `Ditto::open` (timeout, `select!`) aborts the process;
   cancelling a `transaction` future wedges every later transaction. Never race them.
 - Inside `transaction(async |txn| …)` use `txn.execute` only: `ditto.store().execute`
@@ -146,14 +151,16 @@ Also there: `NotActivated`, non-`SELECT` observers, undeclared `ATTACHMENT` fiel
 
 ## Version differences
 
-| Concern | 4.14.x | 5.0.x / 5.1.x / 5.2.0 |
-|---|---|---|
-| DQL | `execute_v2`, `register_observer_v2`, `register_subscription_v2` | `execute`, `register_observer`, `register_subscription` |
-| Mutating DQL | needs `disable_sync_with_v3()` first (executed error) | works by default |
-| Auth module | `identity` | `identity` (5.0.x); `auth` from 5.1.0 |
-| MSRV; macOS x86_64 prebuilt | 1.85; yes | 1.91; no |
+| Concern | 4.14.x | 5.0.x / 5.1.x / 5.2.0 | 5.3.0 |
+|---|---|---|---|
+| DQL | `execute_v2`, `register_observer_v2`, `register_subscription_v2` | `execute`, `register_observer`, `register_subscription` | same as 5.2.0 |
+| Mutating DQL | needs `disable_sync_with_v3()` first (executed error) | works by default | works by default |
+| Auth module | `identity` | `identity` (5.0.x); `auth` from 5.1.0 | `auth`; adds `login_async` and classified login errors |
+| MSRV; macOS x86_64 prebuilt | 1.85; yes | 1.91; no | 1.91; no |
 
-Support bundles are 5.2.0-only. 5.1.0 alone hangs on a second `open` of a locked
+Support bundles are 5.2.0+. Subscription priorities and nonblocking store execution are
+5.3.0+; `DatabaseId::{default_auth_url, default_sync_url}` remain deprecated in favor of
+Portal-supplied configuration and are scheduled for removal in v6. 5.1.0 alone hangs on a second `open` of a locked
 directory. Full delta and on-disk migration: [`references/versions.md`](references/versions.md).
 
 ## References
@@ -175,6 +182,6 @@ matching section.
   [attachments.md](references/attachments.md), [presence.md](references/presence.md),
   [transports.md](references/transports.md), [testing.md](references/testing.md).
 - [observability.md](references/observability.md): logs into `tracing`; support bundles
-  and dial9 traces (5.2.0; traces need 60 s of uptime).
+  (5.2.0+) and dial9 traces (5.2.0 evidence; traces need 60 s of uptime).
 - [versions.md](references/versions.md), [preview.md](references/preview.md),
   [best-practices.md](best-practices.md), [minimal-app.md](examples/minimal-app.md).

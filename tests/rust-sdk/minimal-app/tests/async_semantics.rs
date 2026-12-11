@@ -13,6 +13,7 @@ use std::{
 };
 
 use dittolive_ditto::prelude::*;
+#[cfg(not(ditto_53))]
 use futures::FutureExt as _;
 use serde_json::json;
 use tokio::sync::mpsc;
@@ -77,8 +78,9 @@ fn is_child(name: &str) -> bool {
     std::env::var("RUST_SKILL_CHILD").as_deref() == Ok(name)
 }
 
-/// `Store::execute` does all its work inside the first poll: the future is Ready
-/// immediately, so the query runs on (and blocks) whichever thread polls it.
+/// Before 5.3.0, `Store::execute` does all its work inside the first poll: the future is
+/// Ready immediately, so the query runs on (and blocks) whichever thread polls it.
+#[cfg(not(ditto_53))]
 #[test]
 fn execute_completes_within_its_first_poll() {
     let dir = tempfile::tempdir().unwrap();
@@ -91,19 +93,108 @@ fn execute_completes_within_its_first_poll() {
 }
 
 /// Futures are lazy: an `execute` future that is dropped unpolled never runs.
-#[test]
-fn unawaited_execute_does_nothing() {
+#[tokio::test(flavor = "multi_thread")]
+async fn unawaited_execute_does_nothing() {
     let dir = tempfile::tempdir().unwrap();
     let ditto = open_sync(dir.path());
     drop(ditto.store().execute(insert_query("never")));
     let count = ditto
         .store()
         .execute("SELECT * FROM cars")
-        .now_or_never()
-        .unwrap()
+        .await
         .unwrap()
         .item_count();
     assert_eq!(count, 0);
+}
+
+#[cfg(ditto_53)]
+fn hold_write_transaction(
+    store: Store,
+) -> (
+    tokio::sync::oneshot::Receiver<()>,
+    std::sync::mpsc::Sender<()>,
+    std::thread::JoinHandle<Result<TransactionCompletionAction, DittoError>>,
+) {
+    let (started, ready) = tokio::sync::oneshot::channel();
+    let (release, resume) = std::sync::mpsc::channel();
+    let transaction = std::thread::spawn(move || {
+        futures::executor::block_on(store.transaction(async |_| {
+            started.send(()).unwrap();
+            let _ = resume.recv_timeout(Duration::from_secs(5));
+            Ok::<_, DittoError>(TransactionCompletionAction::Commit)
+        }))
+    });
+    (ready, release, transaction)
+}
+
+/// On 5.3.0, a write waiting for a transaction returns Pending instead of blocking the
+/// current-thread runtime. Other tasks can run before the transaction releases it.
+#[cfg(ditto_53)]
+#[tokio::test(flavor = "current_thread")]
+async fn execute_pending_write_yields_to_current_thread_runtime() {
+    let dir = tempfile::tempdir().unwrap();
+    let ditto = open_sync(dir.path());
+    let store = ditto.store().clone();
+    let (ready, release, transaction) = hold_write_transaction(store.clone());
+    tokio::time::timeout(Duration::from_secs(5), ready)
+        .await
+        .unwrap()
+        .unwrap();
+
+    let mut execution = Box::pin(store.execute(insert_query("pending")));
+    assert!(futures::poll!(execution.as_mut()).is_pending());
+    tokio::task::yield_now().await;
+    assert!(futures::poll!(execution.as_mut()).is_pending());
+    release.send(()).unwrap();
+    let result = tokio::time::timeout(Duration::from_secs(5), execution)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(result.mutated_document_ids().len(), 1);
+    assert_eq!(
+        transaction.join().unwrap().unwrap(),
+        TransactionCompletionAction::Commit
+    );
+}
+
+/// Dropping a polled, pending execute future abandons its result, not the native write.
+#[cfg(ditto_53)]
+#[tokio::test(flavor = "current_thread")]
+async fn dropping_pending_execution_allows_native_completion() {
+    let dir = tempfile::tempdir().unwrap();
+    let ditto = open_sync(dir.path());
+    let store = ditto.store().clone();
+    let (ready, release, transaction) = hold_write_transaction(store.clone());
+    tokio::time::timeout(Duration::from_secs(5), ready)
+        .await
+        .unwrap()
+        .unwrap();
+
+    let mut execution = Box::pin(store.execute(insert_query("cancelled-future")));
+    assert!(futures::poll!(execution.as_mut()).is_pending());
+    drop(execution);
+    release.send(()).unwrap();
+    assert_eq!(
+        transaction.join().unwrap().unwrap(),
+        TransactionCompletionAction::Commit
+    );
+
+    tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            let count = ditto
+                .store()
+                .execute("SELECT * FROM cars WHERE _id = 'cancelled-future'")
+                .await
+                .unwrap()
+                .item_count();
+            if count == 1 {
+                break;
+            }
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .unwrap();
 }
 
 /// Dropping the `signal_next` callback without calling it stalls the observer for good.
@@ -231,8 +322,13 @@ fn cancelling_ditto_open_aborts() {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         runtime.block_on(async {
             let dir = tempfile::tempdir().unwrap();
-            let _ = tokio::time::timeout(Duration::from_micros(1), Ditto::open(config(dir.path())))
-                .await;
+            let mut opening = Box::pin(Ditto::open(config(dir.path())));
+            // A very short timeout can expire before it polls the async fn at all.
+            // Poll once so this probe always drops an actually in-flight native open.
+            if futures::poll!(opening.as_mut()).is_ready() {
+                std::process::exit(ERRORED);
+            }
+            drop(opening);
             tokio::time::sleep(Duration::from_secs(2)).await;
             std::process::exit(COMPLETED);
         });

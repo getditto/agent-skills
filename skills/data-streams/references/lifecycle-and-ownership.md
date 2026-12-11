@@ -2,9 +2,9 @@
 
 Every Data Streams handle is a native resource the app owns. This file says which handle
 lives how long, who closes it, and in what order. Sources: the Data Streams guide
-(<https://docs.ditto.live/sdk/latest/sync/data-streams>), the Kotlin 5.2.0 and Swift 5.2.0
-public declarations, and the Kotlin and Swift two-peer fixtures CI runs
-(items marked **executed**).
+(<https://docs.ditto.live/sdk/latest/sync/data-streams>), the Kotlin 5.2.0, Swift 5.2.0,
+Flutter 5.3.0 and React Native 5.3.0 public declarations, and the Kotlin and Swift
+two-peer fixtures CI runs (items marked **executed**).
 
 ## The handles
 
@@ -70,8 +70,9 @@ can read.
 
 ## Receive callback
 
-The callback passed to `open` runs on the connection's **driver thread** to minimise latency
-(Kotlin KDoc and the guide). Rules that follow:
+The callback passed to `open` runs on the connection's **driver thread** in Swift/Kotlin,
+the **JavaScript thread** in React Native, and the **Dart isolate** in Flutter. Rules that
+follow:
 
 - Copy the payload (`payload()` / `payload` returns an owned copy) and hand it to a
   bounded, non-blocking queue (`Channel.trySend`, `MutableSharedFlow.tryEmit`, an

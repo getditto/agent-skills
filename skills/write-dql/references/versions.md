@@ -1,6 +1,6 @@
 ---
 title: Ditto SDK version compatibility
-description: Single-pane compatibility matrix for DQL features across Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0. Every reference file's version tags ladder up to this matrix.
+description: Single-pane compatibility matrix for DQL features across Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. Every reference file's version tags ladder up to this matrix.
 ---
 
 # Ditto SDK version compatibility
@@ -29,18 +29,26 @@ If you are debugging a parse error or a behavior change after upgrading, start h
 | 4.14.x   | LTS (long-term)       | `true` (strict)           | Bare object values store as `REGISTER` (last-write-wins on the whole object).          |
 | 5.0.x    | Supported             | `false` (lenient)         | Bare object values store as `MAP` (per-field merge). `DO MERGE` remains an alias for `DO UPDATE`; `XOR` is unavailable. |
 | 5.1.x    | Supported                | `false` (lenient)         | Adds `JOIN` (inner/left/right/multi/self), composite (multi-column) indexes, `RETURNING` on `INSERT`/`UPDATE`/`DELETE`/`EVICT`, `EXPLAIN` on DML, `INSERT … SELECT`, and `ADVISE` / `ADVISE AND PROVISION`. |
+| 5.2.0    | Supported                | `false` (lenient)         | Mutation, planner, diagnostics and startup-configuration fixes; see [sdk-5.2.md](sdk-5.2.md). |
+| 5.3.0    | Supported; knowledge baseline | `false` (lenient)      | Doubled apostrophes in single-quoted strings, numeric `GROUP BY`/`DISTINCT` equality and correctness fixes; see [sdk-5.3.md](sdk-5.3.md). |
 
 5.1.x adds `JOIN` on top of the shared `Statement` enum (`SELECT`, `INSERT`, `RETURNING`-mutations, `EXPLAIN`, `ALTER SYSTEM`, `SHOW`, `SYNC CONTEXT`, `CREATE INDEX`, `DROP INDEX`, `ADVISE`). The differences are catalogued below.
 
 ---
 
+## SDK 5.3.0
+
+Knowledge baseline: **5.3.0**, tested as **5.3.0**, with lenient strict-mode
+default (`false`). [sdk-5.3.md](sdk-5.3.md) covers doubled apostrophes, deprecated
+string escapes and raw control characters, numeric grouping/`DISTINCT` equality,
+and the HAVING/join/parser correctness fixes. Source: [5.3 release notes](https://docs.ditto.live/release-notes).
+
 ## SDK 5.2.0
 
-Latest known baseline: **5.2.0**, with lenient strict-mode default (`false`).
 The 5.1 features below remain available. [sdk-5.2.md](sdk-5.2.md) covers corrected
 `DELETE`/`EVICT USE IDS`, index/quantifier fixes, system diagnostics and startup
-configuration. Compatibility tables include 5.2.0; historical execution claims keep
-their original versions. Source: <https://docs.ditto.live/sdk/latest/release-notes-hub/swift> (5.2.0 common changes).
+configuration. Compatibility tables include 5.2.0 and 5.3.0; execution claims name
+the exact SDK versions tested. Source: <https://docs.ditto.live/sdk/latest/release-notes-hub/swift> (5.2.0 common changes).
 
 ## 2. What shipped in v5.1.0
 
@@ -65,13 +73,13 @@ Still **not** supported in 5.1.0 (verified): `XOR` (parse error on every SDK ver
 
 Version annotations appear throughout the reference files:
 
-1. **Always supported** — no tag. The feature works identically on 4.14.x, 5.0.x, 5.1.x and 5.2.0. Example: `LIKE`, `array_contains()`, almost every scalar in [`functions.md`](functions.md), every aggregate.
+1. **Always supported** — no tag. The feature works identically on 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. Example: `LIKE`, `array_contains()`, almost every scalar in [`functions.md`](functions.md), every aggregate.
 2. **SDK 4.YZ+** — the feature landed in a specific 4.x dot release and requires that release or newer. The cookbook never assumes a 4.x release older than the floor noted on the feature. Example: `COUNTER` (4.14+), `PN_COUNTER` (4.11+), `DO UPDATE_LOCAL_DIFF` (4.12+).
 3. **SDK 5.0+** — the feature landed in v5 and is **not** available in v4 at all. Example: quantifier expressions (`ANY/EVERY ... SATISFIES`), comprehensions (`ARRAY/OBJECT ... FOR ... END`), recursive descent via `WITHIN`, `BETWEEN`, `IN UNNEST`, hex literals, the `PROFILE` leading keyword, the `#profile` directive.
 4. **SDK 5.1+** — the feature landed in 5.1.x. Example: `JOIN`, composite indexes, `RETURNING`, `ADVISE`, `EXPLAIN` on DML, `INSERT … SELECT`, `round()` / `array_sort()` / `serialize_json()` / `object_size()`.
 5. **Unavailable in the tested SDK versions** — the syntax may appear in older or forward-looking documentation but is rejected by 4.14.6, 5.0.3, and 5.1.0. `XOR`, `TOMBSTONE`, `EXCLUDE MISSING` and the `USE IDS ('a','b')` tuple spelling are all in this category.
 
-When you see a tag like "SDK 4.12+" it means: works on 4.12 through 4.14.x **and** on 5.0.x and 5.1.x. "SDK 5.0+" means 5.0.x and newer only — it will parse-error on any 4.x release. "SDK 5.1+" includes 5.1.x and 5.2.0. “SDK 5.2+” requires 5.2.0 or newer.
+When you see a tag like "SDK 4.12+" it means: works on 4.12 through 4.14.x **and** on covered 5.x releases. "SDK 5.0+" means 5.0.x and newer only — it will parse-error on any 4.x release. "SDK 5.1+" includes 5.1.x, 5.2.0 and 5.3.0. “SDK 5.2+” requires 5.2.0 or newer; “SDK 5.3+” requires 5.3.0 or newer.
 
 ---
 
@@ -102,7 +110,7 @@ SHOW dql_strict_mode;
 
 -- Returns one row: { "dql_strict_mode": <boolean> }
 --   true  on a 4.14.x default install
---   false on a 5.0.x or 5.1.x default install
+--   false on a 5.x default install
 ```
 
 > The value is a **boolean**, not the string `"true"`. Compare with `=== true` / `== true`, not `=== "true"`.
@@ -134,7 +142,7 @@ Three reasons portability is worth thinking about up front.
 ## 9. See also
 
 - [`operators.md`](operators.md) — operator precedence, comparison/logical semantics, the `XOR` cross-version note in §11.
-- [`functions.md`](functions.md) — every scalar function (all three SDK versions) and aggregate, plus the 5.1+ scalars.
+- [`functions.md`](functions.md) — every scalar function (all five SDK versions) and aggregate, plus the 5.1+ scalars.
 - [`expressions.md`](expressions.md) — literals, quantifiers (`ANY`/`EVERY ... SATISFIES`), comprehensions (`ARRAY/OBJECT ... FOR ... END`), `WITHIN`.
 - [`statements.md`](statements.md) — `DO UPDATE_LOCAL_DIFF` (4.12+), `COUNTER` (4.14+), `PN_COUNTER` (4.11+), `PROFILE` (5.0+), `RETURNING` / `INSERT … SELECT` / DML `EXPLAIN` (5.1+), the `DO MERGE` cross-version note.
 - [`joins.md`](joins.md) — `JOIN` (5.1+); [`subscription-queries.md`](subscription-queries.md) — the subscription restrictions.

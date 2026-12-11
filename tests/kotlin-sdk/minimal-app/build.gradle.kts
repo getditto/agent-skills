@@ -4,6 +4,7 @@
 //   gradle run -PdittoVersion=5.2.0      (default when -PdittoVersion is omitted)
 //   gradle run -PdittoVersion=5.1.0
 //   gradle run -PdittoVersion=5.0.3
+//   gradle test -PdittoVersion=5.3.0  (explicit 5.3.0 validation pin)
 //
 // 4.14.x is NOT runnable here: `live.ditto:ditto` is an Android-only AAR with no
 // JVM artifact, so it cannot resolve on this target. The v4 leg lives in
@@ -87,10 +88,18 @@ val offlineLicense: String = System.getenv("DITTO_OFFLINE_LICENSE")
 // Offline licenses are bound to a database ID; pass the matching one through (optional).
 val databaseId: String? = System.getenv("DITTO_DATABASE_ID") ?: dotEnv["DITTO_DATABASE_ID"]
 
-// DittoConfig.systemParameters exists from 5.2.0; the test that uses it compiles only there.
-val isAtLeast52 = !dittoVersion.startsWith("5.0.") && !dittoVersion.startsWith("5.1.")
+// Version-specific sources keep older fixture pins compiling. Compare the numeric
+// release prefix so 5.3.0 also retains all 5.2 regression tests.
+val releaseComponents = dittoVersion.substringBefore("-").split(".").map { it.toInt() }
+val isAtLeast52 = releaseComponents[0] > 5 ||
+    (releaseComponents[0] == 5 && releaseComponents[1] >= 2)
+val isAtLeast53 = releaseComponents[0] > 5 ||
+    (releaseComponents[0] == 5 && releaseComponents[1] >= 3)
 if (isAtLeast52) {
     sourceSets.test { kotlin.srcDir("src/test52/kotlin") }
+}
+if (isAtLeast53) {
+    sourceSets.test { kotlin.srcDir("src/test53/kotlin") }
 }
 
 // snippet:start kotlin-jvm-build

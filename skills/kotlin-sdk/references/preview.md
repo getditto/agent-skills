@@ -35,7 +35,7 @@ persist, be queried or converge is document sync or an attachment
    `@file:OptIn(com.ditto.kotlin.PreviewDataStreams::class)`."*
    (<https://docs.ditto.live/sdk/latest/sync/data-streams>). The opt-in is per file.
 2. **Versions.** The docs name **5.1.0** as the requirement and cover Android. The classes
-   ship in 5.0.3 as well, and the two-peer fixture passes on 5.0.3, 5.1.0 and 5.2.0 on the
+   ship in 5.0.3 as well, and the two-peer fixture passes on 5.0.3, 5.1.0, 5.2.0 and 5.3.0 on the
    JVM (**executed**); treat 5.1.0 as the supported floor. Not Kotlin-only any more: the
    Swift SDK exposes the same API from 5.2.0 behind `@_spi(PreviewDataStreams)`.
 3. **NGN first.** Streams run over NGN, enabled before `DittoFactory.create` through

@@ -4,7 +4,7 @@ description: >
   Designs and reviews Ditto data models so concurrent offline edits merge without data
   loss: CRDT type per field (REGISTER, MAP, COUNTER, ATTACHMENT), composite _id, embed
   vs split, document size and BLE budgets, strict-mode migration. Covers Ditto SDK
-  4.14.x, 5.0.x, 5.1.x and 5.2.0. Use when someone shares JSON or a SQL schema to
+  4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. Use when someone shares JSON or a SQL schema to
   model in Ditto, or reports lost array appends, counter increments or overwritten
   objects after sync. Not for DQL syntax (write-dql).
 allowed-tools: Read, Grep, Glob, Edit, Write
@@ -43,7 +43,7 @@ The README is for installation and verification, not a prerequisite.
 
 ## Establish the baseline
 
-Supports **4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0**. Establish the SDK version and who edits
+Supports **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0**. Establish the SDK version and who edits
 which fields offline before designing. Ask missing intake questions in one batch;
 infer other facts from the supplied JSON when possible and state assumptions.
 Intake covers transports, hardware, document growth, binaries, query patterns,

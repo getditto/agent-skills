@@ -1,7 +1,8 @@
 # Reliability and delivery
 
-Sources: <https://docs.ditto.live/sdk/latest/sync/data-streams>; the Kotlin 5.2.0 and
-Swift 5.2.0 declarations; **executed** items come from the two-peer fixtures.
+Sources: <https://docs.ditto.live/sdk/latest/sync/data-streams>; the Kotlin 5.2.0,
+Swift 5.2.0, Flutter 5.3.0 and React Native 5.3.0 declarations; **executed** items come
+from the two-peer fixtures.
 
 ## Choosing a reliability mode
 
@@ -86,3 +87,9 @@ documented. Guard the call, or only read arguments on topics whose protocol alwa
 `requestCompression = true` asks for LZ4 on a reliable stream and is ignored for unreliable
 ones. Enable it only when the payload compresses well enough to pay for the CPU and latency
 (the whiteboard enables it for its reliable topic only).
+
+In **5.3.0+**, the receiver closes the stream if a compressed message expands beyond
+**16 MiB**, bounding memory use. This limit applies to the expanded message, not the smaller
+wire payload, and also protects a 5.3 receiver connected to an older sender. Split larger
+payloads into smaller messages or send them without compression. The same release fixes
+corruption and unexpected closures when a compressed stream sent before remote acceptance.

@@ -16,7 +16,7 @@
 - [Soft Delete Pattern](#soft-delete-pattern)
 
 Topic index: [best-practices.md](../best-practices.md). Covers Ditto SDK 4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0; version-specific notes remain inline. Read only the topic needed.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-specific notes remain inline. Read only the topic needed.
 
 For movies/reviews examples, see the [schema](schema.md) only when adapting those examples; other examples define their own fields.
 
@@ -95,7 +95,7 @@ UPDATE users SET profile.bio = 'Engineer', profile.city = 'SF' WHERE _id = 'user
 -- Last write wins per field, not per object
 ```
 
-> Dotted path syntax (`profile.bio`, `features.seats`, etc.) is a **path expression** — supported in `SET`, `WHERE`, projections, and `ORDER BY` on all three supported SDK versions. See [`references/expressions.md`](expressions.md) §4 for the full path-expression grammar including array indexing (`tags[0]`) and parameter-driven keys.
+> Dotted path syntax (`profile.bio`, `features.seats`, etc.) is a **path expression** — supported in `SET`, `WHERE`, projections, and `ORDER BY` on all five supported SDK versions. See [`references/expressions.md`](expressions.md) §4 for the full path-expression grammar including array indexing (`tags[0]`) and parameter-driven keys.
 
 ### Cross-Peer Compatibility
 

@@ -1,6 +1,7 @@
 # Swift SDK 5.2.0 changes
 
-5.2.0 is the latest release covered by this skill. For new apps resolve the latest
+5.2.0 is a supported previous stable release; 5.3.0 is covered separately
+in [sdk-5.3.md](sdk-5.3.md). For new apps resolve the latest
 stable SwiftPM release; fixed versions in tests identify evidence, not recommendations.
 
 ## Store encryption (CAP-03, CAP-16)

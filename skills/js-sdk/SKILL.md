@@ -40,7 +40,7 @@ Package: `@dittolive/ditto`. [Versions](references/versions.md) owns version-spe
 claims. Pick the version before writing package.json:
 
 - **New project, no version requested:** the latest stable release, from
-  `npm view @dittolive/ditto dist-tags.latest` (5.2.0 when authored). Don't take a version
+  `npm view @dittolive/ditto dist-tags.latest` (5.3.0 when authored). Don't take a version
   from memory or older docs, and skip `-dev-weekly`, `-preview`, `-rc` and `-experimental` builds.
 - **Version requested by the user** (including 4.x): use it.
 - **Existing project:** keep the lockfile's version; upgrade or migrate only on request.
@@ -52,7 +52,7 @@ Full twenty-row evidence map: [README](README.md).
 | ID | Capability | Support | What changes |
 |---|---|---|---|
 | CAP-14 | Sync status and local commit tracking | partial | Local commitID and sync.isActive do not provide per-query remote acknowledgements. |
-| CAP-20 | Preview and platform-specific APIs | partial | Platform APIs vary; no Data Streams export in the checked JS 5.2.0 distribution. |
+| CAP-20 | Preview and platform-specific APIs | partial | 5.3 adds native React Native Data Streams and Node/Electron/RN encryption; Node and browser Data Streams remain unsupported. |
 
 ## Minimum viable app
 
@@ -90,8 +90,8 @@ Wrong/right diagnosis: [anti-patterns](references/anti-patterns.md).
 ## Version differences
 
 [Version table](references/versions.md) records the v4/v5 split, 5.1 DQL additions,
-5.2 config options, and persistence migration boundaries. Do not infer a JS API from
-Swift/Kotlin availability or unreleased source.
+5.2 config options, 5.3 GA priority/encryption/cleanup changes, and persistence migration
+boundaries. Do not infer a JS API from Swift/Kotlin availability or unreleased source.
 
 ## References
 
@@ -101,15 +101,16 @@ Load only the topic needed; do not preload the capability map or every reference
 - [concurrency](references/concurrency.md): do not hold transactions across network requests.
 - [lifetimes](references/lifetimes.md): provider unmount does not close the application owner.
 - [store](references/store.md): bind values; generic types do not validate synchronized documents.
-- [sync](references/sync.md): local commit is not remote acknowledgement.
+- [sync](references/sync.md): 5.3 subscription priority; local commit is not remote acknowledgement.
 - [observers](references/observers.md): cancel both handles and prevent stale query results.
+- [encryption](references/encryption.md): 5.3 native 32-byte keys, async disposal and recovery.
 - [attachments](references/attachments.md): file URIs need native resolution; browser uses bytes.
 - [presence](references/presence.md): peer visibility is not document delivery.
 - [observability](references/observability.md): custom JS log callbacks are unavailable on RN.
 - [errors](references/errors.md): native aborts cannot be caught by a JS catch.
 - [anti-patterns](references/anti-patterns.md): diagnose stale APIs and lifecycle errors.
 - [versions](references/versions.md): preserve existing versions and persistent paths.
-- [preview](references/preview.md): avoid APIs absent from the published JS exports.
+- [preview](references/preview.md): native RN Data Streams setup and explicit Node/browser boundaries.
 - [testing](references/testing.md): distinguish runtime, compile and physical-device evidence.
 - [Architecture](best-practices.md): app ownership and data scope decisions.
 

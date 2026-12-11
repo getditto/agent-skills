@@ -3,7 +3,8 @@
 Operational guidance for designing and running subscriptions in production.
 Condensed from the Ditto docs'
 [Sync Handling](https://docs.ditto.live/best-practices/sync-handling) and
-validated against SDK behavior (4.14.x / 5.0.x / 5.1.x).
+validated against SDK behavior (4.14.x / 5.0.x / 5.1.x); 5.3 priority semantics come from
+the [5.3 GA subscription-priority guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority).
 
 ## Scope subscriptions narrowly
 
@@ -28,6 +29,15 @@ subscriptions more often than roughly every fifteen minutes:
 **C++ / Rust:** dropping the subscription handle does not cancel it — it
 keeps replicating until the Ditto instance is destroyed. Always call
 `cancel()` explicitly (or wrap the handle in an RAII guard that does).
+
+## Prioritize sparingly (5.3+)
+
+Leave ordinary data at `Normal`; reserve `High` for a narrow set of urgent documents and
+use `Low`/`Bulk` for work that can yield. Priority is receiver-controlled and is not an
+ordering or delivery-time guarantee. Sustained higher-priority traffic can starve lower
+levels, so monitor `documents.per_priority_status` rather than only aggregate sync
+progress. Cancel and re-register to change priority, without turning routine view changes
+into subscription churn. See [references/priority.md](references/priority.md).
 
 ## Design for flood-fill
 

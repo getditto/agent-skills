@@ -1,6 +1,8 @@
 # Connecting, authentication and lifecycle — Ditto Swift SDK
 
-For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md).
+For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). For the
+5.3.0 — nonblocking async `login` and classified
+`DittoError.authenticationError` reasons — read [sdk-5.3.md](sdk-5.3.md).
 
 
 ## Contents
@@ -174,6 +176,9 @@ What the sample does, and why:
   submits the credential the server has already rejected.
 - **Classifies the error.** Retry transport failures; stop on
   `authenticationError(.failedToAuthenticate)` and the `activationError` license cases.
+  On 5.3.0, replace the deprecated `.failedToAuthenticate` match with
+  `.credentialsRejected`; `.retryableOrUnknown` remains retryable
+  ([sdk-5.3.md](sdk-5.3.md)).
 - **Separates cancellation from failure.** `CancellationError` is a teardown, not an
   authentication failure, so it is not logged at error level.
 - **Bounds every step, including the token fetch.** The SDK awaits this handler, so an
@@ -190,8 +195,20 @@ a UI, so fail fast and offer a retry button instead.
 
 ### Awaiting the first login
 
-`login(token:provider:completion:)` is completion-based. Bridge it when launch should not
-proceed until authentication resolves:
+On 5.3.0, await the non-deprecated async API directly (and retain an app-level
+deadline around it):
+
+```swift
+enum LoginError: Error { case noAuthenticator }
+guard let auth = ditto.auth else { throw LoginError.noAuthenticator }
+_ = try await auth.login(token: token, provider: .development)
+```
+
+Both completion-handler overloads and `.failedToAuthenticate` are deprecated on that
+line; use the classified async errors in [sdk-5.3.md](sdk-5.3.md).
+
+On 5.2.0 and earlier, `login(token:provider:completion:)` is completion-based. Bridge it
+when launch should not proceed until authentication resolves:
 
 ```swift
 try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
@@ -234,7 +251,7 @@ ditto.sync.stop()
 ditto.sync.isActive     // false
 ```
 
-`sync.start()` throws; `sync.stop()` does not. This is the same on all four lines.
+`sync.start()` throws; `sync.stop()` does not. This is the same on all four stable lines through 5.2.0.
 
 **`isActive` reports that sync was started, not that anything connected.** It is `true`
 on an offline-only instance with every transport disabled. To find out whether a peer is

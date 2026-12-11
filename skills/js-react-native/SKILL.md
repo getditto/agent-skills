@@ -13,12 +13,12 @@ for OS declarations. For an Expo project use [js-expo](../js-expo/SKILL.md).
 ## Build an existing or new app
 
 1. Inspect package.json, lockfile, ios/Podfile, Android Gradle files and architecture
-   settings. Use the project's package manager. This starter baseline is Ditto 5.2.0,
-   RN 0.86.3 / React 19.2.3 (New Architecture, Hermes). For a different RN line inspect
+   settings. Use the project's package manager. This 5.3.0 verification starter is Ditto
+   5.3.0, RN 0.86.3 / React 19.2.3 (New Architecture, Hermes). For a different RN line inspect
    the installed SDK's codegen/Gradle/podspec and build it; broad minimum-version docs
    do not establish every React Native/New Architecture combination.
 2. Keep an already-installed `@dittolive/ditto` version; otherwise install the
-   version the user asked for, or else the latest stable (npm `latest`, 5.2.0 when authored). For the provided string-UUID task UI also install
+   version the user asked for, or else the latest stable (npm `latest`). For the provided string-UUID task UI also install
    `uuid@11.1.0`, `react-native-get-random-values@1.11.0`, and the framework-compatible
    `react-native-safe-area-context`. Wrap the root in SafeAreaProvider; the core RN
    SafeAreaView can leave Android edge-to-edge controls under the status bar. Verify autolinking with
@@ -46,6 +46,51 @@ for OS declarations. For an Expo project use [js-expo](../js-expo/SKILL.md).
 7. Build and run iOS and Android; a successful Metro bundle does not prove native linking.
    Turn off remote JS execution/debuggers that move JS outside the device's JSI runtime.
    Use on-device Hermes debugging. A missing native module needs a rebuild, not a JS retry.
+
+## Encryption at rest (5.3+)
+
+Use the shared [encryption guide](../js-sdk/references/encryption.md) and tested
+[open/reset helpers](../js-sdk/assets/5.3/encryption.ts) in the application owner's startup
+path, before any provider consumer starts. Supply exactly 32 cryptographically random bytes
+from platform-backed secure storage: Keychain on iOS and Android-Keystore-protected key bytes
+on Android. Do not use Node crypto, Math.random, config.local.json, EXPO_PUBLIC_* or a
+hardcoded password. The SDK does not generate, store, recover, or rotate the key.
+
+`DittoEncryptionKey.raw()` imports the bytes and `DittoConfig.encryptionKey` enables encryption
+at open. Clear the input copy and await `encryptionKey.destroy()` after opening; the open
+instance retains its required key material. Reopen with the same key after cold start. Missing,
+wrong, and unexpected keys have typed errors; never delete user data in response.
+A deliberate `Ditto.deleteStore` reset loses unsynced changes and peer identity.
+
+Encrypted attachment reads use `await attachment.data()` and return decrypted bytes.
+`attachment.copyToPath()` is unavailable for encrypted stores and rejects with code
+`unsupported`; if export is required, deliberately write the returned plaintext using a
+platform file API and manage its separate protection/lifetime. Await `attachment.close()`
+after use. TypeScript/Metro success is not runtime encryption evidence.
+
+## Data Streams public preview (native 5.3+)
+
+Follow the shared [preview API and ownership guide](../js-sdk/references/preview.md) and use
+its tested [receiver/sender sessions](../js-sdk/assets/5.3/data-streams.ts). Set
+`systemParameters: { ngn_data_streams_enabled: true }` on `DittoConfig` **before opening**,
+then call `ditto.sync.start()` before relying on presence or streams. Keep other system
+parameters and leave `ngn_sync_enabled` at its default false. No TCP listener is required.
+
+Only native iOS/Android development or release binaries with the matching Ditto module can
+run this API. Expo Go, Expo web, browsers, Node and Electron cannot. Retain and close acceptors,
+candidates and streams; copy callback-scoped inbound bytes. Connect once, respect
+`maxSendSize`, and treat `sent` as transport, not application, acknowledgement. Test two
+physical devices for actual delivery, reliability, reconnect and radio behavior; the
+probe's bind/close check does not prove a peer transfer.
+
+## Explicit resource cleanup (5.3+)
+
+Use [cleanup helpers](../js-sdk/assets/5.3/cleanup.ts) and the [lifetime table](../js-sdk/references/lifetimes.md).
+Await `close()` for QueryResult, QueryResultItem, Differ, Attachment, StoreObserver and
+SyncSubscription when deterministic release is needed. Result closure also closes its
+items; extracted values survive. Observer/subscription closure includes cancellation but does
+not close previously delivered results, differs, or other registrations. The cross-version
+provider retains `cancel()` for 5.0–5.2 compatibility.
 
 ## Android build configuration
 
@@ -75,6 +120,11 @@ a guarantee across JS runtime resets. Native SDK updates require an app binary r
 
 - Launch, grant/deny permissions, add/edit/delete while disconnected, force quit and
   relaunch: local native data remains. Observe errors and loading/empty UI.
+- For 5.3 encryption, cold-restart with the same secure key and verify documents plus
+  decrypted attachments; verify wrong/missing keys preserve the store and encrypted file
+  copying rejects. Exercise deliberate reset only on disposable test data.
+- For Data Streams, run two native peers with the open-time flag and sync started; verify
+  topic/reliability matching, bidirectional bytes, payload limits, cancellation and closure.
 - Unmount/remount the screen and change filters: no duplicate observers or old rows.
 - Two physical devices, same database and authorized identity: subscribe on both,
   write on one and observe the other, repeat without internet; record actual transport.

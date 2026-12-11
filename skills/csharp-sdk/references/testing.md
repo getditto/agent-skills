@@ -3,7 +3,7 @@
 ## CAP-18 Testing
 
 Source: [Ditto testing guidance](https://docs.ditto.live/sdk/latest/deployment/testing)
-and the executed example below (xUnit, Ditto 5.0.4 through 5.2.0). Public docs may
+and the executed example below (xUnit, Ditto 5.0.4 through 5.3.0). Public docs may
 contain older API forms; compile against the selected package rather than copying
 those forms without verification.
 
@@ -82,4 +82,6 @@ Notes for real suites:
 
 Classify evidence separately: package/API inspection; compile; desktop/simulator runtime;
 physical-device radios; server integration. Do not promote compile-only evidence to
-runtime support.
+runtime support. In particular, the 5.3.0 `LoginAsync` classification example is
+compile/API-checked only; local subscription-priority tests inspect handles, not network
+scheduling, and neither substitutes for a credentialed multi-peer integration run.

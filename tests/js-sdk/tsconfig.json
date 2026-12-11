@@ -4,5 +4,6 @@
     "strict": true, "jsx": "react-jsx", "esModuleInterop": true,
     "skipLibCheck": true, "noEmit": true, "types": ["node"]
   },
-  "include": [".generated/**/*.ts", ".generated/**/*.tsx", "test/**/*.ts", "browser/**/*.ts", "browser/**/*.tsx", "*.ts"]
+  "include": [".generated/**/*.ts", ".generated/**/*.tsx", "test/**/*.ts", "browser/**/*.ts", "browser/**/*.tsx", "*.ts"],
+  "exclude": [".generated/5.3", "ga", "browser/ga.tsx"]
 }

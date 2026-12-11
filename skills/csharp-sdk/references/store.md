@@ -13,7 +13,7 @@
 
 Source: [C# DQL migration](https://docs.ditto.live/sdk/latest/migration-guides/c-sharp-dql),
 [CRUD](https://docs.ditto.live/sdk/latest/crud/read), and the examples below, which run
-against Ditto 5.0.4, 5.1.0 and 5.2.0.
+against Ditto 5.0.4, 5.1.0, 5.2.0 and 5.3.0.
 
 `Store.ExecuteAsync(string query, Dictionary<string, object> arguments = default)`
 returns Task<DittoQueryResult>. Use `:name` placeholders with dictionary keys `name`.
@@ -191,8 +191,9 @@ rollback path above reproduces it on 5.0.4. Write the read-then-update form show
 5.0.x rejects an UPDATE that references the document's own field
 (`SET balance = balance - :amount` fails with "Document references in mutation values").
 
-On 5.1.0 and 5.2.0, tests check that committed documents exist and rolled-back ones do
-not. A timeout or native shutdown failure must remain a failure, not an accepted result. Consult
+On 5.1.0, 5.2.0 and 5.3.0, tests check that committed documents exist and
+rolled-back ones do not. A timeout or native shutdown failure must remain a failure, not
+an accepted result. Consult
 [versions](versions.md) for exact runtime evidence and known version failures before
 recommending transaction error behavior to an existing application.
 

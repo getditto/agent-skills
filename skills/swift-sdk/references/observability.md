@@ -27,7 +27,7 @@ DittoLogger.isEnabled = true
 DittoLogger.minimumLogLevel = .warning      // .error .warning .info .debug .verbose
 ```
 
-`isEnabled` works on all four lines; the older `enabled` spelling is a deprecated alias on
+`isEnabled` works on all four stable lines through 5.2.0; the older `enabled` spelling is a deprecated alias on
 4.14.x and is gone in v5.
 
 ### Routing logs into your own logger

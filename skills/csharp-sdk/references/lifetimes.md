@@ -1,8 +1,8 @@
 # Handle ownership
 
-Source: [Ditto 5.2.0 published package](https://www.nuget.org/packages/Ditto/5.2.0)
-and its public handle APIs. Callback delivery, Cancel and Dispose behavior below run as
-tests against Ditto 5.0.4, 5.1.0 and 5.2.0. See
+Source: [Ditto 5.2.0 published package](https://www.nuget.org/packages/Ditto/5.2.0),
+the 5.3.0 package and their public handle APIs. Callback delivery, Cancel and
+Dispose behavior below run as tests against Ditto 5.0.4, 5.1.0, 5.2.0 and 5.3.0. See
 [C# migration](https://docs.ditto.live/sdk/latest/migration-guides/c-sharp-v4).
 
 | Handle | End of lifetime |
@@ -16,13 +16,14 @@ tests against Ditto 5.0.4, 5.1.0 and 5.2.0. See
 | Attachment | Retain while reading/copying its data, then dispose |
 | Auth status observer | Dispose the returned IDisposable |
 | Presence observer | Call Stop(); it is not IDisposable |
-| Disk-usage observer | IDisposable on 4.14.x and v5; on 5.0.4–5.2.0 end it with Dispose() only (see below) |
+| Disk-usage observer | IDisposable on 4.14.x and v5; on 5.0.4–5.2.0 end it with Dispose() only. On 5.3.0+, Stop() is safe repeatedly and before Dispose() (see below) |
 
 On 5.0.4–5.2.0, `DittoDiskUsageObserver.Stop()` has no null-handle guard and
 `Dispose()` always calls `Stop()`. Calling `Stop()` then `Dispose()`, or calling `Stop()`
 alone and leaving the finalizer to dispose, passes a null handle to native code. End the
 observer with `Dispose()` only, normally through `using`; it stops observation once and
 suppresses finalization. 4.14.x and 5.3.0+ guard the handle, so `Stop()` is safe there.
+The 5.3.0 fixture explicitly calls `Stop()` twice and then `Dispose()`.
 
 On tested 5.0.4–5.2.0 releases, an observer's using block is not its cancellation scope:
 retain a cancellable handle and call Cancel in finally. SDKS-5635 tracks making Dispose

@@ -6,7 +6,7 @@ Everything here is the **v5** (5.0.x / 5.1.x / 5.2.0) form with tagged v4 asides
 Sources: <https://docs.ditto.live/sdk/latest/deployment/testing>, <https://docs.ditto.live/sdk/latest/install-guides/kotlin>
 (ProGuard + crash-reporter sections), <https://docs.ditto.live/sdk/latest/compatibility/kotlin>
 (transport support matrix). The JVM-unit-test pattern below is **executed** against
-5.0.3, 5.1.0 and 5.2.0; see the [minimal test skeleton](#minimal-test-skeleton).
+5.0.3, 5.1.0, 5.2.0 and 5.3.0; see the [minimal test skeleton](#minimal-test-skeleton).
 
 ## Contents
 
@@ -61,7 +61,7 @@ Kotlin-relevant guidance:
 
 The v5 SDK is Kotlin Multiplatform: a JVM target resolves `com.ditto:ditto-kotlin` to
 its **`-jvm` variant**, so plain JUnit tests — no emulator, no Robolectric — can open
-a **real** Ditto. **Executed** on 5.0.3, 5.1.0 and 5.2.0 with exactly this pattern:
+a **real** Ditto. **Executed** on 5.0.3, 5.1.0, 5.2.0 and 5.3.0 with exactly this pattern:
 `DittoConfig.Connect.SmallPeersOnly` + `setOfflineOnlyLicenseToken`; see the
 [minimal test skeleton](#minimal-test-skeleton).
 
@@ -81,7 +81,7 @@ required for `kotlin.test.assertEquals`, and Gradle 9 needs
 
 **Executed** pattern — offline-only instance, unique temp `persistenceDirectory` per
 test, `runTest` for the suspend store APIs. The code below is copied from the
-harness's JVM store test and is executed against 5.0.3, 5.1.0 and 5.2.0
+harness's JVM store test and is executed against 5.0.3, 5.1.0, 5.2.0 and 5.3.0
 (`gradle test -PdittoLine=v5 -PdittoVersion=<v>`):
 
 <!-- snippet: kotlin-store-test -->
@@ -161,7 +161,7 @@ tests; `runTest` is fine for straight-line `store.execute` calls.
 The idiomatic alternative, per the kotlinx-coroutines-test `runTest` docs
 (<https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html>:
 "Delays in code that runs inside dispatchers that don't use a TestCoroutineScheduler
-don't get skipped"), keeps one runner across the suite. **Executed** on 5.0.3, 5.1.0 and 5.2.0
+don't get skipped"), keeps one runner across the suite. **Executed** on 5.0.3, 5.1.0, 5.2.0 and 5.3.0
 (JVM, CI) as `observerReportsTheWriteUnderRunTest`:
 
 ```kotlin

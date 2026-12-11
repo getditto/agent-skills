@@ -26,7 +26,7 @@ Store::register_observer_with_signal_next<Q, F>(&self, query: Q, on_change: F) -
 
 ## Delivery semantics
 
-Executed on 5.0.4–5.2.0:
+Executed on 5.0.4–5.2.0 and 5.3.0:
 
 - **An initial callback arrives without any write**, after `register_*` returns, carrying
   the current result (possibly empty).

@@ -337,67 +337,67 @@
   {
     "id": "sk_expressions_077f4b3a",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 52
+    "line": 61
   },
   {
     "id": "sk_expressions_ae09b4f1",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 84
+    "line": 93
   },
   {
     "id": "sk_expressions_af2b6349",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 105
+    "line": 114
   },
   {
     "id": "sk_expressions_7fd01296",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 147
+    "line": 156
   },
   {
     "id": "sk_expressions_7fb0f1ef",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 177
+    "line": 186
   },
   {
     "id": "sk_expressions_80b3cf31",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 209
+    "line": 218
   },
   {
     "id": "sk_expressions_813da7fa",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 246
+    "line": 255
   },
   {
     "id": "sk_expressions_3ecc3b11",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 266
+    "line": 275
   },
   {
     "id": "sk_expressions_5186ce42",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 286
+    "line": 295
   },
   {
     "id": "sk_expressions_2f74bffa",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 304
+    "line": 313
   },
   {
     "id": "sk_expressions_fd2e328a",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 318
+    "line": 327
   },
   {
     "id": "sk_expressions_eb4b6205",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 340
+    "line": 349
   },
   {
     "id": "sk_expressions_cb3e7cd7",
     "file": "skills/write-dql/references/expressions.md",
-    "line": 376
+    "line": 385
   },
   {
     "id": "sk_functions_04971111",
@@ -567,32 +567,32 @@
   {
     "id": "sk_joins_62a39f82",
     "file": "skills/write-dql/references/joins.md",
-    "line": 45
+    "line": 50
   },
   {
     "id": "sk_joins_89fbff20",
     "file": "skills/write-dql/references/joins.md",
-    "line": 60
+    "line": 65
   },
   {
     "id": "sk_joins_1feb69d6",
     "file": "skills/write-dql/references/joins.md",
-    "line": 66
+    "line": 71
   },
   {
     "id": "sk_joins_e6d62436",
     "file": "skills/write-dql/references/joins.md",
-    "line": 79
+    "line": 84
   },
   {
     "id": "sk_joins_b1447007",
     "file": "skills/write-dql/references/joins.md",
-    "line": 95
+    "line": 100
   },
   {
     "id": "sk_joins_2cf819dc",
     "file": "skills/write-dql/references/joins.md",
-    "line": 108
+    "line": 113
   },
   {
     "id": "sk_legacy_types_0df912cb",
@@ -1002,47 +1002,47 @@
   {
     "id": "sk_select_basics_6fd5fb19",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 198
+    "line": 203
   },
   {
     "id": "sk_select_basics_46c615a9",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 214
+    "line": 219
   },
   {
     "id": "sk_select_basics_00b7c745",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 247
+    "line": 254
   },
   {
     "id": "sk_select_basics_b47e687f",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 281
+    "line": 288
   },
   {
     "id": "sk_select_basics_745e6a78",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 303
+    "line": 310
   },
   {
     "id": "sk_select_basics_958b2142",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 322
+    "line": 329
   },
   {
     "id": "sk_select_basics_1ee66282",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 367
+    "line": 374
   },
   {
     "id": "sk_select_basics_2eb0da73",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 379
+    "line": 386
   },
   {
     "id": "sk_select_basics_3371cb83",
     "file": "skills/write-dql/references/select-basics.md",
-    "line": 392
+    "line": 399
   },
   {
     "id": "sk_statements_252655df",
@@ -1372,11 +1372,11 @@
   {
     "id": "sk_versions_3e752b65",
     "file": "skills/write-dql/references/versions.md",
-    "line": 99
+    "line": 107
   },
   {
     "id": "sk_versions_a7a6d942",
     "file": "skills/write-dql/references/versions.md",
-    "line": 112
+    "line": 120
   }
 ]

@@ -27,8 +27,9 @@ that the matching `ditto-binaries` release/classifier exists for JVM. Set
 `dittoVersion=<resolved version>` in `gradle.properties` or the version catalog;
 use the same value for both artifacts and record the resolution. Do not use a
 floating `+` dependency that can unexpectedly select a prerelease. **5.2.0 is the
-latest version known to this skill.** Check newer release notes/toolchain requirements
-before generating code for a newer release. Existing project pins take precedence.
+previous stable baseline; 5.3.0 is the latest stable release known to this skill.** Check
+newer release notes/toolchain requirements before generating code for a newer release.
+Existing project pins take precedence.
 
 **Toolchain (5.2.0 baseline):**
 
@@ -41,10 +42,12 @@ before generating code for a newer release. Existing project pins take precedenc
   with `kotlinx-coroutines` 1.11.x. On Android with AGP 9, use built-in Kotlin — do
   **not** apply `org.jetbrains.kotlin.android` (**executed**: v5 5.2.0, 5.1.0 and 5.0.3 built
   with AGP 9.4.1 and no KGP applied, run on a Pixel 10a / Android 17).
-- **`compileSdk` 36 is enforced, not advisory:** the 5.x AARs declare a minimum
-  `compileSdk`, and a project at 35 fails `CheckAarMetadata` with "requires libraries
-  and applications that depend on it to compile against … a newer compileSdk"
-  (**executed**, 5.1.0). `minSdk` 24 is unchanged.
+- **`compileSdk` 36 is enforced, not advisory, on 5.0.x–5.2.x:** those AARs declare a
+  minimum `compileSdk`, and a project at 35 fails `CheckAarMetadata` with "requires
+  libraries and applications that depend on it to compile against … a newer compileSdk"
+  (**executed**, 5.1.0). The 5.3.0 AAR declares `minCompileSdk=34` (artifact
+  metadata verified; a compileSdk 34 consumer build was not executed). `minSdk` 24 is
+  unchanged.
 - Repository: `mavenCentral()`.
 
 **Security pins:** use KGP **2.4.21**; versions before 2.4.20 are affected by the

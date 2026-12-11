@@ -29,12 +29,14 @@ Deliberately **out of scope** — these have their own skills:
 
 ## Supported versions
 
-For new apps check crates.io for the latest stable release; **5.2.0 is this skill's
-knowledge baseline**, not a permanent dependency recommendation.
+For new apps check crates.io for the latest stable release; **5.2.0 is the previous
+stable knowledge baseline** and **5.3.0 is the latest stable release**, not a
+permanent dependency recommendation.
 
 | Ditto SDK | Crate version | Status |
 |---|---|---|
-| 5.2.x | 5.2.0 | Latest known baseline: executed (macOS arm64; Linux x86_64 full suite) |
+| 5.3.0 | 5.3.0 | Latest stable release: full suite executed (macOS arm64) |
+| 5.2.x | 5.2.0 | Previous stable baseline: executed (macOS arm64; Linux x86_64 full suite) |
 | 5.1.x | 5.1.0 | Supported: executed (macOS arm64) |
 | 5.0.x | 5.0.4 | Supported: executed (macOS arm64) |
 | 4.14.x | 4.14.7 | LTS: v4 fixture executed (macOS arm64) |
@@ -71,10 +73,12 @@ triple with one API; target availability (Linux x86_64/aarch64, macOS aarch64) i
 Rows that are not `Support: yes`:
 
 - **CAP-20 `preview`** — Data Streams is opt-in through the Cargo feature
-  `preview-datastreams`, present in 5.0.4, 5.1.0 and 5.2.0; the crate's `preview` module
-  states preview APIs carry "no semver guarantees". Multicast transport is a private
-  beta from 5.1.0 (`TransportConfig.peer_to_peer.multicast_beta`), to be enabled only with
-  Ditto support. Neither was executed ([`references/preview.md`](references/preview.md)).
+  `preview-datastreams`, present in 5.0.4, 5.1.0, 5.2.0 and 5.3.0; the crate's
+  `preview` module states preview APIs carry "no semver guarantees". Multicast transport
+  is a private beta from 5.1.0 (`TransportConfig.peer_to_peer.multicast_beta`), to be
+  enabled only with Ditto support. Neither was executed
+  ([`references/preview.md`](references/preview.md)). Rust exposes no public
+  encryption-at-rest configuration on 5.2.0 or 5.3.0.
 
 Evidence notes (spec §7 requires the path and ref inline for `source`/`inference`):
 
@@ -84,13 +88,18 @@ Evidence notes (spec §7 requires the path and ref inline for `source`/`inferenc
   single shared runtime) come from `src/presence/mod.rs` in the published
   `dittolive-ditto` 5.2.0 crate.
 - **CAP-20 `source`** — `Cargo.toml` features and `src/preview/mod.rs` /
-  `examples/datastreams.rs` of the published `dittolive-ditto` 5.2.0 crate;
-  `src/transport/transport_config.rs` of the 5.1.0 crate for multicast.
+  `examples/datastreams.rs` of the published `dittolive-ditto` 5.2.0 and 5.3.0
+  crates; `src/transport/transport_config.rs` of the 5.1.0 crate for multicast.
 - **CAP-02 `executed`** covers the build configuration that matters for Rust: the toolchain
   pin, the Linux link flag, the offline-library recipe and target availability (HTTP
   probes of `software.ditto.live`). Linux Bluetooth host setup is documentation-sourced.
 - **CAP-04 `executed`** covers offline licenses and the Server-mode expiration handler's
-  first call and thread; a real cloud login was not executed (no credentials in CI).
+  first call and thread. On 5.3.0, `login_async` and its `RetryableOrUnknown` classification
+  execute against an unreachable loopback server; the `CredentialsRejected` path and real
+  cloud webhook behavior were not executed (no credentials in CI).
+- **CAP-07 `executed`** covers registration, inspection, cancellation and replacement of
+  all four 5.3.0 subscription priorities and the default `Normal`; local handles do not
+  establish network scheduling or starvation behavior.
 - **CAP-14 `executed`** covers `QueryResult::commit_id()` and querying and observing
   `system:data_sync_info`; its per-peer `synced_up_to_local_commit_id` needs a second
   peer and is documentation-sourced ([`references/sync.md`](references/sync.md)).
@@ -101,39 +110,50 @@ Evidence notes (spec §7 requires the path and ref inline for `source`/`inferenc
 
 ## Verification
 
-**Executed against** (2026-11-15):
+**Executed against:**
 
-- **5.2.0, 5.1.0, 5.0.4** on macOS 27.2.1 arm64, rustc 1.91.0, through
-  `tests/rust-sdk/scripts/run-fixture.sh`: the minimal app (transcripts in
-  [`examples/minimal-app.md`](examples/minimal-app.md)), 27 behavior probes, 9
-  async-semantics probes, 5 Tokio-pattern tests and 6 reference-sample tests. Every Rust
-  block in this skill except the `SKILL.md` excerpt and three marked wrong-form fragments
-  is generated from those files. `cargo clippy --all-targets -- -D warnings` is clean.
+- **5.3.0** on macOS arm64, rustc 1.91.0 (2026-12-10), through
+  `tests/rust-sdk/scripts/run-fixture.sh`: the minimal app, 29 behavior probes, 10
+  async-semantics probes, 5 Tokio-pattern tests and 7 reference-sample tests (51 tests
+  total). This includes nonblocking execution and drop behavior, all subscription
+  priorities, classified `login_async` failure, deprecated URL helpers and support
+  bundles. `cargo clippy --all-targets -- -D warnings` is clean.
+- **5.2.0, 5.1.0, 5.0.4** on macOS 27.2.1 arm64, rustc 1.91.0 (2026-11-15): the minimal
+  app (transcripts in [`examples/minimal-app.md`](examples/minimal-app.md)), 27 behavior
+  probes, 9 async-semantics probes, 5 Tokio-pattern tests and 6 reference-sample tests.
+  Every Rust block in this skill except the `SKILL.md` excerpt and three marked wrong-form
+  fragments is generated from those fixture files. Clippy is clean on the matrix runs.
+  A 5.2.0 compatibility rerun on 2026-12-10 passed the minimal app, Clippy and 47 tests
+  after the 5.3.0 gates were added.
 - **5.2.0 on Linux x86_64** (Docker, `rust:1.91.0-bookworm`, emulated): the same suite,
   after the link fix. **On Linux aarch64** (Docker, native): the link failure without the
   fix, a successful link with it, and a support-bundle program; not the full suite.
 - **4.14.7** on macOS arm64 and Linux x86_64 (with the link fix): `DittoConfig` +
   `Ditto::open`, the `_v2` DQL methods, the `disable_sync_with_v3` error text, and the
   compiled builder sample.
-- **CI:** `.github/workflows/rust-skill-tests.yml` runs the same suite on Ubuntu x86_64 for
-  5.0.4, 5.1.0 and 5.2.0 plus the 4.14.7 fixture; it had not yet run on GitHub when this
-  evidence was recorded.
+- **CI:** `.github/workflows/rust-skill-tests.yml` now includes 5.0.4, 5.1.0, 5.2.0 and
+  5.3.0 plus the 4.14.7 fixture on Ubuntu x86_64. The updated 5.3.0 matrix has not
+  itself run on GitHub in this checkout.
 - **Toolchains**: 5.2.0 builds on rustc 1.91.0, 1.94.0, 1.96.0 and 1.97.0; 4.14.7–5.2.0
-  fail on 1.98.0 and 1.99.1 with E0690.
-- **Support bundles** (5.2.0): generation, fetch, archive entries, rate limit; dial9
-  trace present after 75 s, absent before 60 s.
+  fail on 1.98.0 and 1.99.1 with E0690. The 5.3.0 full suite was run on 1.91.0, and a
+  separate 5.3.0 sys-crate compile probe reproduced E0690 on 1.99.1.
+- **Support bundles** (5.2.0 and 5.3.0): generation, fetch, archive entries, listing and
+  rate limit. The dial9 trace-present-after-75-s observation is 5.2.0 evidence; the 5.3.0
+  fixture checks that an early bundle has no dial9 entry.
 
 **Verified from source** (published crates on crates.io, and `github.com/getditto/ditto`
-at `sdk-release-5.2.0`): callback bounds, the expiration-handler dispatcher, the
-connection-request runtime, `make_continuation`'s panic on a dropped receiver, the
-`Any` downcast in transaction completion, dial9 environment variables
-(`crates/dittoffi/src/runtime.rs`), support-bundle sources, and the v4 legacy-directory
-fallback.
+at `sdk-release-5.2.0` for the older implementation details): callback bounds, the
+expiration-handler dispatcher, the connection-request runtime, `make_continuation`'s
+panic on a dropped receiver, the `Any` downcast in transaction completion, dial9
+environment variables (`crates/dittoffi/src/runtime.rs`), support-bundle sources, and the
+v4 legacy-directory fallback. The 5.3.0 crate additionally supplied the priority,
+`login_async`, authentication-classification and deprecated-URL API surfaces.
 
-**Not verified:** two-peer sync, attachment transfer between peers, connection-request
-handling, Data Streams, multicast, Linux Bluetooth, a real cloud login, `CRASH` bundles,
-Portal-requested bundles, CPU profiling at dial9 level 2, 5.0.4/5.1.0 on Linux, and the
-full suite on Linux aarch64.
+**Not verified:** two-peer sync or priority scheduling, attachment transfer between peers,
+connection-request handling, Data Streams, multicast, Linux Bluetooth, a real cloud login
+or `CredentialsRejected` webhook response, `CRASH` bundles, Portal-requested bundles, CPU
+profiling at dial9 level 2, 5.0.4/5.1.0 on Linux, the full suite on Linux aarch64, and
+the 5.3.0 full suite on non-macOS targets or toolchains other than the executed pin.
 
 ## Installation
 

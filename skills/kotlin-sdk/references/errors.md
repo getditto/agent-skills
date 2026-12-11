@@ -1,6 +1,8 @@
 # Error handling — Ditto Kotlin SDK
 
-For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md).
+For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). The
+5.3.0 fixture verifies `CredentialsRejected` / `RetryableOrUnknown` login failures
+against a mocked loopback server — [sdk-5.3.md](sdk-5.3.md).
 
 
 ## Contents
@@ -125,6 +127,15 @@ ditto.store.execute(
 (`ON ID CONFLICT DO UPDATE` replaces the v4 `upsert` / `DittoWriteStrategy.Merge`;
 <https://docs.ditto.live/sdk/latest/migration-guides/kotlin-v4>.)
 
+### Classified login failures — 5.2.0+
+
+Catch `DittoException.AuthenticationException` from `auth.login` and inspect
+`failureCode`: `CredentialsRejected` needs fresh credentials;
+`RetryableOrUnknown` may succeed on retry. `clientInfoJson` preserves optional webhook
+JSON. Non-login authentication failures can leave both properties null. The 5.3.0
+fixture executes both classified cases against an intentionally mocked loopback server,
+not real Portal credentials ([sdk-5.3.md](sdk-5.3.md)).
+
 ### Missing expiration handler — `AuthenticationException`
 
 `ditto.sync.start()` on a `DittoConfig.Connect.Server` instance throws
@@ -206,7 +217,8 @@ Compile-error breadcrumbs from the migration guide's build-fix list:
 
 | Class | Do |
 |---|---|
-| `ExpirationHandlerMissing`, `FailedToAuthenticate`-class auth failures | surface to the auth flow; retrying with the same token does not help |
+| `ExpirationHandlerMissing`, `FailedToAuthenticate`-class auth failures, `CredentialsRejected` | surface to the auth flow; retrying with the same token does not help |
+| `RetryableOrUnknown` from `auth.login` | retry with fresh credentials and backoff, then surface |
 | `UnknownException` "Identifier conflict … FAIL conflict policy" | fix the query (`ON ID CONFLICT …`); never retry as-is |
 | `<dql> Unsupported feature: …` / query-parse failures | fix the code — retrying is pointless |
 | `StoreException(PersistenceDirectoryLocked)` | fix ownership — one live instance per persistence directory |

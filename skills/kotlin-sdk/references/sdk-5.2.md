@@ -1,6 +1,7 @@
 # Kotlin SDK 5.2.0 changes
 
-5.2.0 is the latest release known to this skill. For new apps/POCs resolve Maven
+5.2.0 is a supported previous stable release; 5.3.0 is covered separately
+in [sdk-5.3.md](sdk-5.3.md). For new apps/POCs resolve Maven
 Central's latest stable release and use the same version for Kotlin and JVM binaries.
 
 ## Negative integer migration (CAP-08, CAP-19)

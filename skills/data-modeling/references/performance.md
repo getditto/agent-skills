@@ -1,6 +1,6 @@
 ---
 title: Performance dimensions of Ditto data models
-description: How document size, structure, hardware, and transports interact — the numbers and rules of thumb that make a Ditto data model fast or slow in production. SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0.
+description: How document size, structure, hardware, and transports interact — the numbers and rules of thumb that make a Ditto data model fast or slow in production. SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 ---
 
 # Performance dimensions of data models

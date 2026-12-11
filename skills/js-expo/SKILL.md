@@ -30,7 +30,8 @@ credentials. The placeholder is intentionally nonfunctional; never invent a lice
 The generated .gitignore excludes it. The app builds without real credentials but cannot
 start sync. Production auth must use the runtime's server/token-provider mode.
 
-This baseline pins Expo 57.0.31, RN 0.86.3, React 19.2.3 and Ditto 5.2.0. It includes
+This 5.3.0 verification baseline pins Expo 57.0.31, RN 0.86.3, React 19.2.3 and Ditto
+5.3.0. It includes
 loading/error/retry/empty states, permission handling, local CRUD, observer subscriptions,
 and an application-level provider. Choose app IDs/name/icons before distributing it.
 The generator refuses an existing directory; use a diff to integrate an existing app.
@@ -41,7 +42,7 @@ The generator refuses an existing directory; use a diff to integrate an existing
    Use `npx expo install --check` and `npx expo-doctor` to diagnose compatibility;
    don't force the starter's framework versions into an existing app.
 2. Keep an already-installed `@dittolive/ditto` version. If it is absent, install
-   the version the user asked for, or else the latest stable (npm `latest`, 5.2.0 when authored); use `npx expo install expo-dev-client
+   the version the user asked for, or else the latest stable (npm `latest`, 5.3.0 when authored); use `npx expo install expo-dev-client
    @expo/config-plugins expo-build-properties` for framework-compatible peers.
 3. Add `@dittolive/ditto` to app.json/app.config plugins once. The
    [app config](assets/app.json) supplies Bluetooth/local-network purpose strings.
@@ -58,6 +59,24 @@ The generator refuses an existing directory; use a diff to integrate an existing
    generated native sources are reproducible and local edits are saved elsewhere.
 6. Start Metro with `npx expo start --dev-client`. If the native module is missing,
    verify the installed binary was rebuilt with the same SDK as the JS bundle.
+
+## Ditto 5.3 native features
+
+Encryption at rest and Data Streams require a custom development/release build containing
+the 5.3.0 native binary. Expo Go cannot run either. Changing the Ditto package, encryption
+integration, or Data Streams open-time configuration requires regenerating/rebuilding the
+native app as applicable; an OTA update cannot add the 5.3.0 native module or change its binary.
+
+For encryption, integrate the shared [5.3 helper](../js-sdk/assets/5.3/encryption.ts) into the
+application owner and use platform-backed secure storage for a 32-byte key. The starter does
+not generate or store keys, and `config.local.json`/`EXPO_PUBLIC_*` are not secure key stores.
+Encrypted attachments support decrypted `data()` reads but not `copyToPath()`.
+
+For Data Streams, follow the [RN preview guide](../js-sdk/references/preview.md): set
+`ngn_data_streams_enabled` in `DittoConfig.systemParameters` before opening and start sync.
+Use a native iOS/Android target, not Expo web. Explicitly close stream and query resources as
+described in [lifetimes](../js-sdk/references/lifetimes.md). Typecheck, Metro export and
+prebuild do not prove native encryption or peer streaming; run the native acceptance checks.
 
 ## Router and platform boundaries
 
@@ -102,7 +121,7 @@ patches include its implementation. Do not remove it merely because compilation 
 See [Expo’s scene migration guide](https://github.com/expo/fyi/blob/main/ios-scene-lifecycle.md).
 
 Ditto 5.2.0 failed native iOS compilation with Expo 58.0.22 / RN 0.88.1 during
-verification: its published DittoRNSDK.mm still references `RCTCxxBridge.runtime`,
+verification: its published DittoRNSDK.mm still referenced `RCTCxxBridge.runtime`,
 which that RN release removed. Use the verified 57/0.86 combination for this starter;
 recheck the published Ditto native bridge before upgrading. Do not patch node_modules
 or disable architecture/type checks to hide an unsupported pairing.

@@ -13,7 +13,9 @@ The default observer emits the current result set, not one event per write. Do n
 assert one callback for every insert. For an expensive asynchronous consumer use
 `registerObserverWithSignalNext`, complete each batch and always signal in `finally`.
 `Differ` is an optional stateful aid for imperative lists; React can use decoded rows
-and stable document IDs instead. Do not share a differ between unrelated queries.
+and stable document IDs instead. Do not share a differ between unrelated queries. On 5.3+,
+close each delivered result after decoding and close the differ independently during owner
+teardown; see [lifetimes](lifetimes.md).
 
 The provider is an app-owned pattern inspired by the public react-ditto examples,
 implemented independently with explicit lifecycle tests. Do not add `@dittolive/react-ditto`

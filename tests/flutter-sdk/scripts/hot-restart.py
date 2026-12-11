@@ -55,7 +55,7 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--device", required=True, choices=["macos", "chrome"])
     parser.add_argument("--mode", required=True, choices=["v1", "v2", "holder"])
-    parser.add_argument("--line", default="5.2", choices=["5.1", "5.2"])
+    parser.add_argument("--line", default="5.2", choices=["5.1", "5.2", "5.3"])
     parser.add_argument("--observe", type=float, default=30.0)
     parser.add_argument("--peer", action="store_true")
     args = parser.parse_args(argv)

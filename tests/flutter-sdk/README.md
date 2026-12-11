@@ -4,7 +4,7 @@ Verification for `skills/flutter-sdk`. The pins live in `versions.json` and `.fv
 every fixture, script and CI job reads them from there.
 
 ```json
-{"flutter": "3.50.0", "flutter_lints": "6.0.0", "lines": {"4.14": "4.14.7", "5.0": "5.0.4", "5.1": "5.1.0", "5.2": "5.2.0"}}
+{"flutter": "3.50.0", "flutter_lints": "6.0.0", "lines": {"4.14": "4.14.7", "5.0": "5.0.4", "5.1": "5.1.0", "5.2": "5.2.0", "5.3": "5.3.0"}}
 ```
 
 ## Contents
@@ -26,12 +26,13 @@ dependency-age policy is that a pinned tool must be at least 72 hours old.
 | `ditto_live` 4.14 line | 4.14.7 | 2026-10-07 | Newest stable 4.14.x; not retracted |
 | `ditto_live` 5.0 line | 5.0.4 | 2026-11-10 | Newest stable 5.0.x; not retracted |
 | `ditto_live` 5.1 line | 5.1.0 | 2026-08-19 | Newest stable 5.1.x; not retracted |
-| `ditto_live` 5.2 line | 5.2.0 | 2026-10-27 | Newest stable (pub.dev `latest`); not retracted |
+| `ditto_live` 5.2 line | 5.2.0 | 2026-10-27 | Newest stable 5.2.x; not retracted |
+| `ditto_live` 5.3 line | 5.3.0 | 2026-12-08 | The release this skill's 5.3 knowledge is verified against; not retracted, and `flutter pub add` now resolves it as latest stable |
 | Flutter | 3.50.0 (Dart 3.14.0) | 2026-11-11 | Newest stable on the macOS release manifest that is at least 72 hours old |
 | `flutter_lints` | 6.0.0 | 2025-05-27 | Newest stable on pub.dev; needs Dart `^3.8.0`, which Dart 3.14.0 satisfies |
 
 Every `ditto_live` line publishes the constraint `flutter >=3.19.0`, but the Dart SDK
-constraint each line also publishes sets a higher floor on 5.1 and 5.2. Flutter
+constraint each line also publishes sets a higher floor on 5.1 and later. Flutter
 versions are mapped to their bundled Dart version from the Flutter macOS release
 manifest:
 
@@ -41,10 +42,11 @@ manifest:
 | 5.0.4 | `flutter: ">=3.19.0"`, `sdk: '>=3.3.0 <4.0.0'` | 3.19.0 (Dart 3.3.0) |
 | 5.1.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
 | 5.2.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
+| 5.3.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
 
 These floors come from the published pubspecs; only Flutter 3.50.0 was executed.
-Pre-release versions (`-rc`, `-dev`, `-experimental`, `-preview`) and ditto HEAD
-(5.3.0) are not documented.
+Pre-release versions other than the pinned 5.3.0 (`-dev`, `-experimental`,
+`-preview`) and ditto HEAD are not documented.
 
 The fixture packages (`minimal_app`, `snippet_check`) declare `sdk: ^3.8.0`, the floor
 of the pinned `flutter_lints` 6.0.0.
@@ -92,7 +94,8 @@ output; `run-macos-release.sh` refuses to print a log that contains the license,
 `web-probe.py` and `hot-restart.py` replace it in what they print. In CI, GitHub masks
 the secret in job logs. The
 committed `minimal_app/pubspec.yaml` stays at the 5.2 pin; `use-version.py` refuses
-`4.14` for `minimal_app`.
+`4.14` for `minimal_app`. Because the `v53` probe files use 5.3-only API, CI analyzes
+the fixture on its newest pinned line (5.3), not the committed pin.
 
 **Never cache or upload the fixture copies or any `build/` directory.** Compiled
 builds embed every define, the license included: in `build/`, in `.dart_tool/`, and in
@@ -143,7 +146,8 @@ The Flutter Web probes live in `minimal_app/integration_test/web/`. A web
 target cannot import files above `integration_test/web/`; the web probes therefore
 have their own harness, `web/web_harness.dart`, with no `dart:io`, no temporary
 directory (`persistenceDirectory: null`) and Ditto logging at its default.
-The drive targets are `web_all_test.dart` (5.0+), `web_51_test.dart` (5.1+) and
+The drive targets are `web_all_test.dart` (5.0+), `web_51_test.dart` (5.1+),
+`web_53_test.dart` (5.3 only: Data Streams on web) and
 `web_license_test.dart` (5.0+; one probe that needs a fresh page). As on every
 device, the EXIT trap deletes the fixture copy, debug web build output included:
 
@@ -224,7 +228,7 @@ produced are in [Manual records](#manual-records).
 
 The native behavior probes live in `minimal_app/integration_test/probes/`. Version-gated
 code is split by directory, never by `skip:`: a line runs every directory at or below
-its version (5.0: `v50`; 5.1: `v50 v51`; 5.2: `v50 v51 v52`). `init_once` runs first,
+its version (5.0: `v50`; 5.1: `v50 v51`; 5.2: `v50 v51 v52`; 5.3: `v50 v51 v52 v53`). `init_once` runs first,
 alone, in its own process, because nothing may call `Ditto.init()` before it.
 `scripts/run-probes.sh` runs exactly that list through `run-fixture.sh`:
 
@@ -305,6 +309,13 @@ default logging.
 | 5.0.4 | `init_once` (1 test), `v50` (43) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
 | 5.1.0 | `init_once` (1), `v50` (43), `v51` (7) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
 | 5.2.0 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
+| 5.3.0 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4), `v53` (6) | pass, 2026-12-10 (macOS, `run-fixture.sh ... 5.3 integration_test/probes/init_once integration_test/probes/v53`; the older directories run in CI's 5.3 leg). Ditto logging disabled in the harness (see Finding 1). The `v53` probes: the Data Streams guard message (names both `ngn_data_streams_enabled` and the active sync session), sync-not-started with the parameter set, use-after-close (`ditto.dataStreams` throws `DittoClosedException`; an endpoint held from before the close throws `DittoException(Attempted to use a DataStreamsEndpoint after it was closed.)`), a two-peer Data Streams round-trip (TCP loopback, reliable topic, `send` → `sent`, reply received), and the two subscription-priority probes |
+
+**5.3.0 GA rerun, 2026-12-11:** `scripts/run-probes.sh macos 5.3` passed all 63
+tests (`init_once` 1, `v50` 45, `v51` 7, `v52` 4 and `v53` 6) on macOS with the
+same logging setup. This run executed the corrected passphrase, authentication and
+callback assertions; it is native desktop evidence, not physical-device or radio
+validation. The table's 43-test `v50` counts describe the earlier 2026-11-18 runs.
 
 Other targets: Linux and Windows run the same directories in CI on 5.2.0; the Android
 emulator and the iOS Simulator run `v50/store_test.dart` and `v50/observers_test.dart`
@@ -330,8 +341,9 @@ harness (see Finding 1):
 - `login failure in AuthResponse.exception`: deterministic offline. With
   `DittoConfigConnectServer(url: 'https://REPLACE_ME.invalid')`, `auth.login` returns
   `exception` whose `toString()` is
-  `DittoException(Error logging in. Status code 1. Client info: null)`, compared per
-  line; the same string on all three lines.
+  `DittoException(Error logging in. Status code 1. Client info: null)` on 5.0.4–5.2.0;
+  5.3.0 GA macOS returns `DittoException(Could not connect to authentication server)`.
+  The probe compares the expected value per line.
 - `signalNext gates delivery and coalesces` (5.1.0, 5.2.0): callbacks deliver item
   counts `[0]`, nothing more for 2 s after three inserts while the first render is
   unfinished, then exactly `[0, 3]` once that render ends (by throwing; the feed logs
@@ -351,12 +363,12 @@ harness (see Finding 1):
 - `v1 observer isCancelled after close, per line`: after `close()`, a V1 observer's
   `isCancelled` stays `false` on 5.0.4 and is `true` on 5.1.0 and 5.2.0.
 - `close and customLogCallback, per line`: `close()` leaves
-  `DittoLogger.customLogCallback` set on 5.0.4 and resets it to `null` on 5.1.0 and
-  5.2.0.
+  `DittoLogger.customLogCallback` set on 5.0.4 and 5.3.0 and resets it to `null` on
+  5.1.0 and 5.2.0. The 5.3.0 behavior was observed in GA Linux CI on 2026-12-11.
 - `server connect without expiration handler: sync.start throws DittoException`
-  (rerun alone, `v50/auth_test.dart`, 5.0.4, 5.1.0, 5.2.0, after the exact string was
-  added): `DittoException(<authentication> The operation failed because an
-  authentication expiration handler has not yet been set.)`, the same on all three lines.
+  (rerun alone, `v50/auth_test.dart`, 5.0.4, 5.1.0, 5.2.0 and 5.3.0 GA macOS):
+  `DittoException(<authentication> The operation failed because an
+  authentication expiration handler has not yet been set.)`, the same on all four lines.
 - Widget integration (`v50/widgets_test.dart`, rerun alone on 5.0.4, 5.1.0 and 5.2.0
   after these were added; regions `flutter-widgets-1` to `-3`, `flutter-transports-1`):
   `DittoService closes the instance when configure throws` (the failed open rethrows and
@@ -375,7 +387,7 @@ harness (see Finding 1):
   `DittoException(<dql> Unsupported feature: non-SELECT statement in store observer)`.
 - `experimental passphrase, per line`: `Ditto.open` with
   `DittoConfigExperimental(passphrase: 'secret')` succeeds on 5.0.4 and 5.1.0 (whether
-  the store is encrypted is not checked) and fails on 5.2.0 with
+  the store is encrypted is not checked) and fails on 5.2.0 and 5.3.0 with
   ``DittoException(Invalid DittoConfig: Passphrase-based encryption is no longer supported. Remove the `experimental.passphrase` entry from the Ditto config and use an encryption key instead.)``.
 - Subscriptions (`v50/sync_test.dart`, regions `flutter-sync-1`, `flutter-sync-2`): a
   subscription is listed in `ditto.sync.subscriptions` with its `queryString` and
@@ -509,6 +521,7 @@ macOS 27.2.1 arm64. Every probe ID's outcome, with build mode and version, is in
 | 5.1.0 | `web_all_test.dart` (12), `web_51_test.dart` (2), `web_license_test.dart` (1) | debug (DDC), `flutter drive` | pass |
 | 5.0.4 | `web_all_test.dart` (12), `web_license_test.dart` (1) | debug (DDC), `flutter drive` | pass |
 | 5.2.0, 5.1.0 | `web-probe.py` (7 probes) | release: dart2js, dart2wasm | pass; the dart2wasm probes assert the defect in [SDK defects](#sdk-defects-the-fixture-records-2026-11-17) |
+| 5.3.0 | `web_53_test.dart` (3: `bindTopic` and `connect` throw `sync UnsupportedError: Ditto Data Streams are not supported by the JavaScript Ditto SDK.`, `dataStreams.close` is a no-op), 2026-12-10 | debug (DDC), `flutter drive`, Google Chrome 158.0.8127.108 | pass |
 | all | Firefox, Safari, Edge; a hosted CDN | — | not run |
 
 - **The published `enablePeerToPeer` gate** (region `flutter-web-1`, in
@@ -836,7 +849,7 @@ Results that contradict the docs, the SDK's dartdoc, or what the code suggests.
   holder (statics are reset by the restart) nor a retry for 20 s recovers; only a full
   restart does. Details: [Manual records](#manual-records).
 
-- **`experimental.passphrase` is rejected only on 5.2.0.** 5.0.4 and 5.1.0 open with
+- **`experimental.passphrase` is rejected on 5.2.0 and 5.3.0.** 5.0.4 and 5.1.0 open with
   it (`experimental passphrase, per line` in
   [Native behavior probes](#native-behavior-probes-2026-11-17)). The skill still says
   the Flutter SDK has no supported encryption at rest: the 5.0/5.1 dartdoc calls the

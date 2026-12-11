@@ -11,15 +11,26 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-KNOWN_VERSION = "5.2.0"  # Knowledge/test baseline, never a default dependency pin.
+KNOWN_VERSION = "5.3.0"  # Knowledge/test baseline, never a default dependency pin.
 PACKAGE_URL = "https://github.com/getditto/DittoSwiftPackage"
 SKILL = Path(__file__).resolve().parents[1]
+VERSION_PATTERN = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-rc\.([1-9][0-9]*))?"
 
 
 def release_version(value):
     if not re.fullmatch(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)", value):
         raise ValueError("SDK version must be a stable major.minor.patch release")
     return tuple(map(int, value.split(".")))
+
+
+def version_key(value):
+    """Validate an explicit stable or rc.N pin and return its semantic ordering key."""
+    match = re.fullmatch(VERSION_PATTERN, value)
+    if not match:
+        raise ValueError("SDK version must be major.minor.patch or major.minor.patch-rc.N")
+    major, minor, patch, rc = match.groups()
+    # A stable release sorts after every rc.N prerelease of the same major.minor.patch.
+    return (int(major), int(minor), int(patch), rc is None, int(rc or 0))
 
 
 def latest_version():
@@ -101,7 +112,7 @@ def project(name, bundle_id, version):
         "PRODUCT_NAME": "$(TARGET_NAME)", "PRODUCT_BUNDLE_IDENTIFIER": bundle_id,
         "INFOPLIST_FILE": "App/Info.plist", "GENERATE_INFOPLIST_FILE": "NO",
         "SWIFT_VERSION": "6.0", "SDKROOT": "auto",
-        **({"ARCHS": "arm64"} if release_version(version) >= (5, 1, 0) else {}),
+        **({"ARCHS": "arm64"} if version_key(version)[:3] >= (5, 1, 0) else {}),
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx",
         "SUPPORTS_MACCATALYST": "YES", "TARGETED_DEVICE_FAMILY": "1,2",
         "IPHONEOS_DEPLOYMENT_TARGET": "15.0", "MACOSX_DEPLOYMENT_TARGET": "12.0",
@@ -193,7 +204,7 @@ def main():
     parser.add_argument("--name", default="DittoNotes")
     parser.add_argument("--bundle-id", default="com.example.ditto.notes")
     parser.add_argument("--sdk-version", default="latest",
-                        help="latest stable SwiftPM tag (default), or an explicit stable version")
+                        help="latest stable SwiftPM tag (default), or an explicit stable / rc.N version")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", args.name):
         parser.error("--name must start with a letter and contain only letters, digits or underscores (max 64)")
@@ -201,13 +212,13 @@ def main():
         parser.error("--bundle-id must be a reverse-DNS identifier")
     try:
         version = latest_version() if args.sdk_version == "latest" else args.sdk_version
-        release_version(version)
+        version_key(version)
         destination = args.destination.expanduser().absolute()
         generate(destination, args.name, args.bundle_id, version)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Cannot generate project: {error}\n")
     print(f"Created {destination / (args.name + '.xcodeproj')} (Ditto {version})")
-    if release_version(version) > release_version(KNOWN_VERSION):
+    if version_key(version) > version_key(KNOWN_VERSION):
         print(f"Skill knowledge ends at {KNOWN_VERSION}; review {version}'s release notes and validate the generated app.")
     print(f"Configure {destination / 'App/LocalConfig.plist'}, then follow {destination / 'README.md'}")
 

@@ -560,7 +560,7 @@ distributed (Appendix B).
 
 ## 10. Version coverage
 
-Every SDK skill documents **4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0**, matching the `dql` skill.
+Every SDK skill documents **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0**, matching the `dql` skill.
 
 Follow `CONTRIBUTING.md` §2 in full — exact patch versions, every version-gated claim
 tagged inline *and* in `references/versions.md`, the failure mode on older versions, and
@@ -573,7 +573,7 @@ Three rules specific to SDK skills:
   `SKILL.md` §3 is a pointer, not a claim. One fact, one home.
 - **v4 and v5 are different APIs, not two versions of one.** Show the v5 form in the
   body; keep the v4 form in `references/versions.md`. No inline "in v4 this was…" asides.
-- **Separate knowledge from dependency selection.** 5.2.0 is the latest known
+- **Separate knowledge from dependency selection.** 5.3.0 is the latest known
   baseline. New apps/POCs check their package manager for the latest stable release,
   use the resolved version, and validate newer APIs against release notes. Swift uses
   SwiftPM tags; Kotlin uses Maven Central metadata with matching native binaries.

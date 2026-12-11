@@ -11,7 +11,7 @@
 - [14.6 Compound ON and multi-join chains](#146-compound-on-and-multi-join-chains)
 
 Covers Ditto SDK 4.14.x (LTS),
-5.0.x, 5.1.x and 5.2.0; version-specific notes remain inline. Read only the topic needed.
+5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-specific notes remain inline. Read only the topic needed.
 
 For movies/reviews examples, see the [schema](schema.md) only when adapting those examples; other examples define their own fields.
 
@@ -37,6 +37,11 @@ Rules and behavior (all verified against SDK 5.1.0):
 - **Outer joins surface `MISSING`** on unmatched rows — filter with `<alias>.<pk> IS MISSING` for anti-joins, and wrap projected outer fields with `coalesce(...)` for defaults.
 - **Supported join types** on 5.1.x: `INNER JOIN`, bare `JOIN` (an inner join), `LEFT [OUTER] JOIN`, and `RIGHT [OUTER] JOIN`. `FULL [OUTER] JOIN` and `CROSS JOIN` are **not** in the grammar and raise `Unexpected token FULL` / `Unexpected token CROSS`.
 - **Self-joins** work when each side has a distinct alias (`FROM movies m1 INNER JOIN movies m2 ON …`), as do multi-join chains.
+
+**SDK 5.3 correctness fixes:** outer joins now apply `WHERE` conditions that reference
+fields absent from the join index. Inner joins also retain `WHERE` comparisons that
+combine fields from both joined collections in one operand (such as `a.n + b.m >= 10`)
+instead of silently dropping the filter.
 
 ### 14.1 Inner join — projection from both sides
 

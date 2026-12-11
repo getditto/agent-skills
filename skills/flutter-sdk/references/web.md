@@ -42,6 +42,7 @@ are executed on Chrome unless marked.
 | `--wasm` builds | Wrong query results | 5.1.0, 5.2.0 | [Build modes](#build-modes) |
 | Content Security Policy | Needs `'wasm-unsafe-eval'` | 5.1.0, 5.2.0 | [Hosting headers and CSP](#hosting-headers-and-csp) |
 | Hot restart | Re-open fails, store locked | 5.2.0 | [Hot restart](#hot-restart) |
+| `ditto.dataStreams` (preview) | The types compile; every operation throws `UnsupportedError: Ditto Data Streams are not supported by the JavaScript Ditto SDK.`; closing the endpoint is a no-op | 5.3.0 | [preview.md](preview.md#data-streams-530-native-preview) |
 
 ## Asset loading
 

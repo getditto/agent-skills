@@ -49,6 +49,9 @@ const _noHandler = {
   '5.2':
       'DittoException(<authentication> The operation failed because an '
       'authentication expiration handler has not yet been set.)',
+  '5.3':
+      'DittoException(<authentication> The operation failed because an '
+      'authentication expiration handler has not yet been set.)',
 };
 
 /// `auth.login` against [_server], per pinned line. Asserted exactly.
@@ -56,6 +59,7 @@ const _loginFailure = {
   '5.0': 'DittoException(Error logging in. Status code 1. Client info: null)',
   '5.1': 'DittoException(Error logging in. Status code 1. Client info: null)',
   '5.2': 'DittoException(Error logging in. Status code 1. Client info: null)',
+  '5.3': 'DittoException(Could not connect to authentication server)',
 };
 
 void main() {

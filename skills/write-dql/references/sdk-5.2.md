@@ -1,6 +1,6 @@
 # DQL in SDK 5.2.0
 
-5.2.0 is the latest known baseline, not a permanent “latest” dependency pin.
+5.2.0 is a supported baseline, not a permanent “latest” dependency pin.
 JOINs, composite indexes, RETURNING and ADVISE still require 5.1+; the following
 changes require **5.2.0**. Validate the actual resolved SDK for newer releases.
 

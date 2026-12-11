@@ -25,7 +25,8 @@ python3 scripts/package-sdk-plugin.py --plugin ditto-dotnet --check
 ```
 
 The net8 run additionally needs the .NET 8 runtime. Fixed matrix pins are 4.14.7,
-5.0.4, 5.1.0 and 5.2.0; generated projects resolve current stable v5 by default.
+5.0.4, 5.1.0, 5.2.0 and 5.3.0; generated projects resolve current stable v5 by
+default and never select the prerelease implicitly.
 Core tests link the exact canonical starter sources. Sync-checking embedded template
 copies and byte-checking the minimal program prevent tests from validating a different
 implementation than customers receive.
@@ -35,7 +36,12 @@ decimal representations, integer/null/nested/array values, observer lifetime, ma
 and Task-based back-pressure, DTO dictionary/JSON writes, indexing/eviction,
 transactions, same-version reopen, attachment bytes, TCP replication/presence and
 starter rollback/retry/field-preserving edits. Public-API assertions guard the Data
-Streams absence claim. Timeouts fail rather than treating a hung native host as success.
+Streams and encryption-configuration absence claims. The 5.3.0-only probes cover all four
+subscription priorities and their Normal default, inspection/cancellation/replacement,
+nonblocking `ExecuteAsync`, classified login-error shape, and repeated disk-observer
+`Stop()`. Login classification is compile/API-checked, not a credentialed cloud test;
+priority tests do not prove network scheduling. Timeouts fail rather than treating a hung
+native host as success.
 
 **Known skip:** the commit/rollback transaction probe hangs on macOS ARM64 with 5.0.3
 and 5.0.4. The regular 5.0.4 matrix explicitly skips it (on all hosts until investigated).
@@ -102,11 +108,13 @@ nullable-annotated C# 12, used by Console, Avalonia, Uno and MAUI) and
 together, run `python3 tests/csharp-sdk/scripts/sync-starters.py`, then run the affected
 SDK and starter checks. Build artifacts and local stores must never enter plugin archives.
 
-## Recorded evidence (2026-11-10)
+## Recorded evidence
 
 | Gate | Result on this checkout |
 |---|---|
-| Real core matrix, macOS ARM64, .NET 10 | 4.14.7: 10 passed; 5.0.4: 51 passed, 2 explicit 5.0.x transaction skips; 5.1.0 and 5.2.0: 53 passed each; C# 7.3 starter copy: 20 passed on each v5 version (2026-11-14, including executed reference snippets) |
+| Earlier real core matrix, macOS ARM64, .NET 10 | 4.14.7: 10 passed; 5.0.4: 51 passed, 2 explicit 5.0.x transaction skips; 5.1.0 and 5.2.0: 53 passed each; C# 7.3 starter copy: 20 passed on each v5 version (2026-11-14, including executed reference snippets) |
+| Ditto 5.2.0 compatibility rerun, macOS ARM64, .NET 10 | 54 core + 20 C# 7.3 starter tests passed (2026-12-10) after adding the cross-version encryption-surface assertion |
+| Ditto 5.3.0, macOS ARM64, .NET 10 | 58 core + 20 C# 7.3 starter tests passed (2026-12-11), including the 5.3.0 async, priority, auth-shape and disk-observer probes |
 | .NET 8 with Ditto 5.2.0 | Passed |
 | .NET 11 with Ditto 5.2.0 | 53 + 20 passed on macOS ARM64 (2026-11-15) |
 | Generated Console, Avalonia, Uno desktop | Build passed |

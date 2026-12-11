@@ -18,6 +18,7 @@ catch that (or a specific subclass) rather than `Exception` around SDK calls.
 | Compile error for DittoSDK.Store on v4 | v4 keeps those types in the root namespace; establish package version first |
 | IDisposable error for v4 observer | Cancel explicitly; v4 observer does not implement IDisposable |
 | Invalid DQL | v5 throws `DittoQueryInvalidException` at the `ExecuteAsync` call itself, not from a faulted task, so wrap the call in try/catch; verify query and bound values without logging credentials |
+| Server login rejected or temporarily failing | On 5.3.0+, catch `DittoAuthenticationException`; inspect nullable `FailureCode` and replace `CredentialsRejected` credentials rather than retrying them. Treat `RetryableOrUnknown` and null as bounded-retry cases. Raw `ClientInfoJson` may be sensitive; see [authentication](connect.md#cap-04-authentication) |
 | Observer stops updating | Check explicit cancellation, handle ownership, signalNext, callback exceptions and UI dispatch |
 | Permission denied | Show an actionable state; do not start sync assuming the prompt succeeded |
 | Store already open / locked | Check duplicate instances and directory selection |

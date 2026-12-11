@@ -1,13 +1,23 @@
 # dql skill ("write-dql")
 
-AI agent skill for Ditto Query Language (DQL) assistance — works with any agent tool that supports the `SKILL.md` convention (Claude Code, opencode, Codex, Gemini, etc.). It helps developers working with the [Ditto](https://ditto.com) peer-to-peer sync platform write correct, version-aware DQL for SELECT queries, mutations, subscriptions, and indexing — across all three currently supported SDK versions.
+AI agent skill for Ditto Query Language (DQL) assistance — works with any agent tool that supports the `SKILL.md` convention (Claude Code, opencode, Codex, Gemini, etc.). It helps developers working with the [Ditto](https://ditto.com) peer-to-peer sync platform write correct, version-aware DQL for SELECT queries, mutations, subscriptions, and indexing — across all five currently supported SDK versions.
+
+## Contents
+
+- [Supported Ditto SDK versions](#supported-ditto-sdk-versions)
+- [What's included](#whats-included)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Testing](#testing)
+- [Links](#links)
 
 ## Supported Ditto SDK versions
 
 - Ditto SDK **4.14.x** (LTS)
 - Ditto SDK **5.0.x**
-- Ditto SDK **5.2.0** (latest known baseline; diagnostics, configuration and correctness fixes)
 - Ditto SDK **5.1.x** (introduces JOINs, composite indexes, RETURNING, ADVISE)
+- Ditto SDK **5.2.0** (diagnostics, configuration and correctness fixes)
+- Ditto SDK **5.3.0** (knowledge baseline; string-literal, numeric-equality and correctness changes)
 
 Every documented feature is tagged with its minimum SDK version. See [`references/versions.md`](references/versions.md) for the full compatibility matrix.
 
@@ -45,6 +55,8 @@ Located in [`references/`](references):
 | [`types-mutators.md`](references/types-mutators.md) | DQL type system and CRDT mutators |
 | [`indexing.md`](references/indexing.md) | CREATE INDEX, query planning, performance |
 | [`versions.md`](references/versions.md) | Per-feature SDK compatibility matrix |
+| [`sdk-5.3.md`](references/sdk-5.3.md) | 5.3 string literals, numeric equality and correctness fixes |
+| [`sdk-5.2.md`](references/sdk-5.2.md) | 5.2 diagnostics, configuration and correctness fixes |
 
 ### Movies cookbook
 
@@ -82,14 +94,15 @@ cd tests/dql
 (cd sdks/v5.0.3 && npm install)
 (cd sdks/v5.1.0 && npm install)
 (cd sdks/v5.2.0 && npm install)
+(cd sdks/v5.3.0 && npm install)
 npm run transform               # produce pedagogical-schema test dataset (one-time)
 
-# Run against all three SDK versions
+# Run against all five SDK versions
 DITTO_OFFLINE_LICENSE="$DITTO_LICENSE" npm test
 npm run report
 ```
 
-Current status: **205 PASS / 53 PASS-AS-EXPECTED-FAIL** on `@dittolive/ditto@4.14.6`; **222 PASS / 36 PASS-AS-EXPECTED-FAIL** on `@dittolive/ditto@5.0.3`; **252 PASS / 6 PASS-AS-EXPECTED-FAIL** on both `@dittolive/ditto@5.1.0` and `5.2.0` (258 catalog entries per version, 0 FAIL). PASS-AS-EXPECTED-FAIL is the runner correctly identifying features that aren't available on the running version (e.g., `XOR` everywhere, `JOIN`/composite indexes/`RETURNING`/`ADVISE` pre-5.1, `CASE`/`BETWEEN` pre-5.0). The 5.2.0 run also asserts mutation, planner, startup-configuration and diagnostics regressions in `runner/sdk52.mjs`.
+Current status: **205 PASS / 53 PASS-AS-EXPECTED-FAIL** on `@dittolive/ditto@4.14.6`; **222 PASS / 36 PASS-AS-EXPECTED-FAIL** on `@dittolive/ditto@5.0.3`; **252 PASS / 6 PASS-AS-EXPECTED-FAIL** on `@dittolive/ditto@5.1.0`, `5.2.0` and `5.3.0` (258 catalog entries per version, 0 FAIL). PASS-AS-EXPECTED-FAIL is the runner correctly identifying features that aren't available on the running version (e.g., `XOR` everywhere, `JOIN`/composite indexes/`RETURNING`/`ADVISE` pre-5.1, `CASE`/`BETWEEN` pre-5.0). The 5.2.0 run also asserts mutation, planner, startup-configuration and diagnostics regressions in `runner/sdk52.mjs`; the 5.3 GA run asserts numeric grouping/`DISTINCT` and string-literal behavior in `runner/sdk53.mjs`.
 
 See `tests/dql/README.md` in the agent-skills repository for the harness internals.
 

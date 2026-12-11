@@ -31,6 +31,12 @@ const cap4 = readJsonIfExists(
 const cap51 = readJsonIfExists(
   path.resolve(here, "..", "results", "captured-5.1.0.json"),
 );
+const cap52 = readJsonIfExists(
+  path.resolve(here, "..", "results", "captured-5.2.0.json"),
+);
+const cap53 = readJsonIfExists(
+  path.resolve(here, "..", "results", "captured-5.3.0.json"),
+);
 
 function readJsonIfExists(p) {
   try {
@@ -62,6 +68,8 @@ for (const entry of cat) {
   if (cap5 && versions.includes("5.0.x") && cap5[entry.id]) caps.push(cap5[entry.id]);
   if (cap4 && versions.includes("4.14.x") && cap4[entry.id]) caps.push(cap4[entry.id]);
   if (cap51 && versions.includes("5.1.x") && cap51[entry.id]) caps.push(cap51[entry.id]);
+  if (cap52 && versions.includes("5.2.x") && cap52[entry.id]) caps.push(cap52[entry.id]);
+  if (cap53 && versions.includes("5.3.x") && cap53[entry.id]) caps.push(cap53[entry.id]);
   if (caps.length === 0 || skipGoldens.has(entry.id)) continue;
   totalCovered++;
 
@@ -72,7 +80,9 @@ for (const entry of cat) {
   // there (no PASS) — treat as disagreement, don't write a golden.
   const coveredVersions = [cap4 && cap4[entry.id] ? "4.14.x" : null,
                            cap5 && cap5[entry.id] ? "5.0.x" : null,
-                           cap51 && cap51[entry.id] ? "5.1.x" : null]
+                           cap51 && cap51[entry.id] ? "5.1.x" : null,
+                           cap52 && cap52[entry.id] ? "5.2.x" : null,
+                           cap53 && cap53[entry.id] ? "5.3.x" : null]
     .filter(Boolean);
   const missing = versions.filter((v) => !coveredVersions.includes(v));
   const rowCounts = new Set(caps.map((c) => c.rowCount));

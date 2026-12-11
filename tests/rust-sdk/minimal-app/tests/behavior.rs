@@ -763,3 +763,53 @@ async fn expiration_handler_first_call() {
     let on_app_runtime = thread.unwrap_or_default().starts_with(app_thread_prefix);
     assert_eq!(on_app_runtime, Ditto::version().starts_with("5.0."));
 }
+
+/// 5.3.0's nonblocking login preserves ErrorKind::Authentication and adds an actionable
+/// classification. An unreachable loopback server needs no cloud credentials.
+#[cfg(ditto_53)]
+#[tokio::test(flavor = "multi_thread")]
+async fn login_async_classifies_an_unreachable_server() {
+    let dir = tempfile::tempdir().unwrap();
+    let config = DittoConfig::new(
+        "6e5e4a5c-0000-4000-8000-000000000002",
+        DittoConfigConnect::Server {
+            url: "http://127.0.0.1:1".parse().unwrap(),
+        },
+    )
+    .with_persistence_directory(dir.path());
+    let ditto = Ditto::open(config).await.unwrap();
+    let auth = ditto.auth().unwrap();
+    let error = tokio::time::timeout(
+        Duration::from_secs(10),
+        auth.login_async("invalid-test-token", "test-provider"),
+    )
+    .await
+    .unwrap()
+    .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Authentication);
+    let login = error.as_authentication_login_error().unwrap();
+    assert_eq!(
+        login.failure_code(),
+        AuthenticationLoginFailureCode::RetryableOrUnknown
+    );
+    assert_eq!(login.client_info_json(), None);
+    assert!(DittoError::from(ErrorKind::Config)
+        .as_authentication_login_error()
+        .is_none());
+}
+
+/// The URL helpers still exist in 5.3.0 but are deprecated for Portal-supplied configuration.
+#[cfg(ditto_53)]
+#[test]
+#[allow(deprecated)]
+fn database_id_default_url_helpers_remain_available_but_deprecated() {
+    let id: DatabaseId = "6e5e4a5c-0000-4000-8000-000000000003".parse().unwrap();
+    assert_eq!(
+        id.default_auth_url(),
+        "https://6e5e4a5c-0000-4000-8000-000000000003.cloud.ditto.live"
+    );
+    assert_eq!(
+        id.default_sync_url(),
+        "wss://6e5e4a5c-0000-4000-8000-000000000003.cloud.ditto.live"
+    );
+}

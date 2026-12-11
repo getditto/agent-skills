@@ -1,5 +1,8 @@
 # Store: DQL, transactions, indexing and eviction — Ditto Swift SDK
 
+For 5.2.0 additions, read [sdk-5.2.md](sdk-5.2.md). On 5.3.0, async
+`store.execute` suspends without blocking the calling thread — [sdk-5.3.md](sdk-5.3.md).
+
 ## Contents
 
 - [CAP-08 Querying the store: executing DQL](#cap-08-querying-the-store-executing-dql)
@@ -91,7 +94,7 @@ let car = try JSONDecoder().decode(Car.self, from: item.jsonData())
 ```
 
 **Booleans are the exception, and are simpler than you would guess from the above.** A
-stored `true`/`false` comes back as a plain Swift `Bool` on all four lines, so
+stored `true`/`false` comes back as a plain Swift `Bool` on all four stable lines through 5.2.0, so
 `(value["isDone"] ?? nil) as? Bool` is correct and sufficient — no `NSNumber` dance.
 Only numbers need the widening treatment.
 

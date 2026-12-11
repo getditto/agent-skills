@@ -33,8 +33,9 @@ for Swift**: say so when you recommend it.
   A plain `import DittoSwift` compiles nothing in this file. `@_spi` is an underscored
   attribute: it is the SDK's way of shipping a preview, not a stable public API.
 - Resolve the latest stable SwiftPM release for a new app and verify its preview
-  interface before using these symbols. 5.2.0 is the latest release known to this
-  skill; fixed fixture pins reproduce that evidence. See [setup.md](setup.md).
+  interface before using these symbols. 5.2.0 is the previous stable baseline; 5.3.0
+  is the latest stable release. Fixed fixture pins reproduce that evidence.
+  See [setup.md](setup.md).
 - Swift names: lowercase enum cases (`.reliable`, `.sent`, `.closedByRemote`), accessors are
   **throwing properties** (`try stream.maxSendSize`, `try candidate.peerKey`,
   `try inbound.payload`), and the Kotlin `closeSync()` is **`closeAndWait()`**.

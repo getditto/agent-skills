@@ -1,6 +1,6 @@
 ---
 title: Data-modeling feature matrix across SDK versions
-description: Which data-modeling capabilities exist in Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0 — strict-mode defaults, CRDT types, JOINs, indexes, and mixed-version mesh rules.
+description: Which data-modeling capabilities exist in Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 — strict-mode defaults, CRDT types, JOINs, indexes, and mixed-version mesh rules.
 ---
 
 # Version matrix for data modeling
@@ -11,6 +11,8 @@ description: Which data-modeling capabilities exist in Ditto SDK 4.14.x (LTS), 5
 - [CRDT type availability](#crdt-type-availability)
 - [Modeling-relevant statement features](#modeling-relevant-statement-features)
 - [Practical rules by target version](#practical-rules-by-target-version)
+- [SDK 5.2.0 modeling implications](#sdk-520-modeling-implications)
+- [SDK 5.3.0 modeling implications](#sdk-530-modeling-implications)
 
 Tagging convention used across this skill: **4.14+** (exists in the LTS line and everything newer), **5.0+**, **5.1+**. Terminology: **strict mode** = `dql_strict_mode = true` (bare objects are REGISTERs); **lenient mode** = `false` (bare objects are MAPs, the 5.x default). **This skill assumes lenient mode on every peer** — it is the 5.x default and the migration target for every 4.x mesh. If you need the DQL feature matrix (operators, functions, statements), see the `write-dql` skill's [`../../write-dql/references/versions.md`](../../write-dql/references/versions.md) — this file is the modeling-side view.
 
@@ -26,7 +28,7 @@ Tagging convention used across this skill: **4.14+** (exists in the LTS line and
 | Type declarations on reads | **Not needed — do not write them.** `SELECT` returns the most recent value of every field, whatever its CRDT type | **Required** — a MAP/COUNTER field the query doesn't re-declare is **omitted from the result entirely, as if it never existed** (no error; verified on 4.14.6: plain reads return `{}`) |
 | `COUNTER` / `ATTACHMENT` declarations | Still required — inference can't guess them from a JSON value | Required |
 
-Default per SDK line: **4.14.x → `true`**, **5.0.x / 5.1.x / 5.2.0 → `false`**.
+Default per SDK line: **4.14.x → `true`**, **5.0.x / 5.1.x / 5.2.0 / 5.3.0 → `false`**.
 
 ### Inspecting and changing the flag
 
@@ -64,7 +66,7 @@ Both endpoints are fully sync-compatible; the incompatibility is in how each *in
 
 ## CRDT type availability
 
-| Type | 4.14.x | 5.0.x | 5.1.x / 5.2.0 |
+| Type | 4.14.x | 5.0.x | 5.1.x / 5.2.0 / 5.3.0 |
 |---|:-:|:-:|:-:|
 | `REGISTER` | ✓ | ✓ | ✓ |
 | `MAP` | ✓ | ✓ | ✓ |
@@ -76,7 +78,7 @@ Both endpoints are fully sync-compatible; the incompatibility is in how each *in
 
 ## Modeling-relevant statement features
 
-| Feature | 4.14.x | 5.0.x | 5.1.x / 5.2.0 | Modeling relevance |
+| Feature | 4.14.x | 5.0.x | 5.1.x / 5.2.0 / 5.3.0 | Modeling relevance |
 |---|:-:|:-:|:-:|---|
 | `CREATE INDEX` (single/nested path) | ✓ (4.12+) | ✓ | ✓ | Which fields are queryable cheaply — informs embed-vs-split |
 | Composite (multi-column) indexes | ✗ | ✗ | ✓ | Combined-key queries without splitting |
@@ -107,3 +109,16 @@ oversized source document smaller. Local writes retain the hard limit.
 Raw-key encryption at rest is opt-in in Swift/Kotlin and covers documents and
 attachments. It changes local storage protection, not CRDT merge behavior or access
 control. Delegate API setup to the language skill. Source: <https://docs.ditto.live/sdk/latest/release-notes-hub/swift> (5.2.0 common changes).
+
+## SDK 5.3.0 modeling implications
+
+The CRDT types, lenient default, and embed-versus-split guidance are unchanged.
+Numeric `GROUP BY`/`DISTINCT` equality and single-quoted string parsing changed;
+review affected queries in the `write-dql` skill rather than changing the stored model.
+Subscription priority changes sync scheduling, not merge semantics or conflict resolution.
+
+Node.js, Electron main-process, and React Native JavaScript apps can opt into raw-key
+encryption at rest. As in the other SDKs, this protects local storage rather than
+changing CRDT behavior or authorization. React Native can read decrypted attachment
+bytes but cannot copy an encrypted attachment directly to a file; see `js-sdk` and
+`js-react-native` for the API and platform limitations.

@@ -1,6 +1,6 @@
 ---
 title: DQL indexing and query optimization
-description: CREATE INDEX, DROP INDEX, USE IDS/INDEX/DIRECTIVES, planner directives (full key catalog), EXPLAIN, and the #profile directive (5.0+). Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0; version-gated features are tagged inline.
+description: CREATE INDEX, DROP INDEX, USE IDS/INDEX/DIRECTIVES, planner directives (full key catalog), EXPLAIN, and the #profile directive (5.0+). Covers Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0; version-gated features are tagged inline.
 ---
 
 # DQL indexing and query optimization
@@ -16,9 +16,9 @@ Covered in other files: [3. Planner directives](planner-hints.md#3-planner-direc
 
 > All examples in this file query the `movies` / `reviews` schema documented in [`schema.md`](schema.md).
 
-Deep reference for index DDL, the planner-directive surface, and query-plan inspection on **Ditto SDK 4.14.x, 5.0.x, 5.1.x and 5.2.0**. Indexing in DQL is currently a **Small-Peer-only** feature; `CREATE INDEX` against a Big-Peer collection returns an error.
+Deep reference for index DDL, the planner-directive surface, and query-plan inspection on **Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0**. Indexing in DQL is currently a **Small-Peer-only** feature; `CREATE INDEX` against a Big-Peer collection returns an error.
 
-Unless a section carries an "Available in:" note, everything below works identically on 4.14.x, 5.0.x, 5.1.x and 5.2.0.
+Unless a section carries an "Available in:" note, everything below works identically on 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 
 Cross-references:
 
@@ -75,7 +75,7 @@ CREATE INDEX IF NOT EXISTS movies_year_imdb
   ON movies (year ASC, ratings.imdb DESC);
 ```
 
-> **Available in:** all supported versions (4.14.x, 5.0.x, 5.1.x and 5.2.0) — the single-column and nested-path index examples below.
+> **Available in:** all supported versions (4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0) — the single-column and nested-path index examples below.
 
 ```sql
 -- Single ascending key
@@ -110,7 +110,7 @@ CREATE INDEX reviews.by_movie_recent
 
 ### 1.4 Indexing nested paths
 
-Either dot syntax or backticked path syntax works on all three SDK versions. Both forms below are valid and address the same field:
+Either dot syntax or backticked path syntax works on all five SDK versions. Both forms below are valid and address the same field:
 
 ```sql
 CREATE INDEX movies_imdb  ON movies (ratings.imdb DESC);
@@ -180,7 +180,7 @@ CREATE INDEX IF NOT EXISTS movies_year_imdb
   ON movies (year ASC, ratings.imdb DESC);
 ```
 
-> **Available in:** all supported versions (4.14.x, 5.0.x, 5.1.x and 5.2.0) — the remaining queries in this section.
+> **Available in:** all supported versions (4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0) — the remaining queries in this section.
 
 The planner can:
 

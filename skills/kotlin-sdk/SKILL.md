@@ -3,9 +3,9 @@ name: kotlin-sdk
 description: >
   Use ONLY for the Ditto Kotlin SDK (not Swift, Java, JS, C#, C++, Rust, Flutter or Go
   — each has its own skill). Builds and troubleshoots Ditto apps on Android and the
-  JVM. Triggers on .kt/.kts files, build.gradle.kts, com.ditto:ditto-kotlin, live.ditto:ditto, DittoConfig, DittoFactory.create, registerObserver, and errors like "Query result item has already been closed.",
+  JVM. Triggers on .kt/.kts files, build.gradle.kts, com.ditto:ditto-kotlin, live.ditto:ditto, DittoConfig, DittoFactory.create, registerObserver, and errors "Query result item has already been closed.",
   "Unable to find binary 'libdittoall'", "Identifier conflict … FAIL conflict policy".
-  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.x.
+  Ditto SDK 4.14.x, 5.0.x–5.2.x and 5.3.0.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -25,15 +25,16 @@ Do not preload all references or the README (the capability/evidence map).
 
 Writes and reviews Ditto Kotlin code: Gradle setup, initialization, authentication,
 DQL store access, sync, observers and Flows, attachments, presence, transports, object
-lifetimes, threading, errors and testing. Supports **4.14.x (LTS), 5.0.x, 5.1.x and
-5.2.x** on **Android** (both lines) and **plain JVM** (5.x only).
+lifetimes, threading, errors and testing. Supports **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.x
+and 5.3.0 (latest stable)** on **Android** (both lines) and **plain JVM**
+(5.x only).
 
 ## When to use this skill
 
 Use this skill for **Kotlin** Ditto code: API shape, initialization, object
 lifetimes, threading, error types, and build configuration.
 
-Hand off rather than restating; each row names a public URL in case the concept skill
+Hand off rather than restating; each row names a public URL if the concept skill
 is not installed:
 
 | Question | Skill, if installed | Otherwise |
@@ -54,8 +55,11 @@ and `live.ditto:ditto` (4.14.x, Android-only). Published API reference:
 across version lines**, including package coordinates per version and the minimum
 toolchain. v4 and v5 are different APIs, not two versions of one.
 
-**5.2.0 is the latest version this skill knows about**, not a claim about today's latest.
-Existing project pins win; for a new app resolve the latest stable release from Maven
+**5.2.0 is the previous stable knowledge baseline**, not a claim about today's
+latest. **5.3.0** is the latest stable release known to this skill — subscription priorities, nonblocking
+suspend `execute`/`login`, classified login errors and the local attachment
+availability check ([sdk-5.3.md](references/sdk-5.3.md)). Existing project pins win; for
+a new app resolve the latest stable release from Maven
 Central and use it for both artifacts, as in [setup.md](references/setup.md) CAP-01. If
 lookup is unavailable, say so rather than calling 5.2.0 “latest”.
 
@@ -101,8 +105,7 @@ fun main() = runBlocking {
 }
 ```
 
-Complete program, dependencies and run transcripts (5.2.0/5.1.0/5.0.3 JVM and Android,
-4.14.7 Android):
+Complete program, dependencies and run transcripts:
 [`examples/minimal-app.md`](examples/minimal-app.md).
 
 ## Concurrency and threading model
@@ -123,8 +126,7 @@ Complete program, dependencies and run transcripts (5.2.0/5.1.0/5.0.3 JVM and An
 One `Ditto` per process, owned by `Application`/a DI singleton (Android) or a top-level
 holder (JVM); closing it closes every child resource. Retain `DittoSyncSubscription`
 and `registerObserver` handles so you can `close()` them; **never retain
-`DittoQueryResult` or its items** — they die when the handler returns
-(`IllegalStateException: Query result item has already been closed.`). Flows from
+`DittoQueryResult` or its items** — they die when the handler returns. Flows from
 `observe()`/`collect()` need no handle: the collecting scope is the lifetime. Do not
 cache `ditto.sync.subscriptions` or `ditto.store.observers`; they are live views. Handle
 table and per-component cleanup: [lifetimes.md](references/lifetimes.md).
@@ -169,6 +171,7 @@ Pick one row; these are alternatives, not a reading list.
 | Diagnose a symptom | [anti-patterns.md](references/anti-patterns.md), then [errors.md](references/errors.md) |
 | Transports | [transports.md](references/transports.md) |
 | Subscriptions, sync status | [sync.md](references/sync.md) |
+| Adopt 5.3.0 features (priorities, nonblocking execute/login) | [sdk-5.3.md](references/sdk-5.3.md) |
 | DQL, transactions, indexes, evict | [store.md](references/store.md) |
 | Observers, Flows, diffing | [observers.md](references/observers.md) |
 | Attachments | [attachments.md](references/attachments.md) |

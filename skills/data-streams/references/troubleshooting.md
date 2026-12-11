@@ -18,8 +18,10 @@ macOS) unless marked docs. Kotlin raises `DittoException.DataStreamsException`; 
 | `IllegalArgumentException: Arrays in Kotlin cannot be larger than …` from `arguments()` (Kotlin on the JVM, 5.0.3–5.2.0) | Reading arguments when the connector sent none; Swift returns `nil` here | Guard the call; agree on always-present arguments |
 | `DittoAcceptor.topic()` / `DittoStream.topic()` return garbage (Kotlin on the JVM, 5.0.3–5.2.0) | Observed defect; Swift's `topic` is correct | Key streams by your own `(peerKey, topic)`; `peerKeyString()` is correct |
 | A multi-GiB send hangs or reports `Failed` | `maxSendSize` (observed `4294967289` on a reliable stream) is not an invitation | Frame transfers in small chunks; 1 MiB round-trips on both SDKs |
-| Nothing works at all, no errors | NGN not enabled before `Ditto` was created | Set `network_enable_ngn` / `DITTO_NETWORK_ENABLE_NGN` before create; it cannot be changed at runtime |
-| Document sync broke after enabling streams | `replication_over_ngn` differs between peers | Use the same value on every replicating peer; prefer `false` in the preview |
+| Nothing works at all, no errors | Data Streams/NGN not enabled before `Ditto` opened | On 5.2+, set `ngn_data_streams_enabled: true` in `DittoConfig.systemParameters`; the legacy environment variable cannot enable it after opening |
+| Flutter Web operation throws `UnsupportedError` | Only native Flutter platforms support Data Streams; web types exist for source compatibility | Use a native Flutter target or a different communication mechanism on web |
+| Receiving stream closes on a highly compressible large message (5.3+) | A compressed message expanded beyond 16 MiB | Split it into smaller messages or disable compression for that payload, including when the sender is an older peer |
+| Document sync broke after enabling streams | `ngn_sync_enabled` / `replication_over_ngn` differs between peers | Leave it `false` for the streams-only preview; if deliberately enabling NGN sync, use the same value on every replicating peer |
 | Swift: crash on `sync.start()` in a debug build with NGN on | Stack overflow on a cooperative thread | Start sync on a dedicated large-stack thread |
 
 Diagnose in this order: NGN enabled on both peers → sync started → presence shows the peer
