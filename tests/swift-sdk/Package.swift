@@ -4,8 +4,8 @@
 //
 // The Ditto version under test is selected by the DITTO_SWIFT_VERSION environment
 // variable, which is read when SwiftPM evaluates this manifest. Supported values are
-// 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5. The 5.2.0+ legs also cover raw-key
-// encryption, startup parameters and Data Streams; 5.3.0-rc.5 adds subscription
+// 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0. The 5.2.0+ legs also cover raw-key
+// encryption, startup parameters and Data Streams; 5.3.0 adds subscription
 // priorities and nonblocking store/login probes. All resolve from the same SwiftPM URL,
 // so only the reproducible fixture pin changes between runs.
 //

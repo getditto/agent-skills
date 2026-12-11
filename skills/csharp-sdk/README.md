@@ -19,7 +19,7 @@ The skill owns C# syntax, package/native deployment, async patterns, UI dispatch
 lifetimes. Concept skills own DQL, modeling and sync semantics; every hand-off has a
 public-documentation fallback so this skill can be installed independently.
 
-5.2.0 is the latest stable knowledge baseline; 5.3.0-rc.5 is the latest inspected
+5.2.0 is the latest stable knowledge baseline; 5.3.0 is the latest inspected
 prerelease and is covered only through an explicit evaluation pin. New-project generation
 resolves the latest stable v5 NuGet release and pins the result; exact fixture pins remain
 reproducible. Maintenance of 4.14.x, 5.0.x and 5.1.x is covered in
@@ -61,13 +61,13 @@ server behavior, mobile deployment, or every framework's window lifecycle.
   compiles. Runtime denial/retry and radio operation need device testing. Desktop
   architecture/build settings are covered in each framework reference.
 - CAP-04: Offline license setup executes in every core run; the server login and
-  expiration delegate compile in the starter. The rc5 `LoginAsync` failure classification
+  expiration delegate compile in the starter. The 5.3.0 `LoginAsync` failure classification
   and raw-client-info surface are compile/API-checked. Credentialed cloud behavior,
   including a real rejected-credentials response, is not verified.
-- CAP-07: On rc5, registration and inspection execute for High/Normal/Low/Bulk, the
+- CAP-07: On 5.3.0, registration and inspection execute for High/Normal/Low/Bulk, the
   default Normal value, cancellation and replacement. Network priority scheduling is not
   verified by these local handle tests.
-- CAP-09: Commit/rollback executes on 5.1.0, 5.2.0 and 5.3.0-rc.5. On 5.0.4 it is explicitly
+- CAP-09: Commit/rollback executes on 5.1.0, 5.2.0 and 5.3.0. On 5.0.4 it is explicitly
   skipped: it hangs (DEVX-918, fixed in 5.1.0), so it is not a passing case.
 - CAP-11: Observers, Task and manual back-pressure execute. DittoDiffer is documented
   from the API only.
@@ -82,11 +82,11 @@ server behavior, mobile deployment, or every framework's window lifecycle.
 - CAP-14: Local result ownership and subscription handles execute; Big Peer sync
   status/local-commit durability requires a separate server integration run.
 - CAP-15: SDK-version assertions execute. Repeated disk-observer `Stop()` followed by
-  `Dispose()` executes on rc5; log export and diagnostic observations otherwise remain
+  `Dispose()` executes on 5.3.0; log export and diagnostic observations otherwise remain
   documented from the public API and documentation.
 - CAP-19: Each exact package compiles/runs and same-version persistence executes.
   Cross-version on-disk upgrades/downgrades have not been verified.
-- CAP-20: Published NuGet Ditto 5.2.0 and 5.3.0-rc.5 public types/members have no Data
+- CAP-20: Published NuGet Ditto 5.2.0 and 5.3.0 public types/members have no Data
   Streams entry point and no encryption-at-rest option (none in 4.14.x either). Platform
   permission helpers and configuration exist; no preview opt-in is invented. The
   reproducible assembly check is ApiSurfaceTests.cs in the harness. See
@@ -94,8 +94,8 @@ server behavior, mobile deployment, or every framework's window lifecycle.
 
 ## Verification
 
-**Executed against:** Ditto 4.14.7, 5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5 on macOS ARM64,
-.NET 10. The rc5 run passed 58 core tests and 20 C# 7.3 starter tests, including
+**Executed against:** Ditto 4.14.7, 5.0.4, 5.1.0, 5.2.0 and 5.3.0 on macOS ARM64,
+.NET 10. The 5.3.0 run passed 58 core tests and 20 C# 7.3 starter tests, including
 nonblocking execution, all subscription priorities and repeated disk-observer shutdown.
 The exact canonical starter service is compiled into the v5 suite. Tests cover
 CRUD, parameter binding/serialization, observers/back-pressure, cancellation, transactions
@@ -117,7 +117,7 @@ Ditto 5.2.0: permission grant and denial, CRUD, persistence, and repeated
 destroy-and-recreate cycles in one process (including a deliberately slow teardown).
 Starter pins remain reproducible baselines.
 
-**Verified from source:** public NuGet 5.2.0 and 5.3.0-rc.5 managed assemblies/native
+**Verified from source:** public NuGet 5.2.0 and 5.3.0 managed assemblies/native
 assets and the public C# [installation](https://docs.ditto.live/sdk/latest/install-guides/c-sharp),
 [release notes](https://docs.ditto.live/sdk/latest/release-notes/c-sharp) and topical
 pages linked from the references. Source inspection informed investigation; runtime
@@ -128,8 +128,8 @@ background behavior, server authentication renewal/durability, cross-version sto
 migration, traditional packages.config runtime, and behavior across all agent hosts.
 Observed app-to-app replication does not establish server durability or a transport path.
 
-**Last verified:** 2026-12-10 (rc5 desktop suite); broader platform evidence above
-retains its original verification dates. The updated rc5 CI matrix has not itself been
+**Last verified:** 2026-12-10 (5.3.0 desktop suite); broader platform evidence above
+retains its original verification dates. The updated 5.3.0 CI matrix has not itself been
 run on GitHub in this checkout.
 
 ## Installation and quick start

@@ -9,7 +9,7 @@
 ## CAP-03 Connecting
 
 Source: [installation](https://docs.ditto.live/sdk/latest/install-guides/c-sharp)
-and the published Ditto 5.2.0 and 5.3.0-rc.5 assemblies' DittoConfig/Ditto members.
+and the published Ditto 5.2.0 and 5.3.0 assemblies' DittoConfig/Ditto members.
 
 For the usual Portal/server connection, construct `new DittoConfig(databaseId,
 new DittoConfigConnect.Server(new Uri(portalSdkUrl)), persistenceDirectory)`. The URL is
@@ -94,7 +94,7 @@ catch (DittoAuthenticationException error)
 ```
 <!-- /snippet -->
 
-This classification block is compile/API-checked on rc5. Credentialed webhook responses,
+This classification block is compile/API-checked on 5.3.0. Credentialed webhook responses,
 including the `CredentialsRejected` path, were not executed by the offline suite.
 
 The starter's `TaskStore.StartAsync` takes the same idea as an optional `fetchToken`

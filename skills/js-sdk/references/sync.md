@@ -53,7 +53,7 @@ application-level receipt can acknowledge a business workflow if required.
 
 For propagation semantics use `sync-subscriptions`, or
 <https://docs.ditto.live/sdk/latest/sync/syncing-data>. For priority details see the
-[5.3 RC guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority).
+[5.3 GA guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority).
 
-Sources: `@dittolive/ditto@5.3.0-rc.5` `types/ditto.d.ts`; the RC fixture executes priority
+Sources: `@dittolive/ditto@5.3.0` `types/ditto.d.ts`; the 5.3.0 fixture executes priority
 registration, default inspection, invalid values, cancellation and explicit closure.

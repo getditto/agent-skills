@@ -11,7 +11,7 @@
   - [Size](#size)
 
 For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). On
-5.3.0-rc.5, malformed attachment tokens produce `attachmentTokenInvalid` instead of
+5.3.0, malformed attachment tokens produce `attachmentTokenInvalid` instead of
 crashing — [sdk-5.3.md](sdk-5.3.md).
 
 
@@ -87,7 +87,7 @@ The token carries `id`, `len` and `metadata` keys.
 
 **Only pass `fetchAttachment` a token read from a document's attachment field.** On
 5.2.0 and earlier, an invalid token dictionary can crash rather than throw. On
-5.3.0-rc.5 it reports `DittoError.storeError(.attachmentTokenInvalid(message:))`
+5.3.0 it reports `DittoError.storeError(.attachmentTokenInvalid(message:))`
 instead. Never construct a token by hand, persist and replay one, or pass user-supplied
 JSON to `fetchAttachment`.
 

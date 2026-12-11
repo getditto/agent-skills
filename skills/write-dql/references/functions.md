@@ -23,7 +23,7 @@ Covered in other files: [4. String](string-functions.md#4-string), [7. Date / ti
 
 Authoritative catalog of every predefined function in DQL on **Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0**. Function names are **case-insensitive**. Examples use the `movies` and `reviews` collections from the [`movies-cookbook.md`](../examples/movies-cookbook.md).
 
-Every function in this catalog exists on **all five** covered SDK versions — 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. The function harness checks a representative semantic case for each of the **73 names** in §11 on 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5, including aggregates; it does not exhaust every overload or input edge case. Functions that are **not** in this catalog because they require 5.1+: `round()`, `array_sort()`, `serialize_json()`, `object_size()`. See [`compatibility-expressions.md`](compatibility-expressions.md#46-scalar-and-aggregate-functions) §4.6. For operator syntax (`+`, `||`, `LIKE`, `IS NULL`, etc.) see [`operators.md`](operators.md).
+Every function in this catalog exists on **all five** covered SDK versions — 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0. The function harness checks a representative semantic case for each of the **73 names** in §11 on 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0, including aggregates; it does not exhaust every overload or input edge case. Functions that are **not** in this catalog because they require 5.1+: `round()`, `array_sort()`, `serialize_json()`, `object_size()`. See [`compatibility-expressions.md`](compatibility-expressions.md#46-scalar-and-aggregate-functions) §4.6. For operator syntax (`+`, `||`, `LIKE`, `IS NULL`, etc.) see [`operators.md`](operators.md).
 
 Notation:
 
@@ -233,7 +233,7 @@ There is no `object_size` in v5.0.x.
 | `request_info()`    | `{ app_id: string, request_id: string, start_time: string }`       |
 
 `start_time` is an ISO 8601 timestamp with a timezone offset, not epoch milliseconds
-(executed on 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5).
+(executed on 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0).
 
 ```sql
 SELECT request_info() AS req;

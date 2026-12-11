@@ -4,7 +4,7 @@
 //   gradle run -PdittoVersion=5.2.0      (default when -PdittoVersion is omitted)
 //   gradle run -PdittoVersion=5.1.0
 //   gradle run -PdittoVersion=5.0.3
-//   gradle test -PdittoVersion=5.3.0-rc.5  (explicit RC validation pin)
+//   gradle test -PdittoVersion=5.3.0  (explicit 5.3.0 validation pin)
 //
 // 4.14.x is NOT runnable here: `live.ditto:ditto` is an Android-only AAR with no
 // JVM artifact, so it cannot resolve on this target. The v4 leg lives in
@@ -89,7 +89,7 @@ val offlineLicense: String = System.getenv("DITTO_OFFLINE_LICENSE")
 val databaseId: String? = System.getenv("DITTO_DATABASE_ID") ?: dotEnv["DITTO_DATABASE_ID"]
 
 // Version-specific sources keep older fixture pins compiling. Compare the numeric
-// release prefix so 5.3.0-rc.5 also retains all 5.2 regression tests.
+// release prefix so 5.3.0 also retains all 5.2 regression tests.
 val releaseComponents = dittoVersion.substringBefore("-").split(".").map { it.toInt() }
 val isAtLeast52 = releaseComponents[0] > 5 ||
     (releaseComponents[0] == 5 && releaseComponents[1] >= 2)

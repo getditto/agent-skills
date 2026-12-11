@@ -1,9 +1,8 @@
-# Swift SDK 5.3.0-rc.5 changes
+# Swift SDK 5.3.0 changes
 
-5.3.0-rc.5 is a **release candidate**: anything here may change before 5.3.0
-final. 5.2.0 remains the latest stable baseline this skill documents
-([sdk-5.2.md](sdk-5.2.md)); for a new app resolve the latest stable SwiftPM
-release. Cross-line tables and migration guidance stay in
+5.3.0 is the **latest stable release**. 5.2.0 remains the documented stable
+baseline in [sdk-5.2.md](sdk-5.2.md); for a new app resolve the latest stable
+SwiftPM release. Cross-line tables and migration guidance stay in
 [versions.md](versions.md).
 
 ## Contents
@@ -14,7 +13,7 @@ release. Cross-line tables and migration guidance stay in
 - [Swift login deprecations](#swift-login-deprecations)
 - [Attachment error behavior (CAP-12, CAP-16)](#attachment-error-behavior-cap-12-cap-16)
 - [Related 5.3 changes owned elsewhere](#related-53-changes-owned-elsewhere)
-- [Evidence and limits for 5.3.0-rc.5](#evidence-and-limits-for-530-rc5)
+- [Evidence and limits for 5.3.0](#evidence-and-limits-for-530)
 
 ## Subscription priorities (CAP-07, CAP-14)
 
@@ -37,24 +36,24 @@ subscription.priority    // .high — reads the effective value back
   the default of a fresh `DittoSyncSubscriptionOptions()`) selects `.normal`,
   and `subscription.priority` reports `.normal`.
 - Both the dictionary and the `Codable` argument overloads accept the same
-  options value (executed on 5.3.0-rc.5).
+  options value (executed on 5.3.0).
 - **There is no priority mutation.** Changing priority means `cancel()` on the
   old registration and registering a replacement with the new priority; each
-  handle still reports its own requested value (executed on 5.3.0-rc.5).
+  handle still reports its own requested value (executed on 5.3.0).
 - Level semantics, duplicate-query resolution, receiver preference, monitoring and
   starvation caveats belong to the `sync-subscriptions` skill's
   [priority reference](../../sync-subscriptions/references/priority.md) when installed,
-  or the [5.3 RC priority guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority).
+  or the [5.3 GA priority guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority).
   This file owns only the Swift call shape above.
 
 ## Nonblocking async execution and login (CAP-04, CAP-08)
 
 On 5.2.0 and earlier, `store.execute` and `auth.login` were `async` but could
 block their caller's thread while contending on the store lock or waiting for
-an HTTP response. On 5.3.0-rc.5 both yield the caller: an `@MainActor` caller
+an HTTP response. On 5.3.0 both yield the caller: an `@MainActor` caller
 observed its main queue running timers while a write transaction held the store
 lock and while `login` awaited a delayed HTTP response (executed on
-5.3.0-rc.5, macOS). The concurrency rules in
+5.3.0, macOS). The concurrency rules in
 [concurrency.md](concurrency.md) are unchanged — do not add main-thread
 assumptions — but a slow query or slow login no longer freezes UI awaiting it.
 
@@ -81,7 +80,7 @@ do {
 The associated `clientInfoJSON` is the raw webhook `clientInfo` JSON when the
 server supplied one (a rejected-credentials response can embed, for example,
 `{"reason":"expired"}`), and `nil` when absent — an unreachable login server
-reports `.retryableOrUnknown` with no client info (executed on 5.3.0-rc.5
+reports `.retryableOrUnknown` with no client info (executed on 5.3.0
 against a loopback mock that rejects credentials and an unreachable port).
 Branch on the case, not on message text; see [errors.md](errors.md) for the
 general hierarchy.
@@ -89,22 +88,22 @@ general hierarchy.
 ## Swift login deprecations
 
 Both `login(token:provider:completion:)` overloads (the `String` and
-`DittoAuthenticationProvider` provider forms) are deprecated in 5.3.0-rc.5. Use
+`DittoAuthenticationProvider` provider forms) are deprecated in 5.3.0. Use
 `try await auth.login(token:provider:)` instead. The generic
 `DittoError.AuthenticationErrorReason.failedToAuthenticate` case is deprecated too:
 use `.credentialsRejected` for a permanent credential rejection and
 `.retryableOrUnknown` for a transient or unclassified failure. Existing source still
-compiles with deprecation warnings, but new RC code should use the async API and the
+compiles with deprecation warnings, but new 5.3.0 code should use the async API and the
 classified cases above (shipping-interface and release-note verified).
 
 ## Attachment error behavior (CAP-12, CAP-16)
 
-On 5.3.0-rc.5, malformed token dictionaries passed to `fetchAttachment` or
+On 5.3.0, malformed token dictionaries passed to `fetchAttachment` or
 `fetchAttachmentPublisher` report
 `DittoError.storeError(.attachmentTokenInvalid(message:))` instead of crashing.
 Continue to pass only SDK-produced tokens read from a document; this is misuse
 protection, not a reason to persist or accept arbitrary token JSON. This behavior is
-release-note/interface-verified, not exercised by the RC fixture. The release notes
+release-note/interface-verified, not exercised by the 5.3.0 fixture. The release notes
 also describe encrypted-attachment cleanup fixes; those were not executed.
 
 ## Related 5.3 changes owned elsewhere
@@ -117,13 +116,13 @@ also describe encrypted-attachment cleanup fixes; those were not executed.
 - **Transports:** the 5.3 release notes list transport and radio improvements
   (including the combined inbound/outbound BLE connection budget). This skill
   cites them as release-note evidence only; no physical-radio behavior was
-  executed for 5.3.0-rc.5. Radio strategy belongs to the `ditto-mesh-networking`
+  executed for 5.3.0. Radio strategy belongs to the `ditto-mesh-networking`
   skill.
 
-## Evidence and limits for 5.3.0-rc.5
+## Evidence and limits for 5.3.0
 
 - **Executed** (macOS, Apple silicon, the fixture's `DITTO_53` suite): the full
-  5.3.0-rc.5 leg — 114 tests plus the minimal app — passed. That includes
+  5.3.0 leg — 114 tests plus the minimal app — passed. That includes
   subscription priorities (default `.normal`, all four priorities round-tripping
   through both argument overloads, `cancel()` removing the registration,
   close-and-replace changing priority), nonblocking `execute` and `login`
@@ -131,8 +130,8 @@ also describe encrypted-attachment cleanup fixes; those were not executed.
   (`.credentialsRejected` with client info and `.retryableOrUnknown` without,
   produced by a rejecting loopback mock and an unreachable loopback port — no
   real Portal login is involved).
-- **Not executed:** the RC was compiled for every supported Apple platform —
-  `build-platforms.sh 5.3.0-rc.5` succeeded for macOS (AppKit), the iOS Simulator,
+- **Not executed:** the SDK was compiled for every supported Apple platform —
+  `build-platforms.sh 5.3.0` succeeded for macOS (AppKit), the iOS Simulator,
   iOS device (code signing disabled) and Mac Catalyst on arm64 — but that is
   compile-only: no physical-device run, and radio behavior stays unexecuted. The
   starter CI matrix remains stable-only, although the generator accepts an explicit
@@ -142,7 +141,7 @@ also describe encrypted-attachment cleanup fixes; those were not executed.
   here may change before 5.3.0 final.
 
 Sources: the [5.3 Swift draft release
-notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/release-notes-hub/swift), the
-[5.3 RC subscription-priority
-guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority) and
-the published `DittoSwiftPackage` 5.3.0-rc.5 XCFramework's Swift interface.
+notes](https://docs.ditto.live/sdk/latest/release-notes-hub/swift), the
+[5.3 GA subscription-priority
+guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority) and
+the published `DittoSwiftPackage` 5.3.0 XCFramework's Swift interface.

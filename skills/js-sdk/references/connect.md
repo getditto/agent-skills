@@ -47,5 +47,5 @@ Sources: <https://docs.ditto.live/sdk/latest/migration-guides/node-js-v4>,
 
 ## Sources
 
-Published `@dittolive/ditto@5.2.0` and `5.3.0-rc.5`, `types/ditto.d.ts` (public API
+Published `@dittolive/ditto@5.2.0` and `5.3.0`, `types/ditto.d.ts` (public API
 distributions). Examples use the same packages in the executable fixture.

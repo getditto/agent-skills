@@ -24,7 +24,7 @@ assert.ok(license, 'Set DITTO_OFFLINE_LICENSE in .env or the environment');
 const databaseID = process.env.DITTO_DATABASE_ID ?? '00000000-0000-4000-8000-000000000001';
 await init();
 Logger.enabled = false;
-assert.equal(Ditto.VERSION, '5.3.0-rc.5', 'The RC suite must run against the exact requested package');
+assert.equal(Ditto.VERSION, '5.3.0', 'The GA suite must run against the exact requested package');
 
 function hasCode(code: string) {
   return (error: unknown) => error instanceof DittoError && error.code === code;

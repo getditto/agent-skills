@@ -34,7 +34,7 @@ for Swift**: say so when you recommend it.
   attribute: it is the SDK's way of shipping a preview, not a stable public API.
 - Resolve the latest stable SwiftPM release for a new app and verify its preview
   interface before using these symbols. 5.2.0 is the latest stable release known to this
-  skill; 5.3.0-rc.5 is a release candidate. Fixed fixture pins reproduce that evidence.
+  skill; 5.3.0 is the latest stable release. Fixed fixture pins reproduce that evidence.
   See [setup.md](setup.md).
 - Swift names: lowercase enum cases (`.reliable`, `.sent`, `.closedByRemote`), accessors are
   **throwing properties** (`try stream.maxSendSize`, `try candidate.peerKey`,

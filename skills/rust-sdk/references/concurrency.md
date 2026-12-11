@@ -13,7 +13,7 @@
 
 Detail behind `SKILL.md` § *Concurrency and threading model*. Patterns that apply these
 facts: [tokio.md](tokio.md). "Executed" means asserted by the skill's test suite on
-5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5; source-only claims cite the corresponding published
+5.0.4, 5.1.0, 5.2.0 and 5.3.0; source-only claims cite the corresponding published
 crate. Changed 5.3 behavior is called out explicitly rather than applied to older lines.
 
 ## Where each callback runs
@@ -43,7 +43,7 @@ different threads.
 | `Ditto::open(config).await` | truly async | waits on a completion callback |
 | `Ditto::open_sync(config)` | blocking | blocks the caller for the whole open; no internal `block_on`, so no nested-runtime panic |
 | `store().execute(q).await` before 5.3.0 | `async`, blocks inside | runs the query synchronously in the first `poll` (executed: `Ready` on first poll) |
-| `store().execute(q).await` on 5.3.0+ | truly async after submission | submits on first poll; a write waiting for an open transaction returns `Pending` without blocking a current-thread runtime (executed on rc5) |
+| `store().execute(q).await` on 5.3.0+ | truly async after submission | submits on first poll; a write waiting for an open transaction returns `Pending` without blocking a current-thread runtime (executed on 5.3.0) |
 | `store().new_attachment*(..).await` | `async`, blocks inside | copies/hashes synchronously |
 | `store().transaction(..).await`, `txn.execute(..).await` | truly async | begin/execute/complete via completion callbacks |
 | `register_observer`, `register_subscription`, `sync().start()`, `cancel()` | sync, quick | FFI call |
@@ -83,7 +83,7 @@ where a panic aborts. Executed outcomes:
 - A `transaction` future dropped by `timeout` while its closure awaits → the next
   `transaction` never starts (the child test is killed by its watchdog after 8 s).
 - Before 5.3.0, `execute` is unaffected: it has already completed when first polled.
-- On rc5, dropping a polled, pending `execute` future abandons its result but does not
+- On 5.3.0, dropping a polled, pending `execute` future abandons its result but does not
   cancel native execution; an executed write still commits. Dropping an unpolled future
   submits nothing. Do not describe this as cancellation of the write.
 
@@ -102,7 +102,7 @@ use `transaction_with_options` with `is_read_only = true` for read-only work.
 ## The auth expiration handler
 
 `set_expiration_handler` takes a `DittoAuthExpirationHandler`: a type implementing it, or
-a stateless `async` closure. On 5.1.0, 5.2.0 and 5.3.0-rc.5 Ditto calls it on its own
+a stateless `async` closure. On 5.1.0, 5.2.0 and 5.3.0 Ditto calls it on its own
 thread (executed: `tokio-rt-worker`, not your runtime's `tokio-runtime-worker`). The SDK looks for a Tokio
 runtime with `Handle::try_current()`, finds none there, builds a temporary current-thread
 runtime and `block_on`s the handler (`src/ditto/init/mod.rs`, `dispatch_auth_handler`).

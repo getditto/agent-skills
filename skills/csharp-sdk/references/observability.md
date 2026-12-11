@@ -4,7 +4,7 @@
 
 Source: [logging](https://docs.ditto.live/sdk/latest/deployment/logging),
 [system information](https://docs.ditto.live/sdk/latest/deployment/getting-system-information)
-and published Ditto 5.2.0 and 5.3.0-rc.5 APIs.
+and published Ditto 5.2.0 and 5.3.0 APIs.
 
 Use Ditto.Version to identify the loaded SDK; do not trust only a requested NuGet
 version. Record TFM, OS/process architecture and runtime identifier when diagnosing
@@ -34,7 +34,7 @@ write durability. A support bundle should identify the exact SDK and reproductio
 without including authentication tokens.
 
 On 5.3.0+, a disk-usage observer can be stopped explicitly; repeated `Stop()` calls and
-a following `Dispose()` are safe (executed on rc5). On 5.0.4–5.2.0, use `Dispose()` only:
+a following `Dispose()` are safe (executed on 5.3.0). On 5.0.4–5.2.0, use `Dispose()` only:
 an explicit `Stop()` can lead to a null native handle during disposal. See
 [lifetimes](lifetimes.md).
 
@@ -44,7 +44,7 @@ an explicit `Stop()` can lead to a null native handle during disposal. See
 var observer = ditto.DiskUsage.Observe(usage =>
     Console.WriteLine($"store size: {usage.SizeInBytes} bytes"));
 observer.Stop();
-observer.Stop(); // safe on 5.3.0-rc.5, including the Dispose that follows
+observer.Stop(); // safe on 5.3.0, including the Dispose that follows
 observer.Dispose();
 ```
 <!-- /snippet -->

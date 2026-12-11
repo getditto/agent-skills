@@ -1,4 +1,4 @@
-// Data Streams on Flutter Web: 5.3.0-rc.5 only (the types do not exist on
+// Data Streams on Flutter Web: 5.3.0 only (the types do not exist on
 // older lines, so this group is never imported by web_all_test.dart). The
 // types are exported for source compatibility; every operation throws
 // UnsupportedError because the JavaScript SDK does not implement them.

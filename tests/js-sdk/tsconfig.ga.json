@@ -3,7 +3,7 @@
   "compilerOptions": { "lib": ["ES2022", "DOM", "ESNext.Disposable"] },
   "include": [
     ".generated/**/*.ts", ".generated/**/*.tsx", "test/**/*.ts",
-    "browser/**/*.ts", "browser/**/*.tsx", "rc5/**/*.ts", "*.ts"
+    "browser/**/*.ts", "browser/**/*.tsx", "ga/**/*.ts", "*.ts"
   ],
   "exclude": []
 }

@@ -37,7 +37,7 @@ verification and remaining device checks are in the harness report, `tests/js-sd
 - **CAP-13**: Presence graph and request handler are exposed; physical connection policy requires two-peer device testing. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
 - **CAP-14**: Partial: local commit IDs and active state exist, but there is no per-query sync-status/remote acknowledgement API in this JS surface. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
 - **CAP-15**: Logger callback is available on Node/web and explicitly rejected on RN; native logs are the workaround. Source: published `@dittolive/ditto@5.2.0`, `types/ditto.d.ts`; [API](https://software.ditto.live/js/Ditto/5.2.0/api-reference/).
-- **CAP-20**: Partial: 5.3.0-rc.5 exposes Data Streams public preview for native React Native only, plus encryption for Node/Electron/RN. Node and browser Data Streams are unsupported; browser remains memory-only. Source: published `@dittolive/ditto@5.3.0-rc.5`, `types/ditto.d.ts`; RC Node and Chromium checks execute the boundaries, while native stream delivery requires devices.
+- **CAP-20**: Partial: 5.3.0 exposes Data Streams public preview for native React Native only, plus encryption for Node/Electron/RN. Node and browser Data Streams are unsupported; browser remains memory-only. Source: published `@dittolive/ditto@5.3.0`, `types/ditto.d.ts`; 5.3.0 Node and Chromium checks execute the boundaries, while native stream delivery requires devices.
 
 ## Verification
 

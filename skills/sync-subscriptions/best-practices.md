@@ -4,7 +4,7 @@ Operational guidance for designing and running subscriptions in production.
 Condensed from the Ditto docs'
 [Sync Handling](https://docs.ditto.live/best-practices/sync-handling) and
 validated against SDK behavior (4.14.x / 5.0.x / 5.1.x); 5.3 priority semantics come from
-the [5.3 RC subscription-priority guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority).
+the [5.3 GA subscription-priority guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority).
 
 ## Scope subscriptions narrowly
 

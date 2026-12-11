@@ -1,7 +1,7 @@
 # Reliability and delivery
 
 Sources: <https://docs.ditto.live/sdk/latest/sync/data-streams>; the Kotlin 5.2.0,
-Swift 5.2.0, Flutter 5.3.0-rc.5 and React Native 5.3.0-rc.5 declarations; **executed** items come
+Swift 5.2.0, Flutter 5.3.0 and React Native 5.3.0 declarations; **executed** items come
 from the two-peer fixtures.
 
 ## Choosing a reliability mode

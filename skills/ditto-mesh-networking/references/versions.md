@@ -93,4 +93,4 @@ Source: <https://docs.ditto.live/sdk/latest/release-notes-hub/swift> (5.2.0 comm
   still discover older peers, but older peers cannot discover the renamed upgraded peers.
   Do not enable it during a mixed-version rollout without accounting for that asymmetry.
 
-Source: [5.3.0 draft release notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/release-notes).
+Source: [5.3.0 release notes](https://docs.ditto.live/release-notes).

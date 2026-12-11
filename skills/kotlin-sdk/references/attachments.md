@@ -1,6 +1,6 @@
 # Attachments — Ditto Kotlin SDK
 
-For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). 5.3.0-rc.5
+For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). 5.3.0
 adds `store.isAttachmentAvailableLocally(token)`, a local check that starts no fetch —
 [sdk-5.3.md](sdk-5.3.md).
 
@@ -12,7 +12,7 @@ adds `store.isAttachmentAvailableLocally(token)`, a local check that starts no f
   - [Storing it in a document](#storing-it-in-a-document)
   - [Fetching](#fetching)
   - [Reading the bytes — functions, not properties](#reading-the-bytes--functions-not-properties)
-  - [Local availability — 5.3.0-rc.5](#local-availability--530-rc5)
+  - [Local availability — 5.3.0](#local-availability--530)
   - [Fetcher tracking](#fetcher-tracking)
   - [Updating](#updating)
   - [Deleting](#deleting)
@@ -170,7 +170,7 @@ anything large, stream it: `attachment.getInputStream().use { it.copyTo(output) 
 `attachment.copyToPath(destinationPath)` to let the SDK copy the file for you. Do
 the copy on `Dispatchers.IO`.
 
-### Local availability — 5.3.0-rc.5
+### Local availability — 5.3.0
 
 ```kotlin
 val available = ditto.store.isAttachmentAvailableLocally(token)
@@ -179,7 +179,7 @@ val available = ditto.store.isAttachmentAvailableLocally(token)
 This suspend call reports `true` only when the attachment's complete bytes are in local
 storage. It does **not** start a download, report whether a peer has the attachment, or
 report progress. A `false` result means the bytes are not fully local; call
-`fetchAttachment` if needed and retain/observe that fetch as usual. The RC fixture
+`fetchAttachment` if needed and retain/observe that fetch as usual. The 5.3.0 fixture
 executes the complete-local `true` case and verifies that `attachmentFetchers` stays
 empty ([sdk-5.3.md](sdk-5.3.md)).
 

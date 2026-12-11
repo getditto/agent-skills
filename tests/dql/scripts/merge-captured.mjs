@@ -35,7 +35,7 @@ const cap52 = readJsonIfExists(
   path.resolve(here, "..", "results", "captured-5.2.0.json"),
 );
 const cap53 = readJsonIfExists(
-  path.resolve(here, "..", "results", "captured-5.3.0-rc.5.json"),
+  path.resolve(here, "..", "results", "captured-5.3.0.json"),
 );
 
 function readJsonIfExists(p) {

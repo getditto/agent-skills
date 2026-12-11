@@ -10,7 +10,7 @@ function thrown(operation: () => unknown): unknown {
   throw new Error('Expected operation to throw');
 }
 
-/** Executed in Chromium against the real RC WASM distribution. */
+/** Executed in Chromium against the real GA WASM distribution. */
 export async function verifyBrowserBoundaries(databaseID: string, license: string) {
   await init({ webAssemblyModule: '/.generated/ditto.wasm' });
   const bytes = new Uint8Array(32);
@@ -21,7 +21,7 @@ export async function verifyBrowserBoundaries(databaseID: string, license: strin
   const ditto = await Ditto.open(new DittoConfig({
     databaseID,
     connect: { mode: 'smallPeersOnly' },
-    persistenceDirectory: 'rc5-browser-memory-only',
+    persistenceDirectory: 'ga-browser-memory-only',
   }));
   try {
     ditto.setOfflineOnlyLicenseToken(license);
@@ -43,7 +43,7 @@ export async function verifyBrowserBoundaries(databaseID: string, license: strin
 async function assertUnsupportedDelete(databaseID: string) {
   let error: unknown;
   try {
-    await Ditto.deleteStore(databaseID, 'rc5-browser-memory-only');
+    await Ditto.deleteStore(databaseID, 'ga-browser-memory-only');
   } catch (caught) { error = caught; }
   if ((error as { code?: unknown } | undefined)?.code !== 'unsupported') throw error;
 }

@@ -9,7 +9,7 @@ tags elsewhere in this skill agree with this file.
   - [Toolchain floors](#toolchain-floors)
   - [Ditto.init per line](#dittoinit-per-line)
 - [Capability availability matrix](#capability-availability-matrix)
-  - [New in 5.3.0-rc.5](#new-in-530-rc5)
+  - [New in 5.3.0](#new-in-530)
   - [Behaviour that changed between lines](#behaviour-that-changed-between-lines)
 - [CAP-19 v4 to v5 migration](#cap-19-v4-to-v5-migration)
   - [Package and namespace](#package-and-namespace)
@@ -27,7 +27,7 @@ tags elsewhere in this skill agree with this file.
 
 | Ditto SDK | Package version | Verified on | Status |
 |---|---|---|---|
-| 5.3.0-rc.5 | `ditto_live: 5.3.0-rc.5` | 5.3.0-rc.5: macOS (subscription priorities, Data Streams API and a two-peer stream), Chrome (Data Streams `UnsupportedError`); Linux in CI | Release candidate; the 5.3 features below are preview or may change before 5.3.0 final |
+| 5.3.0 | `ditto_live: 5.3.0` | 5.3.0: macOS (subscription priorities, Data Streams API and a two-peer stream), Chrome (Data Streams `UnsupportedError`); Linux in CI | Stable release; the 5.3 features below were verified against the published 5.3.0 |
 | 5.2.0 | `ditto_live: 5.2.0` | 5.2.0: macOS, Chrome, Linux, Windows, Android emulator, iOS Simulator | Latest stable baseline; resolve the latest stable for new apps (`flutter pub add ditto_live`) |
 | 5.1.x | `ditto_live: 5.1.0` | 5.1.0: macOS, Linux, Windows, Chrome | Earlier 5.x line |
 | 5.0.x | `ditto_live: 5.0.4` | 5.0.4: macOS, Linux, Windows, Chrome (debug) | Earlier 5.x line; 5.0.4 has no `sdk-release-5.0.4` tag, so source citations use the pub.dev archive |
@@ -43,7 +43,7 @@ All runs used Flutter 3.50.0 (Dart 3.14.0); debug builds unless the file says ot
 | 5.0.4 | `flutter: ">=3.19.0"`, `sdk: '>=3.3.0 <4.0.0'` | no tag | 3.19.0 |
 | 5.1.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | `flutter: '>=3.24.5'` | 3.24.4 |
 | 5.2.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | `flutter: '>=3.24.5'` | 3.24.4 |
-| 5.3.0-rc.5 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | no tag (pub.dev package) | 3.24.4 |
+| 5.3.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | no tag (pub.dev package) | 3.24.4 |
 
 The install guide asks for Flutter 3.24.5 or later
 (<https://docs.ditto.live/sdk/latest/install-guides/flutter>). Use 3.24.5+ for 5.x; only
@@ -55,7 +55,7 @@ The install guide asks for Flutter 3.24.5 or later
 |---|---|---|
 | 4.14.x | Required ("you *must* call") | dartdoc, `flutter/ditto_live/lib/src/ditto.dart` @ `sdk-release-4.14.7` |
 | 5.0.x | Required: `open` throws ``DittoError(Ditto not initialized. …)`` without it | source, `lib/src/ditto.dart:134,289`, ditto_live 5.0.4 |
-| 5.1.0, 5.2.0, 5.3.0-rc.5 | Optional: `open` calls it. Still required before `Ditto.openSync`, `Ditto.defaultRootDirectory` and any `DittoLogger` member | source, `ditto.dart` @ `sdk-release-5.2.0` and in the 5.3.0-rc.5 package (`defaultRootDirectory`: `ditto.dart:65-68` @ `sdk-release-5.1.0` and `sdk-release-5.2.0`, `lib/src/ditto.dart:63-66` in 5.0.4); the logger case executed on all three 5.x lines |
+| 5.1.0, 5.2.0, 5.3.0 | Optional: `open` calls it. Still required before `Ditto.openSync`, `Ditto.defaultRootDirectory` and any `DittoLogger` member | source, `ditto.dart` @ `sdk-release-5.2.0` and in the 5.3.0 package (`defaultRootDirectory`: `ditto.dart:65-68` @ `sdk-release-5.1.0` and `sdk-release-5.2.0`, `lib/src/ditto.dart:63-66` in 5.0.4); the logger case executed on all three 5.x lines |
 
 `init` is memoized, so cross-line code calls it unconditionally.
 
@@ -72,16 +72,16 @@ The install guide asks for Flutter 3.24.5 or later
 | `DittoEncryptionException`, `DittoEncryptionErrorReason` | no | no | 5.2.0 only | Compile error on 5.1.0 |
 | `logout({cleanup})` | `logout()` | `logout()` | 5.2.0 only | 5.1.0: no `cleanup` parameter ([connect.md](connect.md#cap-04-authentication-and-identity)) |
 | `Ditto.openSync`, `Ditto.defaultRootDirectory`, `absolutePersistenceDirectory` | no | yes | yes | Compile error on 4.14.x |
-| `SyncSubscriptionOptions`, `SyncSubscriptionPriority`, `SyncSubscription.priority` | no | no | 5.3.0-rc.5 only | Compile error on 5.2.0 (no `options` parameter, no `priority`) |
-| `ditto.dataStreams` (preview Data Streams) | no | no | 5.3.0-rc.5 only, native only; web exports the types but `bindTopic`/`connect` throw `UnsupportedError` | Compile error on 5.2.0 |
-| `DittoAuthenticationLoginException`, `DittoAuthenticationLoginFailureCode` | no | no | 5.3.0-rc.5 only | Compile error on 5.2.0 |
+| `SyncSubscriptionOptions`, `SyncSubscriptionPriority`, `SyncSubscription.priority` | no | no | 5.3.0 only | Compile error on 5.2.0 (no `options` parameter, no `priority`) |
+| `ditto.dataStreams` (preview Data Streams) | no | no | 5.3.0 only, native only; web exports the types but `bindTopic`/`connect` throw `UnsupportedError` | Compile error on 5.2.0 |
+| `DittoAuthenticationLoginException`, `DittoAuthenticationLoginFailureCode` | no | no | 5.3.0 only | Compile error on 5.2.0 |
 | `QueryResult.commitID`, `Differ`, `DittoLogger.exportLogs` | yes | yes | yes | — |
 
 From grepping `lib/` at each tag (4.14.7, 5.1.0, 5.2.0) and in ditto_live 5.0.4. The
 compile error text is the analyzer's (Flutter 3.50.0 against 5.0.4: `undefined_method`); the probe directories
 `v51`, `v52` and `v53` exist because these do not compile on older lines.
 
-### New in 5.3.0-rc.5
+### New in 5.3.0
 
 See [sdk-5.3.md](sdk-5.3.md) for subscription priority, native Data Streams,
 asynchronous execution and shutdown, classified login failures, callback delivery,
@@ -90,7 +90,7 @@ may change before 5.3.0 final.
 
 ### Behaviour that changed between lines
 
-The cross-line behavior table, including the 5.3.0-rc.5 column and evidence level,
+The cross-line behavior table, including the 5.3.0 column and evidence level,
 is in [sdk-5.3.md](sdk-5.3.md#behaviour-that-changed-between-lines).
 
 ## CAP-19 v4 to v5 migration

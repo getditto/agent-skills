@@ -5,5 +5,5 @@
     "skipLibCheck": true, "noEmit": true, "types": ["node"]
   },
   "include": [".generated/**/*.ts", ".generated/**/*.tsx", "test/**/*.ts", "browser/**/*.ts", "browser/**/*.tsx", "*.ts"],
-  "exclude": [".generated/5.3", "rc5", "browser/rc5.tsx"]
+  "exclude": [".generated/5.3", "ga", "browser/ga.tsx"]
 }

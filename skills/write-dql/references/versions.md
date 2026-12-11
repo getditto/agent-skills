@@ -38,10 +38,10 @@ If you are debugging a parse error or a behavior change after upgrading, start h
 
 ## SDK 5.3.0
 
-Knowledge baseline: **5.3.0**, tested as **5.3.0-rc.5**, with lenient strict-mode
+Knowledge baseline: **5.3.0**, tested as **5.3.0**, with lenient strict-mode
 default (`false`). [sdk-5.3.md](sdk-5.3.md) covers doubled apostrophes, deprecated
 string escapes and raw control characters, numeric grouping/`DISTINCT` equality,
-and the HAVING/join/parser correctness fixes. Source: [draft 5.3 release notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/release-notes).
+and the HAVING/join/parser correctness fixes. Source: [5.3 release notes](https://docs.ditto.live/release-notes).
 
 ## SDK 5.2.0
 

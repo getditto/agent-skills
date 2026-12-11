@@ -12,7 +12,7 @@
     "report": "node scripts/report.mjs",
     "test:v51": "DITTO_SDK_VERSION=5.1.0 node runner/run.mjs && DITTO_SDK_VERSION=5.1.0 node runner/functions.mjs",
     "test:v52": "DITTO_SDK_VERSION=5.2.0 node runner/run.mjs && DITTO_SDK_VERSION=5.2.0 node runner/functions.mjs && node runner/sdk52.mjs && node runner/sync-degradation52.mjs",
-    "test:v53": "DITTO_SDK_VERSION=5.3.0-rc.5 node runner/run.mjs && DITTO_SDK_VERSION=5.3.0-rc.5 node runner/functions.mjs && node runner/sdk53.mjs",
+    "test:v53": "DITTO_SDK_VERSION=5.3.0 node runner/run.mjs && DITTO_SDK_VERSION=5.3.0 node runner/functions.mjs && node runner/sdk53.mjs",
     "check:function-coverage": "node runner/functions.mjs --check-coverage"
   },
   "engines": {

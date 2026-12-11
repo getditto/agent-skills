@@ -13,8 +13,8 @@ for OS declarations. For an Expo project use [js-expo](../js-expo/SKILL.md).
 ## Build an existing or new app
 
 1. Inspect package.json, lockfile, ios/Podfile, Android Gradle files and architecture
-   settings. Use the project's package manager. This RC validation starter is Ditto
-   5.3.0-rc.5, RN 0.86.3 / React 19.2.3 (New Architecture, Hermes). For a different RN line inspect
+   settings. Use the project's package manager. This 5.3.0 verification starter is Ditto
+   5.3.0, RN 0.86.3 / React 19.2.3 (New Architecture, Hermes). For a different RN line inspect
    the installed SDK's codegen/Gradle/podspec and build it; broad minimum-version docs
    do not establish every React Native/New Architecture combination.
 2. Keep an already-installed `@dittolive/ditto` version; otherwise install the

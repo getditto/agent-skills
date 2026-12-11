@@ -7,8 +7,8 @@
 > **executed** were run against the real artifact at the named patch version (see
 > `examples/minimal-app.md`); facts marked **javap/source-verified** were checked
 > against the published artifact or `ditto` repo at `sdk-release-4.14.7` /
-> `sdk-release-5.1.0`; RC5 interface and compatibility claims use the published
-> 5.3.0-rc.5 artifacts and draft release notes.
+> `sdk-release-5.1.0`; 5.3.0 interface and compatibility claims use the published
+> 5.3.0 artifacts and draft release notes.
 >
 > This file is the **single source of truth** for version claims in this skill,
 > including package coordinates per version line (`setup.md` shows only the v5 form).
@@ -24,14 +24,14 @@
   - [Removed APIs](#removed-apis)
   - [New in v5](#new-in-v5)
   - [New in 5.2.0](#new-in-520)
-  - [New in 5.3.0-rc.5](#new-in-530-rc5)
+  - [New in 5.3.0](#new-in-530)
   - [Migration checklist](#migration-checklist)
 
 ## Supported versions
 
 | Ditto SDK | Package version | Verified on | Status |
 |---|---|---|---|
-| 5.3.x | 5.3.0-rc.5 | 5.3.0-rc.5 — executed (JVM: 24 tests plus the minimal app; Android `assembleDebug` compiled, no device run) | Release candidate; may change before 5.3.0 final — [sdk-5.3.md](sdk-5.3.md) |
+| 5.3.x | 5.3.0 | 5.3.0 — executed (JVM: 24 tests plus the minimal app; Android `assembleDebug` compiled, no device run) | Stable release — [sdk-5.3.md](sdk-5.3.md) |
 | 5.2.x | 5.2.0 | 5.2.0 — executed (JVM; Android, Pixel 10a) | Latest known stable baseline; check Maven Central for current stable |
 | 5.1.x | 5.1.0 | 5.1.0 — executed (JVM; Android, Pixel 10a) | Supported |
 | 5.0.x | 5.0.3 | 5.0.3 — executed (JVM; Android, Pixel 10a) | Supported |
@@ -46,11 +46,11 @@ releases, N−4) and JDK 17 (<https://docs.ditto.live/sdk/latest/compatibility/k
 |---|---|---|
 | `ditto-kotlin-jvm` / `-android` 5.1.0 and 5.2.0 | **2.3.21** | 1.9.0 |
 | `ditto-kotlin-jvm` 5.0.3 | 2.1.0 | 1.10.1 |
-| `ditto-kotlin-jvm` / `-android` 5.3.0-rc.5 | no stdlib dependency; class metadata **2.0.0** | 1.10.2 |
+| `ditto-kotlin-jvm` / `-android` 5.3.0 | no stdlib dependency; class metadata **2.0.0** | 1.10.2 |
 
 The Kotlin compiler reads class metadata at most one minor version newer than itself
 (N+1), so the practical floor is **KGP ≥ 2.2 for 5.1.0 and 5.2.0** and 2.0 for 5.0.3.
-The 5.3.0-rc.5 artifacts restore Kotlin 2.0 consumer compatibility (release notes and
+The 5.3.0 artifacts restore Kotlin 2.0 consumer compatibility (release notes and
 class metadata verified; a Kotlin 2.0 consumer build was not executed). The
 security-updated JVM pin is Kotlin Gradle plugin **2.4.21** with
 `kotlinx-coroutines-core:1.11.0` (JVM), as in the
@@ -63,7 +63,7 @@ KGP 2.0.x (**executed**); the root cause was not isolated — a 2.0 compiler sho
 do). Both harness legs build this way (AGP 9.4.1, no KGP applied, **executed**: v4
 4.14.7 at `compileSdk` 35; v5 5.2.0, 5.1.0 and 5.0.3 at `compileSdk` 36, run on a Pixel 10a /
 Android 17). The 5.0.x–5.2.x AARs enforce `compileSdk` ≥ 36 through AAR metadata — a 35
-build fails `CheckAarMetadata` (**executed**). The 5.3.0-rc.5 AAR restores
+build fails `CheckAarMetadata` (**executed**). The 5.3.0 AAR restores
 `minCompileSdk=34` (artifact metadata and release notes verified; a compileSdk 34 build
 was not executed).
 
@@ -71,8 +71,8 @@ was not executed).
 
 | Line | Coordinate | Notes |
 |---|---|---|
-| 5.0.x / 5.1.x / 5.2.0 / 5.3.0-rc.5 | `com.ditto:ditto-kotlin:<version>` | KMP root module; Gradle resolves the `-android` or `-jvm` variant from the consuming project |
-| 5.0.x / 5.1.x / 5.2.0 / 5.3.0-rc.5, JVM only | `+ runtimeOnly("com.ditto:ditto-binaries:<version>:<classifier>")` | **Mandatory on JVM.** Classifiers published for 5.1.0, 5.2.0 and 5.3.0-rc.5 (**[api-dump]** Maven Central `com/ditto/ditto-binaries/<v>/`): `macos-arm64`, `linux-x64`, `linux-arm64`, `windows-x64` — there is **no `macos-x64`**, so Intel Macs cannot run the JVM target. Without it: `IllegalStateException: Unable to find binary 'libdittoall.dylib' …` (executed) |
+| 5.0.x / 5.1.x / 5.2.0 / 5.3.0 | `com.ditto:ditto-kotlin:<version>` | KMP root module; Gradle resolves the `-android` or `-jvm` variant from the consuming project |
+| 5.0.x / 5.1.x / 5.2.0 / 5.3.0, JVM only | `+ runtimeOnly("com.ditto:ditto-binaries:<version>:<classifier>")` | **Mandatory on JVM.** Classifiers published for 5.1.0, 5.2.0 and 5.3.0 (**[api-dump]** Maven Central `com/ditto/ditto-binaries/<v>/`): `macos-arm64`, `linux-x64`, `linux-arm64`, `windows-x64` — there is **no `macos-x64`**, so Intel Macs cannot run the JVM target. Without it: `IllegalStateException: Unable to find binary 'libdittoall.dylib' …` (executed) |
 | 4.14.x | `live.ditto:ditto:<version>` | AAR, **Android-only**. There is no 4.14.x JVM artifact (`live.ditto:ditto-jvm` stalled at `4.11.0-preview.1`); the `com.ditto:ditto-kotlin` coordinate does not exist for 4.14.x |
 
 Android ABIs in both lines (verified from the published AARs): `arm64-v8a`,
@@ -271,9 +271,9 @@ negative-integer binding fix and attachment metadata changes, are in
   (the webhook's `clientInfo`, `null` when absent or when the error is not from `login`).
 - **`DittoTransactionInfo.hintOrNull: String?`**; `hint` stays non-null.
 
-### New in 5.3.0-rc.5
+### New in 5.3.0
 
-5.3.0-rc.5 is a release candidate: subscription priorities
+5.3.0 is the latest stable release: subscription priorities
 (`DittoSyncSubscriptionPriority` with a trailing registration-options lambda),
 nonblocking suspend `execute`/`login`, verified classified
 `AuthenticationException` failure codes, and the local attachment availability

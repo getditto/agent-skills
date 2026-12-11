@@ -21,10 +21,10 @@ version bump.
   dittolive-ditto = { version = "=5.2.0", features = ["preview-datastreams"] }
   ```
 
-- **Since:** the feature exists in 5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5 (crate manifests);
+- **Since:** the feature exists in 5.0.4, 5.1.0, 5.2.0 and 5.3.0 (crate manifests);
   this skill did not execute it on any of them.
 - **Stability:** the `preview` module documents that preview APIs carry "no semver
-  guarantees" (`src/preview/mod.rs`, 5.2.0 and rc5 crates).
+  guarantees" (`src/preview/mod.rs`, 5.2.0 and 5.3.0 crates).
 - **Entry point:** `ditto.datastreams()` returns a
   `dittolive_ditto::preview::datastreams::Endpoint`. Acceptors bind a topic
   (`bind_topic(..)…finish_with(..)`); connectors target a peer key from the presence
@@ -54,7 +54,7 @@ literal written for 5.0.x fails to compile on 5.1.0. Use field assignment.
 - **AWDL and Wi-Fi Aware** fields exist on every platform but only do something on Apple
   and Android radios respectively; on Linux, LAN, TCP, WebSocket and BLE (with BlueZ) are
   the relevant transports.
-- **No encryption at rest:** the Rust SDK 5.2.0 and 5.3.0-rc.5 have no public way to set
+- **No encryption at rest:** the Rust SDK 5.2.0 and 5.3.0 have no public way to set
   an encryption key (`DittoConfig`'s hidden `experimental.passphrase` is rejected when
   set). The encryption error helpers and error-code constants do not expose store
   configuration. Use full-disk or volume encryption on the host.

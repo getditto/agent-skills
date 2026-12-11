@@ -24,5 +24,5 @@ attachments into React state. Configure storage cleanup for exported copies sepa
 
 ## Sources
 
-Published `@dittolive/ditto@5.2.0` and `5.3.0-rc.5`, `types/ditto.d.ts` (public API
+Published `@dittolive/ditto@5.2.0` and `5.3.0`, `types/ditto.d.ts` (public API
 distributions). Examples use the same packages in the executable fixture.

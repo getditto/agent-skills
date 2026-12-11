@@ -27,7 +27,7 @@ that the matching `ditto-binaries` release/classifier exists for JVM. Set
 `dittoVersion=<resolved version>` in `gradle.properties` or the version catalog;
 use the same value for both artifacts and record the resolution. Do not use a
 floating `+` dependency that can unexpectedly select a prerelease. **5.2.0 is the
-latest stable version known to this skill; 5.3.0-rc.5 is a release candidate.** Check
+latest stable version known to this skill; 5.3.0 is the latest stable release.** Check
 newer release notes/toolchain requirements before generating code for a newer release.
 Existing project pins take precedence.
 
@@ -45,7 +45,7 @@ Existing project pins take precedence.
 - **`compileSdk` 36 is enforced, not advisory, on 5.0.x–5.2.x:** those AARs declare a
   minimum `compileSdk`, and a project at 35 fails `CheckAarMetadata` with "requires
   libraries and applications that depend on it to compile against … a newer compileSdk"
-  (**executed**, 5.1.0). The 5.3.0-rc.5 AAR declares `minCompileSdk=34` (artifact
+  (**executed**, 5.1.0). The 5.3.0 AAR declares `minCompileSdk=34` (artifact
   metadata verified; a compileSdk 34 consumer build was not executed). `minSdk` 24 is
   unchanged.
 - Repository: `mavenCentral()`.

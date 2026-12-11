@@ -1,4 +1,4 @@
-// Data Streams (preview): 5.3.0-rc.5, native only. This file's types do not
+// Data Streams (preview): 5.3.0, native only. This file's types do not
 // exist on older lines, so it lives in the v53 directory. The guard messages
 // and the enum values are the probe's own assertions.
 //

@@ -1,4 +1,4 @@
-// SyncSubscriptionOptions and SyncSubscriptionPriority: 5.3.0-rc.5 only.
+// SyncSubscriptionOptions and SyncSubscriptionPriority: 5.3.0 only.
 // The priority getter and the four values are the probe's own assertions.
 import 'package:ditto_live/ditto_live.dart';
 import 'package:flutter_test/flutter_test.dart';

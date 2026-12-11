@@ -375,7 +375,7 @@ WHERE ratings IS UNKNOWN                    -- absent or explicitly null
 
 ## 11. `XOR` — unsupported
 
-> **Unsupported on every tested release:** Ditto SDK 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5.
+> **Unsupported on every tested release:** Ditto SDK 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0.
 
 The harness verifies that 4.14.6 rejects `XOR` with "XOR is not supported" and all
 three tested v5 releases reject it with a parser error. A recognized keyword does

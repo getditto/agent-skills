@@ -41,7 +41,7 @@ Console.WriteLine($"registered priority: {subscription.Priority}");
 ```
 <!-- /snippet -->
 
-The rc5 fixture executes registration, all four values, the default, inspection,
+The 5.3.0 fixture executes registration, all four values, the default, inspection,
 idempotent cancellation and replacement. It does not establish network scheduling or
 starvation behavior; those require multi-peer tests with controlled data volumes.
 

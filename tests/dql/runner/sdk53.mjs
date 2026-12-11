@@ -1,4 +1,4 @@
-// 5.3.0-rc.5 DQL behavior checks; disposable local stores only.
+// 5.3.0 DQL behavior checks; disposable local stores only.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -6,14 +6,14 @@ import path from 'node:path';
 import { loadSdk } from './version-shim.mjs';
 import { loadEnv } from '../../lib/load-env.mjs';
 loadEnv();
-const version = '5.3.0-rc.5';
+const version = '5.3.0';
 const sdk = await loadSdk(version);
 await sdk.init();
 assert.equal(sdk.Ditto.VERSION, version);
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'ditto-530-dql-'));
 const license = process.env.DITTO_OFFLINE_LICENSE;
 assert.ok(license, 'DITTO_OFFLINE_LICENSE is required');
-// The RC's native async queries do not keep Node's event loop alive by themselves.
+// The GA's native async queries do not keep Node's event loop alive by themselves.
 const keepAlive = setInterval(() => {}, 1000);
 let ditto;
 try {
@@ -52,7 +52,7 @@ try {
   assert.equal(await stringValue('"line\nbreak"'), 'line\nbreak');
   assert.equal(await stringValue(String.raw`"line\nbreak"`), 'line\nbreak');
 
-  console.log('PASS 5.3.0-rc.5: numeric GROUP BY/DISTINCT equality and string literal behavior');
+  console.log('PASS 5.3.0: numeric GROUP BY/DISTINCT equality and string literal behavior');
 } finally {
   clearInterval(keepAlive);
   await ditto?.close();

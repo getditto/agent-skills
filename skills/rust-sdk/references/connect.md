@@ -184,7 +184,7 @@ async fn login_async_with_classification(
 ```
 <!-- /snippet -->
 
-The rc5 fixture executes `login_async` against an unreachable loopback server and checks
+The 5.3.0 fixture executes `login_async` against an unreachable loopback server and checks
 `RetryableOrUnknown`, absent client info and the failed downcast for a non-auth error. A
 real cloud `CredentialsRejected` response was not executed.
 

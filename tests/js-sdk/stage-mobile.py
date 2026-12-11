@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as temporary:
     shutil.copytree(project, target, dirs_exist_ok=True, ignore=shutil.ignore_patterns('config.local.json'))
     # Compile the optional real-native probe in CI without bundling it into the starter.
     shutil.copy2(HERE / 'native/Probe.tsx', target / 'src/NativeProbe.tsx')
-    shutil.copy2(HERE / 'native/rc5.ts', target / 'src/rc5-probe.ts')
+    shutil.copy2(HERE / 'native/ga.ts', target / 'src/ga-probe.ts')
     shutil.copytree(ROOT / 'skills/js-sdk/assets/5.3', target / 'src/5.3', dirs_exist_ok=True)
     if not (target / 'config.local.json').exists():
         shutil.copy2(project / 'config.local.json', target / 'config.local.json')

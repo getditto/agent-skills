@@ -127,8 +127,8 @@ that a hang becomes an exit code.
 
 This skill's claims are assertions in a Rust test suite in the agent-skills repository
 (`tests/rust-sdk/`), executed with its `run-fixture.sh` against 5.0.4, 5.1.0, 5.2.0 and
-5.3.0-rc.5 on macOS arm64 and 5.2.0 on Linux x86_64, and wired into a CI workflow for
-Ubuntu. The rc5 run passes the minimal app, 29 behavior probes (threads, drop semantics,
+5.3.0 on macOS arm64 and 5.2.0 on Linux x86_64, and wired into a CI workflow for
+Ubuntu. The 5.3.0 run passes the minimal app, 29 behavior probes (threads, drop semantics,
 `signal_next`, panics, error kinds and classified login), 10 async-semantics probes
 (version-specific execution and cancellation, deadlock, `TransportConfig::default`,
 attachments), 5 Tokio-pattern tests and 7 reference-sample tests. The 5.2.0 compatibility

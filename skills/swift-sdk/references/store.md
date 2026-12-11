@@ -1,6 +1,6 @@
 # Store: DQL, transactions, indexing and eviction — Ditto Swift SDK
 
-For 5.2.0 additions, read [sdk-5.2.md](sdk-5.2.md). On 5.3.0-rc.5, async
+For 5.2.0 additions, read [sdk-5.2.md](sdk-5.2.md). On 5.3.0, async
 `store.execute` suspends without blocking the calling thread — [sdk-5.3.md](sdk-5.3.md).
 
 ## Contents

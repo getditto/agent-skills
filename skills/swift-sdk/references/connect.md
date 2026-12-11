@@ -1,7 +1,7 @@
 # Connecting, authentication and lifecycle — Ditto Swift SDK
 
 For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). For the
-5.3.0-rc.5 release candidate — nonblocking async `login` and classified
+5.3.0 — nonblocking async `login` and classified
 `DittoError.authenticationError` reasons — read [sdk-5.3.md](sdk-5.3.md).
 
 
@@ -176,7 +176,7 @@ What the sample does, and why:
   submits the credential the server has already rejected.
 - **Classifies the error.** Retry transport failures; stop on
   `authenticationError(.failedToAuthenticate)` and the `activationError` license cases.
-  On 5.3.0-rc.5, replace the deprecated `.failedToAuthenticate` match with
+  On 5.3.0, replace the deprecated `.failedToAuthenticate` match with
   `.credentialsRejected`; `.retryableOrUnknown` remains retryable
   ([sdk-5.3.md](sdk-5.3.md)).
 - **Separates cancellation from failure.** `CancellationError` is a teardown, not an
@@ -195,7 +195,7 @@ a UI, so fail fast and offer a retry button instead.
 
 ### Awaiting the first login
 
-On 5.3.0-rc.5, await the non-deprecated async API directly (and retain an app-level
+On 5.3.0, await the non-deprecated async API directly (and retain an app-level
 deadline around it):
 
 ```swift

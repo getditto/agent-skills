@@ -6,7 +6,7 @@ description: >
   Linux and macOS. Triggers on .rs files, Cargo.toml, dittolive-ditto, DittoConfig, Ditto::open, register_observer, signal_next, and errors
   like "transparent struct needs at most one non-trivial field", "Identifier conflict …
   FAIL conflict policy", "Process aborting due to panic".
-  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5.
+  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -25,7 +25,7 @@ Read only the reference sections a task needs; do not preload references or READ
 ## What this skill does
 
 Writes and reviews `dittolive-ditto` code, including Tokio integration and testing, for
-**4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5** on **Linux** (x86_64, aarch64) and **macOS**
+**4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0** on **Linux** (x86_64, aarch64) and **macOS**
 (aarch64; 4.14.x also x86_64).
 
 ## When to use this skill
@@ -47,11 +47,11 @@ Crate `dittolive-ditto` (crates.io); its `-sys` crate downloads the prebuilt
 `libdittoffi` at build time. API reference:
 <https://software.ditto.live/rust/Ditto/5.2.0/x86_64-unknown-linux-gnu/docs/dittolive_ditto/index.html>.
 **[`references/versions.md`](references/versions.md) owns every fact that differs
-across version lines.** 5.2.0 is the latest stable baseline and 5.3.0-rc.5 the latest
+across version lines.** 5.2.0 is the latest stable baseline and 5.3.0 the latest
 inspected prerelease, not a claim about today's latest: existing `Cargo.lock` pins win;
 for a new app resolve the latest stable with `cargo add dittolive-ditto`
 ([setup.md](references/setup.md)), or say lookup failed. Do not select a prerelease by
-default; use rc5 only through an explicit pin for evaluation of its documented changes.
+default; use 5.3.0 only through an explicit pin for evaluation of its documented changes.
 
 ## Capability exceptions
 
@@ -100,16 +100,16 @@ transcripts (5.2.0, 5.1.0, 5.0.4): [`examples/minimal-app.md`](examples/minimal-
 ## Concurrency and threading model
 
 Per-API table: [concurrency.md](references/concurrency.md). Executed on 5.0.4–5.2.0 and
-5.3.0-rc.5, with the version split below:
+5.3.0, with the version split below:
 
 - **Callbacks run on Ditto-owned threads outside any Tokio runtime** (observers:
   `live query callback N`). They are synchronous `FnMut + Send + Sync + 'static`, never
   concurrent per observer. `tokio::spawn` there panics; use `watch::send_replace`,
   `mpsc::try_send` or a captured `Handle`.
 - **Before 5.3.0, `store().execute` does all its work inside the first poll**, on the
-  polling thread; move bulk writes and large scans to `spawn_blocking`. On rc5 it submits
+  polling thread; move bulk writes and large scans to `spawn_blocking`. On 5.3.0 it submits
   on first poll and suspends without blocking the runtime. Dropping an unpolled future
-  does nothing; dropping a submitted rc5 future abandons its result but does not cancel
+  does nothing; dropping a submitted 5.3.0 future abandons its result but does not cancel
   the native write.
 - **Not cancel-safe:** cancelling `Ditto::open` (timeout, `select!`) aborts the process;
   cancelling a `transaction` future wedges every later transaction. Never race them.
@@ -151,7 +151,7 @@ Also there: `NotActivated`, non-`SELECT` observers, undeclared `ATTACHMENT` fiel
 
 ## Version differences
 
-| Concern | 4.14.x | 5.0.x / 5.1.x / 5.2.0 | 5.3.0-rc.5 |
+| Concern | 4.14.x | 5.0.x / 5.1.x / 5.2.0 | 5.3.0 |
 |---|---|---|---|
 | DQL | `execute_v2`, `register_observer_v2`, `register_subscription_v2` | `execute`, `register_observer`, `register_subscription` | same as 5.2.0 |
 | Mutating DQL | needs `disable_sync_with_v3()` first (executed error) | works by default | works by default |

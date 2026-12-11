@@ -9,7 +9,7 @@
 - [Live views are snapshots](#live-views-are-snapshots)
 
 Detail behind `SKILL.md` § *Object lifetimes and retention*. "Executed" rows are
-assertions in the skill's test suite on 5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5.
+assertions in the skill's test suite on 5.0.4, 5.1.0, 5.2.0 and 5.3.0.
 
 ## Handle table
 
@@ -30,7 +30,7 @@ explicitly or through a guard ([tokio.md](tokio.md#cancel-on-drop-guard)).
 ## Drop does not cancel observers or subscriptions
 
 The `register_observer` rustdoc says an observer stays active "until the
-`StoreObserver` handle gets dropped". In 5.0.4–5.2.0 and 5.3.0-rc.5 it does not stop:
+`StoreObserver` handle gets dropped". In 5.0.4–5.2.0 and 5.3.0 it does not stop:
 the Rust handle has no `Drop`, and the core keeps the observer registered on its own. The
 `register_subscription` rustdoc does say drop won't cancel. Executed:
 

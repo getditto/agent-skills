@@ -25,9 +25,9 @@ async function rejects(operation: Promise<unknown>, predicate: (error: unknown) 
 }
 
 /** Optional real-JSI checks. This is test instrumentation, not starter app UI. */
-export async function runRc5NativeProbe(log: (message: string) => Promise<void>) {
-  const encryptionPath = 'ditto-ios-rc5-encryption';
-  const streamsPath = 'ditto-ios-rc5-streams';
+export async function runGaNativeProbe(log: (message: string) => Promise<void>) {
+  const encryptionPath = 'ditto-ios-ga-encryption';
+  const streamsPath = 'ditto-ios-ga-streams';
   const storedKey = crypto.getRandomValues(new Uint8Array(32));
   const options = {
     databaseID: config.databaseID,
@@ -53,7 +53,7 @@ export async function runRc5NativeProbe(log: (message: string) => Promise<void>)
     const fetched = await ditto.store.fetchAttachment(token);
     check(fetched, 'Encrypted attachment unavailable');
     check((await fetched.data()).join(',') === '7,8,9', 'Decrypted attachment bytes differ');
-    await rejects(fetched.copyToPath('rc5-plaintext-copy'), hasCode('unsupported'));
+    await rejects(fetched.copyToPath('ga-plaintext-copy'), hasCode('unsupported'));
     await fetched.close();
     await ditto.close();
     ditto = undefined;
@@ -67,7 +67,7 @@ export async function runRc5NativeProbe(log: (message: string) => Promise<void>)
     check(!ditto.isEncrypted, 'Reset store is still encrypted');
     await ditto.close();
     ditto = undefined;
-    await log('PASS RC5 native encryption, decrypted attachment, copy rejection, reopen and reset');
+    await log('PASS GA native encryption, decrypted attachment, copy rejection, reopen and reset');
   } finally {
     await ditto?.close();
     storedKey.fill(0);
@@ -89,7 +89,7 @@ export async function runRc5NativeProbe(log: (message: string) => Promise<void>)
     check(receiver.acceptor.reliability === 'reliable', 'Data Streams reliability mismatch');
     receiver.close();
     receiver = undefined;
-    await log('PASS RC5 native Data Streams bind/close; no peer transfer claimed');
+    await log('PASS GA native Data Streams bind/close; no peer transfer claimed');
   } finally {
     receiver?.close();
     streamDitto.sync.stop();

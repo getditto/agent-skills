@@ -38,5 +38,5 @@ A development host setting `NO_COLOR=1` caused a native 5.2.0 logger startup abo
 this fixture. Its launcher normalizes this boolean to `true` before loading the native
 module. Keep this test-environment issue distinct from application error handling.
 
-Sources: `@dittolive/ditto@5.3.0-rc.5` `types/ditto.d.ts` and the
-[5.3 draft release notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/release-notes).
+Sources: `@dittolive/ditto@5.3.0` `types/ditto.d.ts` and the
+[5.3 release notes](https://docs.ditto.live/release-notes).

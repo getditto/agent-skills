@@ -6,7 +6,7 @@ import {
 } from '@dittolive/ditto';
 import { SensorReceiverSession, SensorSenderSession } from '../.generated/5.3/data-streams';
 
-// Compile the real RC declarations used by the native React Native example.
+// Compile the real GA declarations used by the native React Native example.
 export function dataStreamsConfiguration(databaseID: string): DittoConfig {
   return new DittoConfig({
     databaseID,

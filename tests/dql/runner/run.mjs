@@ -30,7 +30,7 @@ loadEnv(); // repo-root .env (gitignored); real env vars / CI secrets win
 
 const VERSION = process.env.DITTO_SDK_VERSION;
 if (!VERSION) {
-  console.error("Set DITTO_SDK_VERSION=4.14.6|5.0.3|5.1.0|5.2.0|5.3.0-rc.5");
+  console.error("Set DITTO_SDK_VERSION=4.14.6|5.0.3|5.1.0|5.2.0|5.3.0");
   process.exit(1);
 }
 
@@ -41,12 +41,12 @@ if (!LICENSE) {
 }
 
 const DATABASE_ID = process.env.DITTO_DATABASE_ID || "00000000-1111-2222-3333-444444444444";
-// The RC's native async queries do not keep Node's event loop alive by themselves.
-const keepAlive = VERSION === "5.3.0-rc.5" ? setInterval(() => {}, 1000) : null;
+// The GA's native async queries do not keep Node's event loop alive by themselves.
+const keepAlive = VERSION === "5.3.0" ? setInterval(() => {}, 1000) : null;
 const CAPTURE_EXPECTED = process.argv.includes("--capture-expected");
 const FAIL_FAST = process.argv.includes("--fail-fast");
 
-// "4.14.6" -> "4.14.x", "5.3.0-rc.5" -> "5.3.x"
+// "4.14.6" -> "4.14.x", "5.3.0" -> "5.3.x"
 const versionLine = VERSION.replace(/^(\d+\.\d+)\..*$/, "$1.x");
 
 const catalogPath = path.resolve(import.meta.dirname, "..", "catalog", "catalog.json");

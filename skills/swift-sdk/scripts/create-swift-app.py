@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-KNOWN_VERSION = "5.3.0-rc.5"  # Knowledge/test baseline, never a default dependency pin.
+KNOWN_VERSION = "5.3.0"  # Knowledge/test baseline, never a default dependency pin.
 PACKAGE_URL = "https://github.com/getditto/DittoSwiftPackage"
 SKILL = Path(__file__).resolve().parents[1]
 VERSION_PATTERN = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-rc\.([1-9][0-9]*))?"
@@ -29,7 +29,7 @@ def version_key(value):
     if not match:
         raise ValueError("SDK version must be major.minor.patch or major.minor.patch-rc.N")
     major, minor, patch, rc = match.groups()
-    # A stable release sorts after every RC of the same major.minor.patch.
+    # A stable release sorts after every rc.N prerelease of the same major.minor.patch.
     return (int(major), int(minor), int(patch), rc is None, int(rc or 0))
 
 

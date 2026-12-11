@@ -7,7 +7,7 @@ description: >
   authentication, lifetimes and Swift concurrency errors. Triggers on .swift,
   Package.swift or Xcode files touching import DittoSwift. Covers iOS, iPadOS,
   macOS/AppKit and Mac Catalyst on Ditto 4.14.x, 5.0.x, 5.1.x, 5.2.0 and
-  5.3.0-rc.5.
+  5.3.0.
 allowed-tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
@@ -23,7 +23,7 @@ for that line, preferring forms that also exist in v5. Do not invent APIs from m
 
 Writes and reviews Ditto Swift code: initialization, authentication, store access,
 sync, lifetimes, threading and Xcode/SwiftPM configuration. Supports **4.14.x (LTS),
-5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5 (release candidate)**, on iOS, iPadOS, macOS and
+5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable)**, on iOS, iPadOS, macOS and
 Mac Catalyst with SwiftUI/UIKit/AppKit.
 
 ### New apps and integration failures
@@ -51,15 +51,15 @@ SwiftPM: `https://github.com/getditto/DittoSwiftPackage`, product `DittoSwift`. 
 platform minimums and version differences: [versions.md](references/versions.md).
 
 **5.2.0 is the latest stable version this skill knows about**, not a claim about today's
-latest; **5.3.0-rc.5** is a release candidate. Existing project pins win; for a new app
+latest; **5.3.0** is the latest stable release. Existing project pins win; for a new app
 resolve the latest stable SwiftPM tag (the generator does this, [setup.md](references/setup.md)).
 If lookup is unavailable, say so rather than calling 5.2.0 “latest”.
 
 Read [sdk-5.2.md](references/sdk-5.2.md) when adopting 5.2.0 (encryption, store
 deletion, startup configuration; note the public API lacks `Ditto.close()` — release
 all strong references before `Ditto.deleteStore`). Read [sdk-5.3.md](references/sdk-5.3.md)
-for the 5.3.0-rc.5 candidate: priorities, nonblocking async `execute`/`login`, classified
-login errors; full RC leg passed on macOS, all-Apple-platform compile, no physical-device run.
+for the 5.3.0 candidate: priorities, nonblocking async `execute`/`login`, classified
+login errors; full 5.3.0 leg passed on macOS, all-Apple-platform compile, no physical-device run.
 
 ## Capability exceptions
 
@@ -159,7 +159,7 @@ Pick one row; alternatives, not a reading list.
 | Store observer, signalNext, UI diffing | [observers.md](references/observers.md) |
 | Diagnose a symptom | [anti-patterns.md](references/anti-patterns.md), then [errors.md](references/errors.md) if needed |
 | Compare core versions | [versions.md](references/versions.md), only the relevant delta |
-| Adopt 5.3.0-rc.5 features (priorities, nonblocking execute/login) | [sdk-5.3.md](references/sdk-5.3.md) |
+| Adopt 5.3.0 features (priorities, nonblocking execute/login) | [sdk-5.3.md](references/sdk-5.3.md) |
 | Presence/Combine compatibility and patch fixes | [api-compatibility.md](references/api-compatibility.md) |
 | Run Swift tests | [testing.md](references/testing.md) |
 | Execute DQL, transact, index or evict | [store.md](references/store.md) |

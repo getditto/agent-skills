@@ -32,13 +32,13 @@ public docs when a skill is not installed:
 - Info.plist, entitlement and Android manifest declarations → `native-app-config`
   (shipped in the same plugin, so the links in `references/setup.md` resolve)
 - Data Streams concepts (topics, reliability, candidates, NGN) → `data-streams`;
-  the Dart surface (5.3.0-rc.5 native preview) is in
+  the Dart surface (5.3.0 native preview) is in
   [references/preview.md](references/preview.md)
 
 ## Supported versions
 
 For new apps run `flutter pub add ditto_live`, which resolves the latest stable release;
-**5.2.0 is this skill's knowledge baseline**, with **5.3.0-rc.5** (release candidate)
+**5.2.0 is this skill's knowledge baseline**, with **5.3.0** (latest stable)
 adding subscription priorities, preview native Data Streams, classified login
 failures and Apple Swift Package Manager support. Not a dependency recommendation.
 Every line publishes `flutter: ">=3.19.0"`; use Flutter 3.24.5 or later. Everything
@@ -46,7 +46,7 @@ below ran with **Flutter 3.50.0 (Dart 3.14.0)**; debug builds unless marked.
 
 | Line | Pin | macOS | iOS | Android | Windows | Linux | Web (Chrome) |
 |---|---|---|---|---|---|---|---|
-| 5.3.0-rc.5 | 5.3.0-rc.5 | run (debug; subscription priorities, Data Streams guards and a two-peer stream) | not run | not run | not run | run (CI: minimal app and probes, 5.3 matrix leg) | run (Data Streams `UnsupportedError` probes) |
+| 5.3.0 | 5.3.0 | run (debug; subscription priorities, Data Streams guards and a two-peer stream) | not run | not run | not run | run (CI: minimal app and probes, 5.3 matrix leg) | run (Data Streams `UnsupportedError` probes) |
 | 5.2.x | 5.2.0 | run (debug and release) | run (Simulator) | run (emulator, API 34); release APK built | run (CI) | run (CI) | run (DDC debug; dart2js release) |
 | 5.1.x | 5.1.0 | run | run (Simulator, migration write phase) | APK built | run (CI) | run (CI) | run (DDC debug; dart2js release) |
 | 5.0.x | 5.0.4 | run | Simulator build | APK built | run (CI) | run (CI) | run (DDC debug) |
@@ -114,8 +114,8 @@ Rows that are not `Support: yes`
   `// ignore: experimental_member_use`; their shape may change in any release) and
   `Store.experimentalSkipExecuteIsolateOffload` (5.1.0+; run by hand on 5.2.0 only, in a
   standalone app, not in the fixtures). Multicast (5.1.0+) is a private
-  beta, off by default, not executed. Data Streams are a 5.3.0-rc.5 native preview
-  ([preview.md](references/preview.md#data-streams-530-rc5-native-preview)):
+  beta, off by default, not executed. Data Streams are a 5.3.0 native preview
+  ([preview.md](references/preview.md#data-streams-530-native-preview)):
   executed on macOS (a two-peer stream) and Chrome (the `UnsupportedError` boundary),
   still `@experimental` and subject to change. Missing: supported encryption at rest
   (5.2.0 rejects `experimental.passphrase`; no key

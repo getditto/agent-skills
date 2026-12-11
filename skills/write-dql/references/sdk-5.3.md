@@ -1,7 +1,7 @@
 # DQL in SDK 5.3.0
 
 5.3.0 is the DQL knowledge baseline; the repository harness exercises
-`@dittolive/ditto@5.3.0-rc.5`. Earlier syntax and feature gates remain in force.
+`@dittolive/ditto@5.3.0`. Earlier syntax and feature gates remain in force.
 
 ## String literals
 
@@ -31,6 +31,6 @@ retain comparisons that combine fields from both sides in one operand; and deepl
 nested expressions or long predicate chains fail with parse errors instead of
 crashing the process.
 
-Source: [draft 5.3 release notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/release-notes).
+Source: [5.3 release notes](https://docs.ditto.live/release-notes).
 The DQL harness executes numeric scalar/array/object grouping and `DISTINCT`
-checks plus the string-literal cases above on 5.3.0-rc.5.
+checks plus the string-literal cases above on 5.3.0.

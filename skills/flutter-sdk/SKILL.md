@@ -6,7 +6,7 @@ description: >
   Flutter on iOS, Android, macOS, Windows, Linux and Flutter Web. Triggers on
   .dart, pubspec.yaml, ditto_live, kIsWeb, DittoConfig, Ditto.open,
   registerObserver, "File already locked", "Ditto not initialized".
-  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5.
+  Ditto SDK 4.14.x, 5.0.x, 5.1.x, 5.2.0 and 5.3.0.
 allowed-tools: Read, Grep, Glob, Edit, Write
 ---
 
@@ -26,7 +26,7 @@ Confirm a signature against the installed package — Dart MCP `read_package_uri
 
 Writes and reviews Dart for `ditto_live` in Flutter apps: open, auth, sync, DQL,
 observers in a widget tree, lifetimes, build configuration, tests.
-Supports **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0-rc.5 (release candidate)** on
+Supports **4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable)** on
 iOS, Android, macOS, Windows, Linux and Flutter Web.
 
 ## When to use this skill
@@ -45,7 +45,7 @@ Hand off concepts (each skill may not be installed):
 
 Package `ditto_live` (pub.dev), one for every platform; cross-line facts:
 [versions.md](references/versions.md). **5.2.0 is the newest stable line this skill
-knows; 5.3.0-rc.5 (release candidate) adds subscription priorities and preview native
+knows; 5.3.0 (latest stable) adds subscription priorities and preview native
 Data Streams** ([5.3 changes and evidence](references/sdk-5.3.md)). For new apps run
 `flutter pub add ditto_live`; keep an existing pin. Flutter 3.24.5+ (only 3.50.0 was executed).
 
@@ -57,7 +57,7 @@ Full map with evidence: [README.md](README.md).
 |----|-----------|---------|--------|
 | CAP-14 | Sync status and local commit tracking | partial | No status API: compare `commitID` with `system:data_sync_info`. That query can hang on every line while a peer syncs: `.timeout()` each poll, never await it on a UI path |
 | CAP-15 | Logging, diagnostics and stats | partial | No disk-usage API: `system:system_info` `fs_*` keys, empty at first |
-| CAP-20 | Preview and platform-specific APIs | partial | Data Streams are a 5.3.0-rc.5 native preview ([preview.md](references/preview.md#data-streams-530-rc5-native-preview)); no encryption at rest; V2 observers (5.1.0+) are `@experimental` |
+| CAP-20 | Preview and platform-specific APIs | partial | Data Streams are a 5.3.0 native preview ([preview.md](references/preview.md#data-streams-530-native-preview)); no encryption at rest; V2 observers (5.1.0+) are `@experimental` |
 
 **Flutter Web** ([web.md](references/web.md)): no P2P — `sync.start()` throws if one is
 enabled (5.0.x/5.1.x: `updateTransportConfig`), so gate with `kIsWeb`; an in-memory
@@ -108,7 +108,7 @@ Detail: [concurrency.md](references/concurrency.md).
 1. Every callback runs on the registering (UI) isolate between frames: copy
    `result.items` to a list and return; never `setState` the `Iterable`.
 2. `execute` runs on a worker isolate on native 5.1.0–5.2.0 (per call on 5.0.x),
-   asynchronously without a worker isolate on 5.3.0-rc.5, on the caller on 4.14.x
+   asynchronously without a worker isolate on 5.3.0, on the caller on 4.14.x
    and web:
    `LIMIT` web queries.
 3. `Ditto` and `Store` cannot cross isolates; pass plain maps to `Isolate.run`.

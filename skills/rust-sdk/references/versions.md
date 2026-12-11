@@ -14,22 +14,22 @@
 - [Migration checklist](#migration-checklist)
 
 This file owns every fact that differs across version lines. "Executed" means run in
-this skill's suite (5.0.4, 5.1.0, 5.2.0, 5.3.0-rc.5) or its 4.14.7 fixture; other rows
+this skill's suite (5.0.4, 5.1.0, 5.2.0, 5.3.0) or its 4.14.7 fixture; other rows
 cite the published crate sources on crates.io.
 
 ## Supported versions
 
 | Line | Patch executed | Status |
 |---|---|---|
-| 5.3.0 prerelease | 5.3.0-rc.5 | Latest inspected prerelease: full suite executed on macOS arm64; explicit evaluation pin only |
+| 5.3.0 | 5.3.0 | Latest stable release: full suite executed on macOS arm64; explicit evaluation pin only |
 | 5.2.x | 5.2.0 | Latest stable baseline: executed (macOS arm64; Linux x86_64 full suite; Linux aarch64 link and support bundles) |
 | 5.1.x | 5.1.0 | Supported: executed |
 | 5.0.x | 5.0.4 | Supported: executed |
 | 4.14.x | 4.14.7 | LTS: v4 fixture executed (open, DQL, observer, migration error) |
 
 New apps: resolve the latest stable with `cargo add dittolive-ditto` and check
-<https://docs.ditto.live/sdk/latest/release-notes-hub/rust>. Do not select rc5 implicitly;
-it is the latest inspected prerelease, while 5.2.0 is the stable knowledge baseline.
+<https://docs.ditto.live/sdk/latest/release-notes-hub/rust>. Do not select 5.3.0 implicitly;
+it is the latest stable release, while 5.2.0 is the stable knowledge baseline.
 
 ## Toolchain and targets per line
 
@@ -45,9 +45,9 @@ it is the latest inspected prerelease, while 5.2.0 is the stable knowledge basel
 The E0690 and target rows are executed for all four versions. The Linux link failure was
 executed on 5.2.0 only (x86_64 and aarch64); 4.14.7 was run on Linux x86_64 with the flag.
 The other lines ship the same static-library packaging (`build/main.rs` is byte-identical
-across 5.0.4–5.2.0), so the row is inferred for them. The rc5 crate declares MSRV 1.91;
+across 5.0.4–5.2.0), so the row is inferred for them. The 5.3.0 crate declares MSRV 1.91;
 its full suite built and ran on rustc 1.91.0/macOS arm64, and a separate compile probe
-reproduced E0690 on rustc 1.99.1. Other rc5 targets and toolchain versions were not
+reproduced E0690 on rustc 1.99.1. Other 5.3.0 targets and toolchain versions were not
 retested, so the table does not extrapolate those results.
 
 ## CAP-19 v4 to v5 migration, API and on-disk store
@@ -191,7 +191,7 @@ keep it identical across versions.**
   `EncryptionKey*`). There is still no public encryption-at-rest API.
 - The prelude no longer exports `BoxedDocument`.
 
-**5.3.0-rc.5** (vs 5.2.0):
+**5.3.0** (vs 5.2.0):
 
 - `store().execute` submits on first poll and completes asynchronously instead of running
   the query synchronously in that poll. A pending write yields to a current-thread Tokio
@@ -213,7 +213,7 @@ keep it identical across versions.**
 
 All executed:
 
-| Behaviour | 5.0.4 | 5.1.0 | 5.2.0 | 5.3.0-rc.5 |
+| Behaviour | 5.0.4 | 5.1.0 | 5.2.0 | 5.3.0 |
 |---|---|---|---|---|
 | Second `open` on a directory already open | `LockedDittoWorkingDirectory` | **hangs** | `LockedDittoWorkingDirectory` | `LockedDittoWorkingDirectory` |
 | JSON `null` in `system_parameters` | not tested | **`open` hangs** | `InvalidInput` | `InvalidInput` |

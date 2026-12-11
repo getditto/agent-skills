@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
-const tests = readdirSync(new URL('./rc5/', import.meta.url))
+const tests = readdirSync(new URL('./ga/', import.meta.url))
   .filter(file => file.endsWith('.test.ts'))
-  .map(file => `rc5/${file}`);
+  .map(file => `ga/${file}`);
 const result = spawnSync(process.execPath, ['--import', 'tsx', '--test', ...tests], {
   cwd: import.meta.dirname,
   stdio: 'inherit',

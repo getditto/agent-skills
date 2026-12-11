@@ -2,9 +2,9 @@
 
 ## CAP-19 v4 to v5 migration, API and on-disk store
 
-| Concern | 4.14.6 | 5.0.3 / 5.1.0 | 5.2.0 | 5.3.0-rc.5 |
+| Concern | 4.14.6 | 5.0.3 / 5.1.0 | 5.2.0 | 5.3.0 |
 |---|---|---|---|---|
-| Package | @dittolive/ditto | same | same | same exact RC pin |
+| Package | @dittolive/ditto | same | same | same exact 5.3.0 pin |
 | Recommended open | inspect v4 types; legacy identity API exists | await Ditto.open(new DittoConfig(id, connect, path)) | positional form, plus config options object | same; native `encryptionKey` option added |
 | Query | DQL; disable v3 compatibility before mutations where required | DQL only | DQL only | DQL; numeric grouping behavior changed |
 | Start | startSync on legacy instance | sync.start | sync.start | sync.start; RN Data Streams also need open-time opt-in |
@@ -19,9 +19,9 @@
 
 | Situation | Version |
 |---|---|
-| New project, no version requested | the latest stable release: `npm view @dittolive/ditto dist-tags.latest`; do not substitute this RC |
-| User requests a version (including 4.x or an RC) | that exact version; v4 uses its own types and migration guide |
-| This Expo / React Native verification starter | pinned to **5.3.0-rc.5** for RC validation; rebuild both native apps and recheck framework compatibility |
+| New project, no version requested | the latest stable release: `npm view @dittolive/ditto dist-tags.latest`; do not substitute this pin |
+| User requests a version (including 4.x or a prerelease) | that exact version; v4 uses its own types and migration guide |
+| This Expo / React Native verification starter | pinned to **5.3.0** for 5.3.0 validation; rebuild both native apps and recheck framework compatibility |
 | Existing project | the version in its lockfile; do not upgrade or downgrade unless asked |
 | Existing 4.x project, upgrade requested | follow the migration guides below and the store-path notes |
 
@@ -63,10 +63,10 @@ back past 5.1. Browser reload loss is unrelated to native migration.
 Sources: <https://docs.ditto.live/sdk/latest/migration-guides/node-js-v4>,
 <https://docs.ditto.live/sdk/latest/migration-guides/react-native-v4>,
 <https://docs.ditto.live/sdk/latest/install-guides/js>, and the
-[5.3 draft release notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/release-notes).
+[5.3 release notes](https://docs.ditto.live/release-notes).
 
 ## Sources
 
-Published `@dittolive/ditto@5.2.0` and `5.3.0-rc.5` `types/ditto.d.ts` (public API
+Published `@dittolive/ditto@5.2.0` and `5.3.0` `types/ditto.d.ts` (public API
 distributions). The executable fixture retains 5.0.3/5.1.0/5.2.0 coverage and runs a
-dedicated RC5 suite; no final 5.3.0 release is claimed.
+dedicated 5.3.0 suite; no final 5.3.0 release is claimed.

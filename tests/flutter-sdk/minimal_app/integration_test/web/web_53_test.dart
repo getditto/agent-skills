@@ -1,4 +1,4 @@
-// The 5.3.0-rc.5+ Flutter Web probes, a separate `flutter drive` target
+// The 5.3.0+ Flutter Web probes, a separate `flutter drive` target
 // because the Data Streams types do not exist on older lines (version-gated
 // code is split by file, never by `skip:`):
 //

@@ -1,7 +1,7 @@
 # Error handling — Ditto Kotlin SDK
 
 For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). The
-5.3.0-rc.5 fixture verifies `CredentialsRejected` / `RetryableOrUnknown` login failures
+5.3.0 fixture verifies `CredentialsRejected` / `RetryableOrUnknown` login failures
 against a mocked loopback server — [sdk-5.3.md](sdk-5.3.md).
 
 
@@ -132,7 +132,7 @@ ditto.store.execute(
 Catch `DittoException.AuthenticationException` from `auth.login` and inspect
 `failureCode`: `CredentialsRejected` needs fresh credentials;
 `RetryableOrUnknown` may succeed on retry. `clientInfoJson` preserves optional webhook
-JSON. Non-login authentication failures can leave both properties null. The 5.3.0-rc.5
+JSON. Non-login authentication failures can leave both properties null. The 5.3.0
 fixture executes both classified cases against an intentionally mocked loopback server,
 not real Portal credentials ([sdk-5.3.md](sdk-5.3.md)).
 

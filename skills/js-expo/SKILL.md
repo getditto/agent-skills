@@ -30,8 +30,8 @@ credentials. The placeholder is intentionally nonfunctional; never invent a lice
 The generated .gitignore excludes it. The app builds without real credentials but cannot
 start sync. Production auth must use the runtime's server/token-provider mode.
 
-This RC validation baseline pins Expo 57.0.31, RN 0.86.3, React 19.2.3 and Ditto
-5.3.0-rc.5. It includes
+This 5.3.0 verification baseline pins Expo 57.0.31, RN 0.86.3, React 19.2.3 and Ditto
+5.3.0. It includes
 loading/error/retry/empty states, permission handling, local CRUD, observer subscriptions,
 and an application-level provider. Choose app IDs/name/icons before distributing it.
 The generator refuses an existing directory; use a diff to integrate an existing app.
@@ -63,9 +63,9 @@ The generator refuses an existing directory; use a diff to integrate an existing
 ## Ditto 5.3 native features
 
 Encryption at rest and Data Streams require a custom development/release build containing
-the RC5 native binary. Expo Go cannot run either. Changing the Ditto package, encryption
+the 5.3.0 native binary. Expo Go cannot run either. Changing the Ditto package, encryption
 integration, or Data Streams open-time configuration requires regenerating/rebuilding the
-native app as applicable; an OTA update cannot add the RC native module or change its binary.
+native app as applicable; an OTA update cannot add the 5.3.0 native module or change its binary.
 
 For encryption, integrate the shared [5.3 helper](../js-sdk/assets/5.3/encryption.ts) into the
 application owner and use platform-backed secure storage for a 32-byte key. The starter does

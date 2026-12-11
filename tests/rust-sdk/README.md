@@ -46,9 +46,9 @@ other. The script asserts the minimal app's three output lines and then runs eve
 test with `--test-threads=1`.
 
 CI: `.github/workflows/rust-skill-tests.yml` runs 5.0.4, 5.1.0, 5.2.0 and
-5.3.0-rc.5 on Ubuntu, plus `cargo fmt --check`,
-`cargo clippy --all-targets -- -D warnings` and the 4.14.7 fixture. On 2026-12-10 the
-rc5 fixture also passed locally on macOS ARM64 with rustc 1.91.0: the minimal app,
+5.3.0 on Ubuntu, plus `cargo fmt --check`,
+`cargo clippy --all-targets -- -D warnings` and the 4.14.7 fixture. On 2026-12-11 the
+5.3.0 fixture also passed locally on macOS ARM64 with rustc 1.91.0: the minimal app,
 Clippy and 51 tests. The 5.2.0 compatibility rerun passed the minimal app, Clippy and
 47 tests on the same host, confirming that the `ditto_53` gates preserve the older path.
 
@@ -61,10 +61,10 @@ Clippy and 51 tests. The 5.2.0 compatibility rerun passed the minimal app, Clipp
   integer round-trips; index/EVICT; `system:data_sync_info`; log callback, disk usage
   and presence; error kinds (syntax, read-only transaction, bad license, null system
   parameter); a second open of a locked directory; the expiration handler's first call
-  and thread; rc5 classified `login_async` failure and deprecated URL helpers; and, in
+  and thread; 5.3.0 classified `login_async` failure and deprecated URL helpers; and, in
   child processes, that panics abort after `Ditto::open` (callbacks, `tokio::spawn`
   tasks, even with an app hook for callbacks) but not before it.
-- **async_semantics.rs** — before 5.3, `execute` completes inside its first poll; on rc5
+- **async_semantics.rs** — before 5.3, `execute` completes inside its first poll; on 5.3.0
   a pending write yields and dropping its future does not cancel the native write;
   unpolled execution remains lazy; dropping `signal_next` stalls the observer; the acked
   bridge paces delivery;
@@ -73,7 +73,7 @@ Clippy and 51 tests. The 5.2.0 compatibility rerun passed the minimal app, Clipp
   attachments with and without the `ATTACHMENT` declaration.
 - **patterns.rs / reference_samples.rs** — the published code runs: the guard, the
   observer bridge, `spawn_blocking`, shared state, shutdown, typed queries, upserts,
-  a PN-counter transaction, subscriptions (including all four rc5 priorities and
+  a PN-counter transaction, subscriptions (including all four 5.3.0 priorities and
   replacement), `Differ`, attachments, presence, logging, disk usage, error matching,
   transports, the test harness and support bundles (5.2.0+; asserted absent on older
   lines). Priority tests inspect local handles, not network scheduling; the login test

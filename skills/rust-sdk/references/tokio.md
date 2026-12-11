@@ -14,7 +14,7 @@
 
 Every code block marked *generated* is copied by the repository's snippet tool from a
 test file that the fixture script compiles, lints (`clippy -D warnings`) and runs against
-5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5. The thread and cancellation facts quoted here are
+5.0.4, 5.1.0, 5.2.0 and 5.3.0. The thread and cancellation facts quoted here are
 assertions in that suite; changed 5.3 execution behavior is called out explicitly.
 
 ## The model in one paragraph
@@ -273,8 +273,8 @@ request future — is a defect, not a cancellation:
 
 | Future | What cancelling it does |
 |---|---|
-| `Ditto::open` (5.0.4–5.3.0-rc.5) | Process aborts when the open completes (SIGABRT). |
-| `Store::transaction` / `transaction_with_options` (5.0.4–5.3.0-rc.5) | Later transactions never start (hang). |
+| `Ditto::open` (5.0.4–5.3.0) | Process aborts when the open completes (SIGABRT). |
+| `Store::transaction` / `transaction_with_options` (5.0.4–5.3.0) | Later transactions never start (hang). |
 | `Store::execute` before 5.3.0 | Nothing: it already finished inside its first poll. |
 | `Store::execute` on 5.3.0+ | Dropping a polled, pending future abandons its result but does not cancel the native write; an unpolled future submits nothing. |
 

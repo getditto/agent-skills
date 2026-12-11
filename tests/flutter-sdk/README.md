@@ -4,7 +4,7 @@ Verification for `skills/flutter-sdk`. The pins live in `versions.json` and `.fv
 every fixture, script and CI job reads them from there.
 
 ```json
-{"flutter": "3.50.0", "flutter_lints": "6.0.0", "lines": {"4.14": "4.14.7", "5.0": "5.0.4", "5.1": "5.1.0", "5.2": "5.2.0"}}
+{"flutter": "3.50.0", "flutter_lints": "6.0.0", "lines": {"4.14": "4.14.7", "5.0": "5.0.4", "5.1": "5.1.0", "5.2": "5.2.0", "5.3": "5.3.0"}}
 ```
 
 ## Contents
@@ -27,7 +27,7 @@ dependency-age policy is that a pinned tool must be at least 72 hours old.
 | `ditto_live` 5.0 line | 5.0.4 | 2026-11-10 | Newest stable 5.0.x; not retracted |
 | `ditto_live` 5.1 line | 5.1.0 | 2026-08-19 | Newest stable 5.1.x; not retracted |
 | `ditto_live` 5.2 line | 5.2.0 | 2026-10-27 | Newest stable (pub.dev `latest`); not retracted |
-| `ditto_live` 5.3 line | 5.3.0-rc.5 | 2026-12-08 | The release candidate this skill's 5.3 knowledge is verified against; not retracted. Pin it explicitly — `flutter pub add` resolves 5.2.0, the newest stable |
+| `ditto_live` 5.3 line | 5.3.0 | 2026-12-08 | The release this skill's 5.3 knowledge is verified against; not retracted, and `flutter pub add` now resolves it as latest stable |
 | Flutter | 3.50.0 (Dart 3.14.0) | 2026-11-11 | Newest stable on the macOS release manifest that is at least 72 hours old |
 | `flutter_lints` | 6.0.0 | 2025-05-27 | Newest stable on pub.dev; needs Dart `^3.8.0`, which Dart 3.14.0 satisfies |
 
@@ -42,10 +42,10 @@ manifest:
 | 5.0.4 | `flutter: ">=3.19.0"`, `sdk: '>=3.3.0 <4.0.0'` | 3.19.0 (Dart 3.3.0) |
 | 5.1.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
 | 5.2.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
-| 5.3.0-rc.5 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
+| 5.3.0 | `flutter: ">=3.19.0"`, `sdk: '>=3.5.4 <4.0.0'` | 3.24.4 (Dart 3.5.4) |
 
 These floors come from the published pubspecs; only Flutter 3.50.0 was executed.
-Pre-release versions other than the pinned 5.3.0-rc.5 (`-dev`, `-experimental`,
+Pre-release versions other than the pinned 5.3.0 (`-dev`, `-experimental`,
 `-preview`) and ditto HEAD are not documented.
 
 The fixture packages (`minimal_app`, `snippet_check`) declare `sdk: ^3.8.0`, the floor
@@ -309,7 +309,7 @@ default logging.
 | 5.0.4 | `init_once` (1 test), `v50` (43) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
 | 5.1.0 | `init_once` (1), `v50` (43), `v51` (7) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
 | 5.2.0 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4) | `v50` 42 of 43 in the full `run-probes.sh` run: the first version of `system_info_test.dart` failed; its corrected version passed alone (2026-11-18) and in CI; everything else passed. Ditto logging disabled in the harness (see Finding 1) |
-| 5.3.0-rc.5 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4), `v53` (6) | pass, 2026-12-10 (macOS, `run-fixture.sh ... 5.3 integration_test/probes/init_once integration_test/probes/v53`; the older directories run in CI's 5.3 leg). Ditto logging disabled in the harness (see Finding 1). The `v53` probes: the Data Streams guard message (names both `ngn_data_streams_enabled` and the active sync session), sync-not-started with the parameter set, use-after-close (`ditto.dataStreams` throws `DittoClosedException`; an endpoint held from before the close throws `DittoException(Attempted to use a DataStreamsEndpoint after it was closed.)`), a two-peer Data Streams round-trip (TCP loopback, reliable topic, `send` → `sent`, reply received), and the two subscription-priority probes |
+| 5.3.0 | `init_once` (1), `v50` (43), `v51` (7), `v52` (4), `v53` (6) | pass, 2026-12-10 (macOS, `run-fixture.sh ... 5.3 integration_test/probes/init_once integration_test/probes/v53`; the older directories run in CI's 5.3 leg). Ditto logging disabled in the harness (see Finding 1). The `v53` probes: the Data Streams guard message (names both `ngn_data_streams_enabled` and the active sync session), sync-not-started with the parameter set, use-after-close (`ditto.dataStreams` throws `DittoClosedException`; an endpoint held from before the close throws `DittoException(Attempted to use a DataStreamsEndpoint after it was closed.)`), a two-peer Data Streams round-trip (TCP loopback, reliable topic, `send` → `sent`, reply received), and the two subscription-priority probes |
 
 Other targets: Linux and Windows run the same directories in CI on 5.2.0; the Android
 emulator and the iOS Simulator run `v50/store_test.dart` and `v50/observers_test.dart`
@@ -514,7 +514,7 @@ macOS 27.2.1 arm64. Every probe ID's outcome, with build mode and version, is in
 | 5.1.0 | `web_all_test.dart` (12), `web_51_test.dart` (2), `web_license_test.dart` (1) | debug (DDC), `flutter drive` | pass |
 | 5.0.4 | `web_all_test.dart` (12), `web_license_test.dart` (1) | debug (DDC), `flutter drive` | pass |
 | 5.2.0, 5.1.0 | `web-probe.py` (7 probes) | release: dart2js, dart2wasm | pass; the dart2wasm probes assert the defect in [SDK defects](#sdk-defects-the-fixture-records-2026-11-17) |
-| 5.3.0-rc.5 | `web_53_test.dart` (3: `bindTopic` and `connect` throw `sync UnsupportedError: Ditto Data Streams are not supported by the JavaScript Ditto SDK.`, `dataStreams.close` is a no-op), 2026-12-10 | debug (DDC), `flutter drive`, Google Chrome 158.0.8127.108 | pass |
+| 5.3.0 | `web_53_test.dart` (3: `bindTopic` and `connect` throw `sync UnsupportedError: Ditto Data Streams are not supported by the JavaScript Ditto SDK.`, `dataStreams.close` is a no-op), 2026-12-10 | debug (DDC), `flutter drive`, Google Chrome 158.0.8127.108 | pass |
 | all | Firefox, Safari, Edge; a hosted CDN | — | not run |
 
 - **The published `enablePeerToPeer` gate** (region `flutter-web-1`, in

@@ -90,7 +90,7 @@ Wrong/right diagnosis: [anti-patterns](references/anti-patterns.md).
 ## Version differences
 
 [Version table](references/versions.md) records the v4/v5 split, 5.1 DQL additions,
-5.2 config options, 5.3 RC priority/encryption/cleanup changes, and persistence migration
+5.2 config options, 5.3 GA priority/encryption/cleanup changes, and persistence migration
 boundaries. Do not infer a JS API from Swift/Kotlin availability or unreleased source.
 
 ## References

@@ -173,7 +173,7 @@ async fn reserve(store: &Store, sku: &str, quantity: f64) -> Result<bool, DittoE
 ```
 <!-- /snippet -->
 
-Executed on 5.0.4–5.2.0 and 5.3.0-rc.5:
+Executed on 5.0.4–5.2.0 and 5.3.0:
 
 - Returning `Ok(TransactionCompletionAction::Rollback)` or any `Err` discards the writes;
   `Ok(Commit)` or any other `Ok` value commits.

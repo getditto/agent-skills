@@ -80,11 +80,11 @@ iOS or Android device with radios, Linux AArch64, Firefox, Safari, Edge.
 
 ### iOS and macOS: CocoaPods and Swift Package Manager
 
-Through 5.2.0 `ditto_live` supports CocoaPods only. **5.3.0-rc.5 also ships Swift
+Through 5.2.0 `ditto_live` supports CocoaPods only. **5.3.0 also ships Swift
 Package Manager manifests** (`ios/ditto_live/Package.swift` and
 `macos/ditto_live/Package.swift`, a `ditto-live` library with a `DittoCore`
 binary target downloaded from software.ditto.live; the macOS manifest's platform
-is 12, matching the podspec). A 5.3.0-rc.5 macOS debug build with the Podfile
+is 12, matching the podspec). A 5.3.0 macOS debug build with the Podfile
 still present succeeded and printed only Flutter's advisory to deintegrate
 CocoaPods (executed: `All plugins found for macos are Swift Packages, but your
 project still has CocoaPods integration`); an iOS SPM build was not run. On

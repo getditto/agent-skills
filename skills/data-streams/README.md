@@ -6,7 +6,7 @@ the concepts and lifecycle for every SDK that has the API; per-language spelling
 the SDK skills.
 
 **Language-agnostic.** Per-language code: [`kotlin-sdk`](../kotlin-sdk/references/data-streams.md),
-[`swift-sdk`](../swift-sdk/references/data-streams.md), [`flutter-sdk`](../flutter-sdk/references/preview.md#data-streams-530-rc5-native-preview)
+[`swift-sdk`](../swift-sdk/references/data-streams.md), [`flutter-sdk`](../flutter-sdk/references/preview.md#data-streams-530-native-preview)
 and [`js-react-native`](../js-react-native/SKILL.md#data-streams-public-preview-native-53).
 
 ## What's inside
@@ -45,7 +45,7 @@ process over a TCP loopback listener with NGN enabled:
 - `tests/swift-sdk/Tests/SwiftSDKSkillTests/DataStreamsTests.swift` (macOS, 5.2.0; compiled
   only when the fixture is pinned to 5.2.0).
 - `tests/flutter-sdk/minimal_app/integration_test/probes/v53/data_streams_53_test.dart`
-  (macOS, 5.3.0-rc.5): setup guards, use-after-close and a reliable two-way round-trip.
+  (macOS, 5.3.0): setup guards, use-after-close and a reliable two-way round-trip.
   The Chrome probe separately verifies the Web `UnsupportedError` boundary.
 
 The Kotlin and Swift fixtures prove: bytes round-trip both ways on one reliable stream; `sendAndForget`

@@ -12,8 +12,8 @@
 - [Cross-version reference](#cross-version-reference)
 - [CAP-19 v4 to v5 migration, API and on-disk store](#cap-19-v4-to-v5-migration-api-and-on-disk-store)
 
-**This file owns version differences through SDK 5.2.0 plus the 5.3.0-rc.5 release
-candidate** (baselines **4.14.6**, **5.0.3**, **5.1.0**, **5.2.0**, **5.3.0-rc.5**).
+**This file owns version differences through SDK 5.2.0 plus the 5.3.0 release
+candidate** (baselines **4.14.6**, **5.0.3**, **5.1.0**, **5.2.0**, **5.3.0**).
 Historical tables keep their original execution evidence; [sdk-5.2.md](sdk-5.2.md)
 and [sdk-5.3.md](sdk-5.3.md) own the new APIs.
 
@@ -30,7 +30,7 @@ Read the pin before writing any Ditto code:
 - **At runtime:** `Ditto.version`.
 
 For new apps/POCs, resolve the latest stable SwiftPM release; **5.2.0 is the latest
-known stable baseline** and **5.3.0-rc.5 is a release candidate**, not permanent
+known stable baseline** and **5.3.0 is the latest stable release**, not permanent
 recommendations. Preserve existing pins. See [setup.md](setup.md),
 [sdk-5.2.md](sdk-5.2.md) and [sdk-5.3.md](sdk-5.3.md).
 
@@ -39,7 +39,7 @@ recommendations. Preserve existing pins. See [setup.md](setup.md),
 | [4.14.x](#414x) | LTS. Pin **4.14.6**. | `disableSyncWithV3()` before mutating DQL; no `Sendable` conformances |
 | [5.0.x](#50x) | Supported. Pin **5.0.3**. | `deliverOn:` is ignored — hop explicitly in observer handlers |
 | [5.2.x](#52x) | Latest known stable baseline; resolve latest stable for new apps. | Encryption, deleteStore, startup parameters; Data Streams preview |
-| [5.3.x](#53x) | Release candidate **5.3.0-rc.5**; may change before 5.3.0 final. | Subscription priorities, nonblocking `execute`/`login`, classified login errors |
+| [5.3.x](#53x) | Stable **5.3.0**. | Subscription priorities, nonblocking `execute`/`login`, classified login errors |
 | [5.1.x](#51x) | Historical baseline **5.1.0**. | `arm64` only; 5 MiB per-document limit |
 
 ---
@@ -241,10 +241,9 @@ Swift SPI in [data-streams.md](data-streams.md).
 
 ## 5.3.x
 
-**Release candidate: 5.3.0-rc.5.** Not a stable baseline; anything may change
-before 5.3.0 final. Adds subscription priorities, nonblocking async
+**Latest stable release: 5.3.0.** Adds subscription priorities, nonblocking async
 `execute`/`login` and classified login errors. Call shapes, evidence limits
-(full RC leg of 114 tests plus the minimal app passed on macOS; every supported
+(full 5.3.0 leg of 114 tests plus the minimal app passed on macOS; every supported
 Apple platform compiled, iOS device with code signing disabled, but no
 physical-device run or radio behavior; login probes fed by a mocked rejecting
 server) and the DQL-side links are in [sdk-5.3.md](sdk-5.3.md).
@@ -268,7 +267,7 @@ before any Ditto API returns. Unset it or set `NO_COLOR=true`; see [testing.md](
 SwiftPM: `https://github.com/getditto/DittoSwiftPackage`. The
 version pin changes the package's shape, not its identity.
 
-| | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 | 5.3.0-rc.5 |
+| | 4.14.6 | 5.0.3 | 5.1.0 / 5.2.0 | 5.3.0 |
 |---|---|---|---|---|
 | `swift-tools-version` in the package manifest | `5.8.1` | `6.0` | `6.0` | `6.2` |
 | Library products | `DittoSwift` **and** `DittoObjC` | `DittoSwift` | `DittoSwift` | `DittoSwift` |
@@ -284,7 +283,7 @@ Sources: `Package.swift` at each DittoSwiftPackage tag, and
 From the `Info.plist` of each published XCFramework. A declared SPM platform is not a
 shipped binary slice, and the two disagree for tvOS.
 
-| Slice | 4.14.6 | 5.0.3 | 5.1.0+ (including 5.3.0-rc.5) |
+| Slice | 4.14.6 | 5.0.3 | 5.1.0+ (including 5.3.0) |
 |---|---|---|---|
 | `macos` | `arm64`, `x86_64` | `arm64`, `x86_64` | **`arm64` only** |
 | `ios` (device) | `arm64` | `arm64` | `arm64` |
@@ -318,7 +317,7 @@ Host: `https://software.ditto.live`. The path is `/cocoa/` up to 5.0.x and `/swi
 
 | Version | Browsable reference | Per-symbol DocC JSON |
 |---|---|---|
-| 5.1.0 and later (including 5.3.0-rc.5) | `…/swift/DittoSwift/<version>/api-reference/documentation/dittoswift/` | `…/swift/DittoSwift/<version>/api-reference/data/documentation/dittoswift/<symbol>.json` |
+| 5.1.0 and later (including 5.3.0) | `…/swift/DittoSwift/<version>/api-reference/documentation/dittoswift/` | `…/swift/DittoSwift/<version>/api-reference/data/documentation/dittoswift/<symbol>.json` |
 | 5.0.3 | `…/cocoa/DittoSwift/5.0.3/api-reference/documentation/dittoswift/` | `…/cocoa/DittoSwift/5.0.3/api-reference/data/documentation/dittoswift/<symbol>.json` |
 | 4.14.6 | `…/cocoa/DittoSwift/4.14.6/api-reference/` | not published |
 

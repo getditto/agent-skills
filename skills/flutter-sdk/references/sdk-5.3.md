@@ -1,7 +1,7 @@
-# New in Flutter SDK 5.3.0-rc.5
+# New in Flutter SDK 5.3.0
 
-From the ditto_live 5.3.0-rc.5 pub package (`lib/src/`). 5.3.0 is a release candidate:
-anything here may change before 5.3.0 final. Cross-line tables and migration guidance
+From the ditto_live 5.3.0 pub package (`lib/src/`). 5.3.0 is the latest stable
+release. Cross-line tables and migration guidance
 remain in [versions.md](versions.md).
 
 - **Subscription priorities.** `registerSubscription` gained an `options:
@@ -13,9 +13,9 @@ remain in [versions.md](versions.md).
   <https://docs.ditto.live/sdk/latest/sync/syncing-data>. Reading `priority`
   throws if the native subscription holds a value this SDK does not know.
 - **Preview Data Streams** through `ditto.dataStreams`, native only
-  ([preview.md](preview.md#data-streams-530-rc5-native-preview)).
+  ([preview.md](preview.md#data-streams-530-native-preview)).
 - **Native `execute` is asynchronous without a worker isolate.** 5.2.0 ran each
-  call on a per-`Ditto` worker isolate; 5.3.0-rc.5 submits the query to core
+  call on a per-`Ditto` worker isolate; 5.3.0 submits the query to core
   asynchronously on the calling isolate's event loop
   (`dittoffiTryExecStatement`, `bridge/native/store.dart`). Consequences: a slow
   query no longer queues later ones behind it (the `system:data_sync_info` hang
@@ -25,7 +25,7 @@ remain in [versions.md](versions.md).
 - **`close()` rejects pending `execute` Futures** instead of leaving them to fail
   on their next pointer use, awaits native shutdown, and no longer tears down the
   native log callback (native logging is process-global across instance shutdown
-  on 5.3.0-rc.5; on 5.1.0 and 5.2.0 `close()` cleared `customLogCallback`). Do
+  on 5.3.0; on 5.1.0 and 5.2.0 `close()` cleared `customLogCallback`). Do
   not `await close()` from a `transaction` callback: shutdown may wait for that
   transaction (dartdoc, `ditto.dart`).
 - **Classified login failures.** `AuthResponse.exception` can now be a
@@ -52,16 +52,16 @@ remain in [versions.md](versions.md).
 
 ## Behaviour that changed between lines
 
-| Behaviour | 5.0.x | 5.1.0 | 5.2.0 | 5.3.0-rc.5 | Evidence |
+| Behaviour | 5.0.x | 5.1.0 | 5.2.0 | 5.3.0 | Evidence |
 |---|---|---|---|---|---|
-| V1 observer without `onChange` starts | at registration | on first `listen` | on first `listen` | on first `listen` | executed (≤5.2.0); source (5.3.0-rc.5) |
+| V1 observer without `onChange` starts | at registration | on first `listen` | on first `listen` | on first `listen` | executed (≤5.2.0); source (5.3.0) |
 | V1 observer, and `SyncSubscription`, `isCancelled` after `close()` | `false` | `true` | `true` | `true` | executed (≤5.2.0) |
 | V1 `cancel()` after `close()` | throws `DittoClosedException` | no-op | no-op | no-op | source |
-| `close()` resets `DittoLogger.customLogCallback` | no | yes | yes | no: native logging is process-global across instance shutdown | source (5.3.0-rc.5, `ditto.dart`); executed (≤5.2.0) |
+| `close()` resets `DittoLogger.customLogCallback` | no | yes | yes | no: native logging is process-global across instance shutdown | source (5.3.0, `ditto.dart`); executed (≤5.2.0) |
 | `setAllPeerToPeerEnabled(false)` | leaves AWDL / Wi-Fi Aware on | correct | correct | correct | source |
-| `execute` on native | new isolate per call | per-`Ditto` worker isolate | worker isolate | asynchronous on the calling isolate, no worker isolate | source (5.3.0-rc.5, `bridge/native/store.dart`) |
+| `execute` on native | new isolate per call | per-`Ditto` worker isolate | worker isolate | asynchronous on the calling isolate, no worker isolate | source (5.3.0, `bridge/native/store.dart`) |
 | `logout()` | logs out | also stops sync | also stops sync; `cleanup` | also stops sync; `cleanup` | source |
-| Default persistence root | Documents | Documents | Application Support (reads an existing Documents store in place) | same (source: unchanged in 5.3.0-rc.5) | executed (5.1.0 → 5.2.0; a fresh 5.2.0 open on macOS only) |
+| Default persistence root | Documents | Documents | Application Support (reads an existing Documents store in place) | same (source: unchanged in 5.3.0) | executed (5.1.0 → 5.2.0; a fresh 5.2.0 open on macOS only) |
 | Web: enabling a P2P transport throws from | `updateTransportConfig` | `updateTransportConfig` | `sync.start()` | not run | executed |
 | `experimental.passphrase` | accepted | accepted | rejected with `DittoException` | rejected (source: the validation is unchanged) | executed |
 | Hot restart, re-open of the same directory | `File already locked` | `Ditto.open` hangs | `File already locked` | not run | executed (macOS) |

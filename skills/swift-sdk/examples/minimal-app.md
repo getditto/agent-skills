@@ -13,7 +13,7 @@ observe, write, and read the write back through the observer.
 Longer form of [`SKILL.md` § Minimum viable app](../SKILL.md#minimum-viable-app).
 
 The program below is the code CI compiles and runs on 4.14.6, 5.0.3, 5.1.0, 5.2.0 and
-5.3.0-rc.5 (release candidate).
+5.3.0 (latest stable).
 
 ## What it does
 

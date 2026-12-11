@@ -4,11 +4,11 @@ Every claim in the Swift SDK skill marked **executed** was produced here. The sa
 sources build and run against Ditto **4.14.6**, **5.0.3** and **5.1.0**, and compile for
 macOS, the iOS Simulator, an iOS device and Mac Catalyst. **5.2.0** additionally covers
 raw-key encryption/reopen/deletion, startup parameters, JSON boolean binding and
-Data Streams preview. **5.3.0-rc.5** (release candidate) additionally covers the
+Data Streams preview. **5.3.0** (latest stable) additionally covers the
 `SDK53Tests` probes: subscription priorities, nonblocking async `execute`/`login`,
 and classified login failures against an intentionally mocked rejecting loopback
-server — the full RC leg (114 tests plus the minimal app) passed on macOS, and
-`build-platforms.sh 5.3.0-rc.5` compiled every supported Apple platform (iOS
+server — the full 5.3.0 leg (114 tests plus the minimal app) passed on macOS, and
+`build-platforms.sh 5.3.0` compiled every supported Apple platform (iOS
 device with code signing disabled); no physical-device execution or radio
 behavior. Fixed
 fixture pins are reproducible evidence; generated customer
@@ -24,7 +24,7 @@ Sources/
   PersistenceProbe/                    writes/reads a store for the cross-version matrix
 Tests/SwiftSDKSkillTests/              API, lifecycle and version tests, plus
                                        DataStreamsTests and SDK52Tests for 5.2.0,
-                                       SDK53Tests for 5.3.0-rc.5 (DITTO_53)
+                                       SDK53Tests for 5.3.0 (DITTO_53)
 scripts/
   run.sh                               build, verify the pin, sign, run the tests,
                                        and assert the minimal app's output
@@ -38,7 +38,7 @@ scripts/
 ## Prerequisites
 
 - macOS on Apple silicon, Xcode 16 or later for the stable pins (verified on Xcode 27 /
-  Swift 6.4). The 5.3.0-rc.5 package uses Swift tools 6.2 and therefore needs Xcode 26+.
+  Swift 6.4). The 5.3.0 package uses Swift tools 6.2 and therefore needs Xcode 26+.
   5.1.0 and later ship no `x86_64` slice, so an Intel Mac cannot run those legs.
 - `DITTO_OFFLINE_LICENSE` in the gitignored repo-root `.env` — copy `.env-sample`.
   Everything here runs offline-only and the SDK will not accept work without it.
@@ -55,25 +55,26 @@ Environment variables already set take precedence over `.env`, matching
 cd tests/swift-sdk
 
 ./scripts/run.sh 5.1.0                  # tests on one version
-./scripts/run.sh --all                  # 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0-rc.5 in sequence
+./scripts/run.sh --all                  # 4.14.6, 5.0.3, 5.1.0, 5.2.0 and 5.3.0 in sequence
 ./scripts/run.sh 5.2.0                  # includes Data Streams and SDK52 tests
-./scripts/run.sh 5.3.0-rc.5             # release candidate; adds the SDK53 probes
+./scripts/run.sh 5.3.0             # latest stable; adds the SDK53 probes
 ./scripts/run.sh 5.1.0 --app            # tests, then the minimal app
 ./scripts/run.sh 5.1.0 --app --offline  # force the app's offline mode
 
 ./scripts/build-platforms.sh --all      # 16 builds: 4 stable versions x 4 platforms
-./scripts/build-platforms.sh 5.3.0-rc.5 # RC platform compiles (not in --all)
+./scripts/build-platforms.sh 5.3.0 # GA platform compiles (not in --all)
 ./scripts/persistence-matrix.sh         # cross-version on-disk behaviour
 python3 -m unittest discover -s . -p 'test_*.py'  # fast runner/packaging checks
 ```
 
-The 5.3.0-rc.5 leg runs in `run.sh --all` and the RC platform compiles ran green
+The 5.3.0 leg runs in `run.sh --all` and the GA platform compiles ran green
 locally (macOS AppKit, iOS Simulator, iOS device with code signing disabled, Mac
 Catalyst, all arm64) — compile-only; no physical-device execution. The starter job
-stays off the RC: `test-starter.py` and its CI matrix accept stable releases only.
+runs stable releases only, and now includes 5.3.0; `test-starter.py` and its CI
+matrix accept stable releases.
 `create-swift-app.py` accepts an explicit `major.minor.patch-rc.N` pin without a
 network lookup, while its default remains the latest stable tag;
-`build-platforms.sh --all` covers the four stable lines. The RC login probes are
+`build-platforms.sh --all` covers the four stable lines. The GA login probes are
 fed by the fixture's intentionally mocked loopback server
 that rejects credentials — no real Portal login is involved.
 

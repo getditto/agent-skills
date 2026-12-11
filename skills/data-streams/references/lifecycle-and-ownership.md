@@ -3,7 +3,7 @@
 Every Data Streams handle is a native resource the app owns. This file says which handle
 lives how long, who closes it, and in what order. Sources: the Data Streams guide
 (<https://docs.ditto.live/sdk/latest/sync/data-streams>), the Kotlin 5.2.0, Swift 5.2.0,
-Flutter 5.3.0-rc.5 and React Native 5.3.0-rc.5 public declarations, and the Kotlin and Swift
+Flutter 5.3.0 and React Native 5.3.0 public declarations, and the Kotlin and Swift
 two-peer fixtures CI runs (items marked **executed**).
 
 ## The handles

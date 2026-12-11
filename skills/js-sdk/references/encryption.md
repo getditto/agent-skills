@@ -72,6 +72,6 @@ a newly persisted key.
 platform APIs if the product requires it. Close every attachment handle after use. Closing
 a handle does not delete the stored attachment.
 
-Sources: `@dittolive/ditto@5.3.0-rc.5` `types/ditto.d.ts` and the
-[5.3 RC encryption guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/security/encryption-at-rest).
+Sources: `@dittolive/ditto@5.3.0` `types/ditto.d.ts` and the
+[5.3 GA encryption guide](https://docs.ditto.live/sdk/latest/security/encryption-at-rest).
 The Node fixture executes these paths; React Native requires an on-device run.

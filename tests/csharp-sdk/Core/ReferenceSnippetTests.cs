@@ -383,7 +383,7 @@ public class ReferenceSnippetTests
         var observer = ditto.DiskUsage.Observe(usage =>
             Console.WriteLine($"store size: {usage.SizeInBytes} bytes"));
         observer.Stop();
-        observer.Stop(); // safe on 5.3.0-rc.5, including the Dispose that follows
+        observer.Stop(); // safe on 5.3.0, including the Dispose that follows
         observer.Dispose();
         // snippet:end csharp-observability-disk-usage
         await Task.CompletedTask;

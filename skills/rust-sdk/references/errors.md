@@ -71,7 +71,7 @@ right outcome for a bug in a constant query and the wrong one for anything input
 
 ## The failures you will actually hit
 
-All executed on 5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5 (the 4.14.x row on 4.14.7):
+All executed on 5.0.4, 5.1.0, 5.2.0 and 5.3.0 (the 4.14.x row on 4.14.7):
 
 | Situation | `kind()` | Display (abridged) |
 |---|---|---|

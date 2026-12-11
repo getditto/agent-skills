@@ -13,8 +13,8 @@ const version = process.env.DITTO_SDK_VERSION || "5.2.0";
 const sdk = await loadSdk(version);
 await sdk.init();
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), "ditto-scoped-joins-"));
-// The RC's native async queries do not keep Node's event loop alive by themselves.
-const keepAlive = version === "5.3.0-rc.5" ? setInterval(() => {}, 1000) : null;
+// The GA's native async queries do not keep Node's event loop alive by themselves.
+const keepAlive = version === "5.3.0" ? setInterval(() => {}, 1000) : null;
 let ditto;
 const root = path.resolve(import.meta.dirname, "../..");
 const read = file => fs.readFileSync(path.join(root, "skills/data-modeling/examples", file), "utf8");

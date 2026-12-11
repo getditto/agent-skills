@@ -33,7 +33,7 @@ preview status, runtime and version floor whenever recommending it.
 Read only the reference the task needs; per-language code is in
 [`kotlin-sdk/references/data-streams.md`](../kotlin-sdk/references/data-streams.md),
 [`swift-sdk/references/data-streams.md`](../swift-sdk/references/data-streams.md),
-[`flutter-sdk/references/preview.md`](../flutter-sdk/references/preview.md#data-streams-530-rc5-native-preview) and
+[`flutter-sdk/references/preview.md`](../flutter-sdk/references/preview.md#data-streams-530-native-preview) and
 [`js-react-native/SKILL.md`](../js-react-native/SKILL.md#data-streams-public-preview-native-53).
 
 ## When to use streams, and when not
@@ -152,7 +152,7 @@ When nothing arrives, check in this order and stop at the first failure
 | Design rules before writing code | [best-practices.md](best-practices.md) |
 | Kotlin code | [kotlin-sdk/references/data-streams.md](../kotlin-sdk/references/data-streams.md) |
 | Swift code (5.2.0+) | [swift-sdk/references/data-streams.md](../swift-sdk/references/data-streams.md) |
-| Native Flutter code (5.3.0+) | [flutter-sdk/references/preview.md](../flutter-sdk/references/preview.md#data-streams-530-rc5-native-preview) |
+| Native Flutter code (5.3.0+) | [flutter-sdk/references/preview.md](../flutter-sdk/references/preview.md#data-streams-530-native-preview) |
 | React Native code (5.3.0+) | [js-react-native/SKILL.md](../js-react-native/SKILL.md#data-streams-public-preview-native-53) |
 
 ## SDK 5.2.0 parameter names

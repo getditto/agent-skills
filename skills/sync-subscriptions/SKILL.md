@@ -120,6 +120,6 @@ cloud connectivity alone does not establish complete data coverage.
 
 - [Syncing Data](https://docs.ditto.live/key-concepts/syncing-data): concepts.
 - [Managing Subscriptions](https://docs.ditto.live/sdk/latest/sync/syncing-data): SDK calls.
-- [Subscription Priority (5.3 RC draft)](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority): 5.3+ scheduling and monitoring.
+- [Subscription Priority (5.3 GA)](https://docs.ditto.live/sdk/latest/sync/subscription-priority): 5.3+ scheduling and monitoring.
 - [Sync Handling](https://docs.ditto.live/best-practices/sync-handling): operations.
 - [Stateful Subscription Performance](https://docs.ditto.live/stateful-subscriptions): LIMIT/ORDER BY costs.

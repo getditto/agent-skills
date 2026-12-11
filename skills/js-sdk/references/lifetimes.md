@@ -48,5 +48,5 @@ signal only after processing and result closure in `finally`. The cross-version 
 uses `cancel()` so it still runs on 5.0–5.2; 5.3-only owners can use `close()` and handle
 its promise. Always unmount consumers and drain application work before closing Ditto.
 
-Sources: `@dittolive/ditto@5.3.0-rc.5` `types/ditto.d.ts` and the
-[5.3 draft release notes](https://ditto-248bc0d1-releases-5-3.mintlify.site/release-notes).
+Sources: `@dittolive/ditto@5.3.0` `types/ditto.d.ts` and the
+[5.3 release notes](https://docs.ditto.live/release-notes).

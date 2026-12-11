@@ -10,7 +10,7 @@
 - [Retry, surface, or fail](#retry-surface-or-fail)
 
 For 5.2.0 additions and migration changes, read [sdk-5.2.md](sdk-5.2.md). For the
-5.3.0-rc.5 release candidate — classified
+5.3.0 — classified
 `DittoError.authenticationError(.credentialsRejected / .retryableOrUnknown)`
 login reasons — read [sdk-5.3.md](sdk-5.3.md).
 
@@ -83,7 +83,7 @@ instance with no `auth.expirationHandler` installed throws this. Install the han
 first ([connect.md](connect.md#cap-04-authentication-and-identity)).
 
 `.failedToAuthenticate` — the credential was rejected. Retrying with the same token will
-not help; get a new one. This case is deprecated on 5.3.0-rc.5. Async login there uses
+not help; get a new one. This case is deprecated on 5.3.0. Async login there uses
 `.credentialsRejected(message:clientInfoJSON:)` for rejected credentials and
 `.retryableOrUnknown(message:clientInfoJSON:)` for transient or unknown failures; branch
 on those cases rather than message text ([sdk-5.3.md](sdk-5.3.md)).
@@ -130,7 +130,7 @@ and the fix is always in the calling code.
 |---|---|
 | `store.registerObserver`, `store.execute` | the owning `Ditto` has been released — **v5 only**. On 4.14.6 these two throw `useAfterCloseError` |
 | `store.fetchAttachment`, `sync.start` / `stop` / `isActive`, `sync.registerSubscription`, `presence.graph`, `presence.peerMetadata`, `smallPeerInfo.*` | the owning `Ditto` has been released — on **every** line, 4.14.6 included |
-| `store.fetchAttachment(token:)` | **5.2.0 and earlier:** the dictionary is not an attachment token read from a document. On 5.3.0-rc.5 this reports `.storeError(.attachmentTokenInvalid)` instead — pass only tokens the SDK produced |
+| `store.fetchAttachment(token:)` | **5.2.0 and earlier:** the dictionary is not an attachment token read from a document. On 5.3.0 this reports `.storeError(.attachmentTokenInvalid)` instead — pass only tokens the SDK produced |
 | `ditto.transportConfig = …` | Ditto Core rejects the configuration |
 | `DittoDiffer.diff(_:)` | the diff result fails to decode (`try!`) |
 
@@ -151,8 +151,8 @@ same release.
 |---|---|
 | `.queryInvalid`, `.queryArgumentsInvalid`, `.queryNotSupported`, `.transactionReadOnly` | fix the code — retrying is pointless |
 | `.persistenceDirectoryLocked` | fix ownership — one instance per directory |
-| `.licenseTokenExpired`, `.failedToAuthenticate` (deprecated on 5.3.0-rc.5), `.credentialsRejected`, `.expirationHandlerMissing` | surface to the operator or the auth flow; do not loop |
-| `.retryableOrUnknown` (5.3.0-rc.5 async login) | retry with fresh credentials and backoff, then surface |
+| `.licenseTokenExpired`, `.failedToAuthenticate` (deprecated on 5.3.0), `.credentialsRejected`, `.expirationHandlerMissing` | surface to the operator or the auth flow; do not loop |
+| `.retryableOrUnknown` (5.3.0 async login) | retry with fresh credentials and backoff, then surface |
 | `.ioError`, `.unknownError` from a transient write | retry with backoff, then surface |
 | any `fatalError` in the table above | not recoverable at runtime — fix the calling code |
 

@@ -3,7 +3,7 @@
 Subscription priority is available in **Ditto SDK 5.3.0 and later**. It lets each
 receiving peer express the relative urgency of its subscriptions. Language-specific
 registration syntax belongs to each SDK skill; this file owns the sync semantics.
-5.3 RC guide: <https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/subscription-priority>.
+5.3 GA guide: <https://docs.ditto.live/sdk/latest/sync/subscription-priority>.
 
 ## Contents
 
@@ -106,6 +106,6 @@ used. It does not establish completion at every priority. The aggregate
 `documents.last_update_received_time` is the latest known per-priority reception time,
 so recent high-priority traffic can make it look fresh while lower priorities stall.
 
-5.3 RC monitoring guide: <https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/monitoring-progress-per-priority>.
+5.3 GA monitoring guide: <https://docs.ditto.live/sdk/latest/sync/monitoring-progress-per-priority>.
 For the collection's query and strict-mode rules, see
 <https://docs.ditto.live/sdk/latest/sync/monitoring-sync-status#basic-queries>.

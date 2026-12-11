@@ -10,12 +10,12 @@
 - [Configuration](#configuration)
 
 Each entry: the symptom you will see, the wrong form, the right form. Executed on
-5.0.4, 5.1.0, 5.2.0 and 5.3.0-rc.5 unless marked otherwise.
+5.0.4, 5.1.0, 5.2.0 and 5.3.0 unless marked otherwise.
 
 ## Build
 
 **rustc 1.98 or newer.**
-Symptom (4.14.7, 5.0.4, 5.1.0 and 5.2.0 alike; 5.3.0-rc.5 also fails on 1.99.1):
+Symptom (4.14.7, 5.0.4, 5.1.0 and 5.2.0 alike; 5.3.0 also fails on 1.99.1):
 `error[E0690]: transparent struct needs at most one non-trivial field, but has 2` at
 `dittoffi.rs:396` and `:769` in `dittolive-ditto-sys`. 1.97 warns "packages contain code
 that will be rejected by a future version of Rust". Right: a `rust-toolchain.toml` with

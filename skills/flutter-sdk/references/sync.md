@@ -21,7 +21,7 @@ and sync scopes are the `sync-subscriptions` skill if installed, otherwise
 | `ditto.sync.subscriptions` | `Set<SyncSubscription>`, read from the native registry on each access |
 
 From `lib/src/sync.dart` @ `sdk-release-5.2.0`, `sdk-release-5.1.0` and ditto_live
-5.0.4; the `options` and `priority` shapes from the 5.3.0-rc.5 package. Imports:
+5.0.4; the `options` and `priority` shapes from the 5.3.0 package. Imports:
 `package:ditto_live/ditto_live.dart`.
 
 <!-- snippet: flutter-sync-1 -->
@@ -61,7 +61,7 @@ A subscription can request a relative priority for the documents it matches:
 `high` (business-critical), `normal` (the default), `low` (background) or `bulk`
 (syncs after all other data). Omitted, the priority is `normal`, and
 `SyncSubscription.priority` reads the effective value back from the native
-registry (executed on macOS with 5.3.0-rc.5: every value round-trips, and a
+registry (executed on macOS with 5.3.0: every value round-trips, and a
 subscription registered with no options reports `normal`; Linux CI runs the same probe). What a priority
 does to document flow, and per-priority monitoring, is the `sync-subscriptions`
 skill if installed, otherwise
@@ -217,7 +217,7 @@ connected peer in none of 25. So:
   executed here).
 - **The timeout ends your wait, not the query.** On 5.1.0 and 5.2.0 the stuck call holds the
   instance's `execute` worker isolate, so later `store.execute` calls on that `Ditto`
-  queue behind it (source; inference that they then stall). On 5.3.0-rc.5 there is no
+  queue behind it (source; inference that they then stall). On 5.3.0 there is no
   worker isolate (async submission, `bridge/native/store.dart`), so later calls are not
   queued behind it, but the stuck call itself still never completes. On 4.14.x, and on
   5.1.0+ with `Store.experimentalSkipExecuteIsolateOffload`, the query runs on the UI isolate:

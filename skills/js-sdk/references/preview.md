@@ -26,7 +26,7 @@ ditto.sync.start();
 The flag is read once at open; setting it later has no effect. Leave `ngn_sync_enabled`
 at its default `false` for this preview: document and attachment sync continue on the
 existing transports. No TCP listener is required for Data Streams. A development build
-containing the RC native module is required; Metro typechecking or an OTA JS update is
+containing the 5.3.0 native module is required; Metro typechecking or an OTA JS update is
 not native support.
 
 Use the tested [receiver and sender sessions](../assets/5.3/data-streams.ts). The API uses
@@ -50,8 +50,8 @@ agree on reliability.
   application processing.
 
 For semantics and two-peer test design use the `data-streams` concept skill or the
-[5.3 RC preview guide](https://ditto-248bc0d1-releases-5-3.mintlify.site/sdk/latest/sync/data-streams).
-The fixture typechecks the real RC declarations and provides optional native bind/close
+[5.3 GA preview guide](https://docs.ditto.live/sdk/latest/sync/data-streams).
+The fixture typechecks the real 5.3.0 declarations and provides optional native bind/close
 instrumentation. Only a two-device native run establishes byte delivery, reliability,
 backpressure, and transport behavior.
 
@@ -63,6 +63,6 @@ configuration. React Native macOS is a separate CLI target; the Expo iOS/Android
 does not claim macOS support. Node and Electron expose the Data Streams types for source
 compatibility but operations throw unsupported errors.
 
-Sources: `@dittolive/ditto@5.3.0-rc.5` `types/ditto.d.ts`;
+Sources: `@dittolive/ditto@5.3.0` `types/ditto.d.ts`;
 [web compatibility](https://docs.ditto.live/sdk/latest/compatibility/js-web) and the
 [React Native install guide](https://docs.ditto.live/sdk/latest/install-guides/react-native).

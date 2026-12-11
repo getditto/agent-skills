@@ -11,7 +11,7 @@ Use [js-sdk](../js-sdk/SKILL.md) for common APIs. **Browser storage is memory-on
 closing/reloading loses local data. Do not promise IndexedDB, persistent PWA offline
 relaunch, or native mesh radios. Sync uses WebSockets. In 5.3, subscription priority and
 explicit resource cleanup are available, but native encryption at rest, `Ditto.deleteStore`,
-and Data Streams remain unsupported; the RC Chromium suite asserts those boundaries.
+and Data Streams remain unsupported; the 5.3.0 Chromium suite asserts those boundaries.
 
 ## Workflow
 
@@ -51,7 +51,7 @@ complete production auth implementation. A tab refresh is a new memory store.
 
 ## Verification
 
-The browser test drives real Chromium/WASM and React Strict Mode. A separate RC5 test checks
+The browser test drives real Chromium/WASM and React Strict Mode. A separate 5.3.0 test checks
 priority plus unsupported native key import, store deletion and Data Streams. Local query
 success is distinct from remote sync; check an authenticated second peer for the latter.
 Node-only tests cannot establish browser storage or WASM delivery behavior.

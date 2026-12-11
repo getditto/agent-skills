@@ -40,7 +40,7 @@ The SDK owns one internal `CoroutineScope`, created by `dittoCoroutineScope()`
 | API | Where its callback or body runs |
 |---|---|
 | `DittoFactory.create(config)` | Synchronous, on the calling thread. Not `suspend`; there is no async open. |
-| `store.execute`, `store.transaction`, `store.newAttachment`, `store.fetchAttachment` | `suspend`; callable from any dispatcher. On 5.3.0-rc.5, `execute` and `login` suspend without blocking the calling thread ([sdk-5.3.md](sdk-5.3.md)). Do not call blocking APIs from the SDK scope. |
+| `store.execute`, `store.transaction`, `store.newAttachment`, `store.fetchAttachment` | `suspend`; callable from any dispatcher. On 5.3.0, `execute` and `login` suspend without blocking the calling thread ([sdk-5.3.md](sdk-5.3.md)). Do not call blocking APIs from the SDK scope. |
 | `store.registerObserver { result -> }` | **Launched on the SDK scope for every event** — the FFI callback does `scope.launch { handler(result) }` **[source-verified]**. Main thread on Android. |
 | `store.collect { result -> }` | Same: `collect` is `suspendCancellableCoroutine` around `registerObserver`, with no context switch **[source-verified]**. The *calling* coroutine only suspends and owns cancellation. |
 | `store.observe { result -> }` transform | Same as `collect`: `observe` is `callbackFlow { collect(…) { send(transform(it)) } }.buffer(RENDEZVOUS)` **[source-verified]**. Downstream operators and the collector run in the **collector's** context. |
@@ -130,7 +130,7 @@ reads the producer's context, so the transform's dispatcher is the SDK's, not
 this hand-off; see [observers.md](observers.md#back-pressure-what-the-source-actually-does).
 
 Established from the published 5.1.0 bytecode and **executed**: on JVM (5.0.3, 5.1.0,
-5.2.0 and 5.3.0-rc.5, CI) a transform that records `Thread.currentThread().name` under
+5.2.0 and 5.3.0, CI) a transform that records `Thread.currentThread().name` under
 `.flowOn(newSingleThreadContext("probe"))` reports a `DefaultDispatcher-worker` thread,
 never `probe`; on a Pixel 10a the same transform under `.flowOn(Dispatchers.IO)`
 reports `main`.
