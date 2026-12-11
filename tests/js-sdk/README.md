@@ -127,5 +127,5 @@ are local execution, not a claim that remote CI already ran.
 The starter's scene opt-in is required with Xcode 27. Its scoped Kotlin compiler plugin
 aligns Expo 57's root compiler with Ditto's Kotlin 2.3 metadata; prebuild assertions
 check both the property and root dependency. Expo 58.0.22 / RN 0.88.1 failed Ditto
-5.2.0 native iOS compilation because GATCxxBridge.runtime was removed, so the starter
+5.2.0 native iOS compilation because RCTCxxBridge.runtime was removed, so the starter
 uses the tested 57/0.86 pair. Do not replace this matrix with an unverified "latest" claim.

@@ -13,7 +13,7 @@ default is SwiftUI, the latest stable SwiftPM release and an iOS Simulator desti
 The generator resolves stable package tags at generation time and records the exact
 selected release; an explicit `--sdk-version` preserves a requested stable or `rc.N` pin.
 It needs Python 3.9+, Git and Swift 6/Xcode 16+ (Xcode 26+ for 5.3.0's Swift tools
-6.2 package). 5.2.0 is the latest stable baseline known to this skill. Confirm
+6.2 package). 5.2.0 is the previous stable baseline known to this skill. Confirm
 compatibility using [versions.md](versions.md); do not downgrade or upgrade a customer's
 dependencies merely to match the demo. SDK 5.1.0+ published binaries are arm64-only, so
 those starter pins require Apple silicon for Mac/Simulator builds. State this before

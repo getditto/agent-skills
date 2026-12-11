@@ -19,8 +19,8 @@ The skill owns C# syntax, package/native deployment, async patterns, UI dispatch
 lifetimes. Concept skills own DQL, modeling and sync semantics; every hand-off has a
 public-documentation fallback so this skill can be installed independently.
 
-5.2.0 is the latest stable knowledge baseline; 5.3.0 is the latest inspected
-prerelease and is covered only through an explicit evaluation pin. New-project generation
+5.2.0 is the previous stable knowledge baseline; 5.3.0 is the latest stable
+release known to this skill. New-project generation
 resolves the latest stable v5 NuGet release and pins the result; exact fixture pins remain
 reproducible. Maintenance of 4.14.x, 5.0.x and 5.1.x is covered in
 [versions](references/versions.md).

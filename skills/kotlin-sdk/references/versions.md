@@ -8,7 +8,7 @@
 > `examples/minimal-app.md`); facts marked **javap/source-verified** were checked
 > against the published artifact or `ditto` repo at `sdk-release-4.14.7` /
 > `sdk-release-5.1.0`; 5.3.0 interface and compatibility claims use the published
-> 5.3.0 artifacts and draft release notes.
+> 5.3.0 artifacts and release notes.
 >
 > This file is the **single source of truth** for version claims in this skill,
 > including package coordinates per version line (`setup.md` shows only the v5 form).
@@ -32,7 +32,7 @@
 | Ditto SDK | Package version | Verified on | Status |
 |---|---|---|---|
 | 5.3.x | 5.3.0 | 5.3.0 — executed (JVM: 24 tests plus the minimal app; Android `assembleDebug` compiled, no device run) | Stable release — [sdk-5.3.md](sdk-5.3.md) |
-| 5.2.x | 5.2.0 | 5.2.0 — executed (JVM; Android, Pixel 10a) | Latest known stable baseline; check Maven Central for current stable |
+| 5.2.x | 5.2.0 | 5.2.0 — executed (JVM; Android, Pixel 10a) | Previous stable baseline; check Maven Central for current stable |
 | 5.1.x | 5.1.0 | 5.1.0 — executed (JVM; Android, Pixel 10a) | Supported |
 | 5.0.x | 5.0.3 | 5.0.3 — executed (JVM; Android, Pixel 10a) | Supported |
 | 4.14.x | 4.14.7 | 4.14.7 — executed (Android emulator API 35; Pixel 10a) | LTS |

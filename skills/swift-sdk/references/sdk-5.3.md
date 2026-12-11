@@ -137,10 +137,9 @@ also describe encrypted-attachment cleanup fixes; those were not executed.
   starter CI matrix remains stable-only, although the generator accepts an explicit
   `major.minor.patch-rc.N` pin. The login classification evidence is fixture-produced
   against a mock, not a real credential round-trip. Deprecation and malformed-token
-  behavior are release-note/shipping-interface evidence, not runtime probes. Anything
-  here may change before 5.3.0 final.
+  behavior are release-note/shipping-interface evidence, not runtime probes.
 
-Sources: the [5.3 Swift draft release
+Sources: the [5.3 Swift release
 notes](https://docs.ditto.live/sdk/latest/release-notes-hub/swift), the
 [5.3 GA subscription-priority
 guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority) and

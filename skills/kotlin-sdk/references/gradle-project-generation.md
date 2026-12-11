@@ -22,7 +22,7 @@
 1. **Determine the version line before writing any code.** Grep the existing build
    files: `com.ditto:ditto-kotlin` → v5; `live.ditto:ditto` → 4.14.x (Android-only).
    If neither exists, resolve the latest stable release from Maven Central as described
-   in [setup.md](setup.md); 5.2.0 is the latest stable version this skill knows about,
+   in [setup.md](setup.md); 5.2.0 is the previous stable baseline,
    and 5.3.0 is the latest stable release. Never mix namespaces: v5 is
    `com.ditto.kotlin.*`, v4 is `live.ditto.*`.
 2. **Use only coordinates from [`versions.md`](versions.md).** Do not invent

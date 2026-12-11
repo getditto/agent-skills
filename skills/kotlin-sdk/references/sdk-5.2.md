@@ -1,6 +1,6 @@
 # Kotlin SDK 5.2.0 changes
 
-5.2.0 is the latest stable release known to this skill; 5.3.0 is covered separately
+5.2.0 is a supported previous stable release; 5.3.0 is covered separately
 in [sdk-5.3.md](sdk-5.3.md). For new apps/POCs resolve Maven
 Central's latest stable release and use the same version for Kotlin and JVM binaries.
 

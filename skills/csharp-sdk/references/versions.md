@@ -24,7 +24,7 @@ Last package/API inspection: 2026-12-10.
 | 5.0.3 / 5.0.4 | `TransactionAsync` can hang while completing or while the instance is disposed (DEVX-918, documented in the 5.1.0 C# release notes and fixed there). The commit/rollback probe reproduces it on macOS ARM64 and is killed by the 45-second watchdog, so the 5.0.4 suite skips it explicitly; other tested APIs pass. **Use 5.1.0 or later for apps that use transactions.** 5.0.x also rejects UPDATE statements that reference the document's own fields. |
 | 5.1.0 | Real core/starter fixture executed, including transactions, observers and TCP peers. |
 | 5.2.0 | Latest stable starter/API baseline; real core/starter tests executed. Public C# Data Streams API absent. |
-| 5.3.0 | Latest stable release, not the default for new production apps. Real core/starter tests executed on macOS ARM64. Adds subscription priorities, nonblocking store execution and classified `LoginAsync` failures; repeated disk-observer `Stop()` is safe. Public Data Streams and encryption-at-rest configuration remain absent. |
+| 5.3.0 | Latest stable release. Real core/starter tests executed on macOS ARM64. Adds subscription priorities, nonblocking store execution and classified `LoginAsync` failures; repeated disk-observer `Stop()` is safe. Public Data Streams and encryption-at-rest configuration remain absent. |
 
 The shipped .NET 8 asset can be consumed by later compatible runtimes. The .NET Standard
 asset does not mean every OS/CPU, Xamarin target or WebAssembly host is supported.

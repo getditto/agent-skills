@@ -69,4 +69,4 @@ Sources: <https://docs.ditto.live/sdk/latest/migration-guides/node-js-v4>,
 
 Published `@dittolive/ditto@5.2.0` and `5.3.0` `types/ditto.d.ts` (public API
 distributions). The executable fixture retains 5.0.3/5.1.0/5.2.0 coverage and runs a
-dedicated 5.3.0 suite; no final 5.3.0 release is claimed.
+dedicated 5.3.0 suite; the public API baseline is the final 5.3.0 release.

@@ -29,14 +29,14 @@ Deliberately **out of scope** — these have their own skills:
 ## Supported versions
 
 For new apps/POCs check Maven Central for the latest stable release; **5.2.0 is
-this skill’s stable knowledge baseline**, with **5.3.0** as the latest stable release
-([5.3 changes](references/sdk-5.3.md)) that may change before 5.3.0 final — not a
+this skill’s previous stable knowledge baseline**, with **5.3.0** as the latest stable release
+([5.3 changes](references/sdk-5.3.md)) — not a
 permanent dependency recommendation.
 
 | Ditto SDK | Package version | Status |
 |---|---|---|
-| 5.3.x | 5.3.0 | Release candidate — executed on the JVM (24 tests plus the minimal app); Android `assembleDebug` compiled with the GA, but no Android device run. [5.3 changes](references/sdk-5.3.md) |
-| 5.2.x | 5.2.0 | Latest known stable baseline — executed (JVM, Android) |
+| 5.3.x | 5.3.0 | Stable release — executed on the JVM against the GA (24 tests plus the minimal app, 2026-12-11); Android `assembleDebug` compiled, but no Android device run. [5.3 changes](references/sdk-5.3.md) |
+| 5.2.x | 5.2.0 | Previous stable baseline — executed (JVM, Android) |
 | 5.1.x | 5.1.0 | Supported — executed |
 | 5.0.x | 5.0.3 | Supported — executed |
 | 4.14.x | 4.14.7 | LTS — executed (Android; no JVM artifact exists for this line) |

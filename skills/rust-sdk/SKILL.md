@@ -47,11 +47,11 @@ Crate `dittolive-ditto` (crates.io); its `-sys` crate downloads the prebuilt
 `libdittoffi` at build time. API reference:
 <https://software.ditto.live/rust/Ditto/5.2.0/x86_64-unknown-linux-gnu/docs/dittolive_ditto/index.html>.
 **[`references/versions.md`](references/versions.md) owns every fact that differs
-across version lines.** 5.2.0 is the latest stable baseline and 5.3.0 the latest
-inspected prerelease, not a claim about today's latest: existing `Cargo.lock` pins win;
+across version lines.** 5.2.0 is the previous stable baseline and 5.3.0 the latest
+stable release known to this skill, not a claim about today's latest: existing `Cargo.lock` pins win;
 for a new app resolve the latest stable with `cargo add dittolive-ditto`
-([setup.md](references/setup.md)), or say lookup failed. Do not select a prerelease by
-default; use 5.3.0 only through an explicit pin for evaluation of its documented changes.
+([setup.md](references/setup.md)), or say lookup failed. Do not select a prerelease
+implicitly; an explicit prerelease pin is supported for evaluation.
 
 ## Capability exceptions
 

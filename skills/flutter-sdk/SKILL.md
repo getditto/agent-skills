@@ -44,8 +44,8 @@ Hand off concepts (each skill may not be installed):
 ## Supported versions and packages
 
 Package `ditto_live` (pub.dev), one for every platform; cross-line facts:
-[versions.md](references/versions.md). **5.2.0 is the newest stable line this skill
-knows; 5.3.0 (latest stable) adds subscription priorities and preview native
+[versions.md](references/versions.md). **5.2.0 is the previous stable knowledge baseline;
+5.3.0 (latest stable) adds subscription priorities and preview native
 Data Streams** ([5.3 changes and evidence](references/sdk-5.3.md)). For new apps run
 `flutter pub add ditto_live`; keep an existing pin. Flutter 3.24.5+ (only 3.50.0 was executed).
 

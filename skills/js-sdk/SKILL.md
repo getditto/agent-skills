@@ -40,7 +40,7 @@ Package: `@dittolive/ditto`. [Versions](references/versions.md) owns version-spe
 claims. Pick the version before writing package.json:
 
 - **New project, no version requested:** the latest stable release, from
-  `npm view @dittolive/ditto dist-tags.latest` (5.2.0 when authored). Don't take a version
+  `npm view @dittolive/ditto dist-tags.latest` (5.3.0 when authored). Don't take a version
   from memory or older docs, and skip `-dev-weekly`, `-preview`, `-rc` and `-experimental` builds.
 - **Version requested by the user** (including 4.x): use it.
 - **Existing project:** keep the lockfile's version; upgrade or migrate only on request.

@@ -12,8 +12,8 @@
 - [Cross-version reference](#cross-version-reference)
 - [CAP-19 v4 to v5 migration, API and on-disk store](#cap-19-v4-to-v5-migration-api-and-on-disk-store)
 
-**This file owns version differences through SDK 5.2.0 plus the 5.3.0 release
-candidate** (baselines **4.14.6**, **5.0.3**, **5.1.0**, **5.2.0**, **5.3.0**).
+**This file owns version differences through SDK 5.2.0 plus the 5.3.0 stable
+release** (baselines **4.14.6**, **5.0.3**, **5.1.0**, **5.2.0**, **5.3.0**).
 Historical tables keep their original execution evidence; [sdk-5.2.md](sdk-5.2.md)
 and [sdk-5.3.md](sdk-5.3.md) own the new APIs.
 
@@ -29,8 +29,8 @@ Read the pin before writing any Ditto code:
   `Package.resolved`.
 - **At runtime:** `Ditto.version`.
 
-For new apps/POCs, resolve the latest stable SwiftPM release; **5.2.0 is the latest
-known stable baseline** and **5.3.0 is the latest stable release**, not permanent
+For new apps/POCs, resolve the latest stable SwiftPM release; **5.2.0 is the previous
+stable baseline** and **5.3.0 is the latest stable release**, not permanent
 recommendations. Preserve existing pins. See [setup.md](setup.md),
 [sdk-5.2.md](sdk-5.2.md) and [sdk-5.3.md](sdk-5.3.md).
 
@@ -38,7 +38,7 @@ recommendations. Preserve existing pins. See [setup.md](setup.md),
 |---|---|---|
 | [4.14.x](#414x) | LTS. Pin **4.14.6**. | `disableSyncWithV3()` before mutating DQL; no `Sendable` conformances |
 | [5.0.x](#50x) | Supported. Pin **5.0.3**. | `deliverOn:` is ignored — hop explicitly in observer handlers |
-| [5.2.x](#52x) | Latest known stable baseline; resolve latest stable for new apps. | Encryption, deleteStore, startup parameters; Data Streams preview |
+| [5.2.x](#52x) | Previous stable baseline; resolve latest stable for new apps. | Encryption, deleteStore, startup parameters; Data Streams preview |
 | [5.3.x](#53x) | Stable **5.3.0**. | Subscription priorities, nonblocking `execute`/`login`, classified login errors |
 | [5.1.x](#51x) | Historical baseline **5.1.0**. | `arm64` only; 5 MiB per-document limit |
 
@@ -228,7 +228,7 @@ the message, not the case. Documents should be far smaller than the limit anyway
 
 ## 5.2.x
 
-**Latest known stable baseline: 5.2.0**, verified against the published
+**Previous stable baseline: 5.2.0**, verified against the published
 `DittoSwiftPackage` tag (commit `18455b383cc6b09f20dbfd6faa4f137c83490fde`).
 
 ### API surface on 5.2.x

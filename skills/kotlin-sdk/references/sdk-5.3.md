@@ -141,9 +141,9 @@ written by affected SDK versions.
   `assembleDebug` with `-PdittoLine=v5 -PdittoVersion=5.3.0 -PdittoAbi=arm64-v8a`
   compiled successfully, but the SDK was not installed or run on a device or emulator.
   The login classification evidence is fixture-produced against a mock, not a real
-  credential round-trip. Anything here may change before 5.3.0 final.
+  credential round-trip.
 
-Sources: the [5.3 Kotlin draft release
+Sources: the [5.3 Kotlin release
 notes](https://docs.ditto.live/sdk/latest/release-notes-hub/kotlin), the
 [5.3 GA subscription-priority
 guide](https://docs.ditto.live/sdk/latest/sync/subscription-priority) and

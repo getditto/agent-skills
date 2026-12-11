@@ -55,8 +55,8 @@ and `live.ditto:ditto` (4.14.x, Android-only). Published API reference:
 across version lines**, including package coordinates per version and the minimum
 toolchain. v4 and v5 are different APIs, not two versions of one.
 
-**5.2.0 is the latest stable version this skill knows about**, not a claim about today's
-latest. **5.3.0** is the latest stable release — subscription priorities, nonblocking
+**5.2.0 is the previous stable knowledge baseline**, not a claim about today's
+latest. **5.3.0** is the latest stable release known to this skill — subscription priorities, nonblocking
 suspend `execute`/`login`, classified login errors and the local attachment
 availability check ([sdk-5.3.md](references/sdk-5.3.md)). Existing project pins win; for
 a new app resolve the latest stable release from Maven

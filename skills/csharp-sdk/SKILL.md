@@ -62,8 +62,8 @@ version differences.
 not a claim about today's latest. Existing project pins win; for a new app resolve the
 latest stable NuGet version (the generator does this) as in
 [project-generation.md](references/project-generation.md). If lookup is unavailable, say
-so rather than calling either inspected version "latest". Do not select a prerelease by
-default; use 5.3.0 only through an explicit pin for evaluation of its documented changes.
+so rather than calling either inspected version "latest". Do not select a prerelease
+implicitly; an explicit prerelease pin is supported for evaluation.
 
 ## Capability exceptions
 

@@ -29,14 +29,14 @@ Deliberately **out of scope** — these have their own skills:
 
 ## Supported versions
 
-For new apps check crates.io for the latest stable release; **5.2.0 is the latest stable
-knowledge baseline** and **5.3.0 is the latest stable release**, not a
-permanent dependency recommendation. Select 5.3.0 only with an explicit evaluation pin.
+For new apps check crates.io for the latest stable release; **5.2.0 is the previous
+stable knowledge baseline** and **5.3.0 is the latest stable release**, not a
+permanent dependency recommendation.
 
 | Ditto SDK | Crate version | Status |
 |---|---|---|
-| 5.3.0 | 5.3.0 | Latest stable release: full suite executed (macOS arm64); explicit evaluation pin only |
-| 5.2.x | 5.2.0 | Latest stable baseline: executed (macOS arm64; Linux x86_64 full suite) |
+| 5.3.0 | 5.3.0 | Latest stable release: full suite executed (macOS arm64) |
+| 5.2.x | 5.2.0 | Previous stable baseline: executed (macOS arm64; Linux x86_64 full suite) |
 | 5.1.x | 5.1.0 | Supported: executed (macOS arm64) |
 | 5.0.x | 5.0.4 | Supported: executed (macOS arm64) |
 | 4.14.x | 4.14.7 | LTS: v4 fixture executed (macOS arm64) |

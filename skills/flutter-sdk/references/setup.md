@@ -20,8 +20,8 @@ cross-version fact live in [versions.md](versions.md).
 flutter pub add ditto_live
 ```
 
-For a new app this resolves the latest stable `ditto_live`; 5.2.0 is the latest this skill
-was checked against, not a pin to copy. Keep an existing project's pin.
+For a new app this resolves the latest stable `ditto_live`; 5.2.0 is a compatibility
+baseline this skill was checked against, not a pin to copy. Keep an existing project's pin.
 
 **Toolchain.** The sources disagree, and none of the lower bounds was run:
 

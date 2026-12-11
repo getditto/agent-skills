@@ -26,7 +26,7 @@ dependency-age policy is that a pinned tool must be at least 72 hours old.
 | `ditto_live` 4.14 line | 4.14.7 | 2026-10-07 | Newest stable 4.14.x; not retracted |
 | `ditto_live` 5.0 line | 5.0.4 | 2026-11-10 | Newest stable 5.0.x; not retracted |
 | `ditto_live` 5.1 line | 5.1.0 | 2026-08-19 | Newest stable 5.1.x; not retracted |
-| `ditto_live` 5.2 line | 5.2.0 | 2026-10-27 | Newest stable (pub.dev `latest`); not retracted |
+| `ditto_live` 5.2 line | 5.2.0 | 2026-10-27 | Newest stable 5.2.x; not retracted |
 | `ditto_live` 5.3 line | 5.3.0 | 2026-12-08 | The release this skill's 5.3 knowledge is verified against; not retracted, and `flutter pub add` now resolves it as latest stable |
 | Flutter | 3.50.0 (Dart 3.14.0) | 2026-11-11 | Newest stable on the macOS release manifest that is at least 72 hours old |
 | `flutter_lints` | 6.0.0 | 2025-05-27 | Newest stable on pub.dev; needs Dart `^3.8.0`, which Dart 3.14.0 satisfies |

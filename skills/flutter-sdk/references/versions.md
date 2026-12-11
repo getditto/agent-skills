@@ -28,7 +28,7 @@ tags elsewhere in this skill agree with this file.
 | Ditto SDK | Package version | Verified on | Status |
 |---|---|---|---|
 | 5.3.0 | `ditto_live: 5.3.0` | 5.3.0: macOS (subscription priorities, Data Streams API and a two-peer stream), Chrome (Data Streams `UnsupportedError`); Linux in CI | Stable release; the 5.3 features below were verified against the published 5.3.0 |
-| 5.2.0 | `ditto_live: 5.2.0` | 5.2.0: macOS, Chrome, Linux, Windows, Android emulator, iOS Simulator | Latest stable baseline; resolve the latest stable for new apps (`flutter pub add ditto_live`) |
+| 5.2.0 | `ditto_live: 5.2.0` | 5.2.0: macOS, Chrome, Linux, Windows, Android emulator, iOS Simulator | Previous stable baseline; resolve the latest stable for new apps (`flutter pub add ditto_live`) |
 | 5.1.x | `ditto_live: 5.1.0` | 5.1.0: macOS, Linux, Windows, Chrome | Earlier 5.x line |
 | 5.0.x | `ditto_live: 5.0.4` | 5.0.4: macOS, Linux, Windows, Chrome (debug) | Earlier 5.x line; 5.0.4 has no `sdk-release-5.0.4` tag, so source citations use the pub.dev archive |
 | 4.14.x | `ditto_live: 4.14.7` | 4.14.7: macOS, iOS Simulator, Android emulator (write and read back); Android release build | LTS; the v4 API below |
@@ -85,8 +85,9 @@ compile error text is the analyzer's (Flutter 3.50.0 against 5.0.4: `undefined_m
 
 See [sdk-5.3.md](sdk-5.3.md) for subscription priority, native Data Streams,
 asynchronous execution and shutdown, classified login failures, callback delivery,
-and Apple Swift Package Manager support. These are release-candidate findings and
-may change before 5.3.0 final.
+and Apple Swift Package Manager support. These findings were recorded against the
+5.3.0-rc.5 fixture (2026-12-10); no separate GA rerun of the probes is recorded.
+Data Streams remain a preview feature on this line.
 
 ### Behaviour that changed between lines
 

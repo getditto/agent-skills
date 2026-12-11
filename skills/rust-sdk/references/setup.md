@@ -24,8 +24,8 @@ cargo add serde_json anyhow
 ```
 
 Use the version `cargo add` resolves (or the project's existing `Cargo.lock`), not
-5.2.0 by habit: 5.2.0 is the stable knowledge baseline and 5.3.0 is an explicit
-prerelease evaluation pin, not an implicit new-app default. Check release notes when the
+5.2.0 by habit: 5.2.0 is the previous stable knowledge baseline and 5.3.0 is the
+latest stable release known to this skill. Check release notes when the
 resolved version is newer: <https://docs.ditto.live/sdk/latest/release-notes-hub/rust>.
 `dittolive-ditto` pins `dittolive-ditto-sys` with `=`, so the two always move together.
 

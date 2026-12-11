@@ -50,15 +50,15 @@ concept skill only when the task needs its semantics:
 SwiftPM: `https://github.com/getditto/DittoSwiftPackage`, product `DittoSwift`. Pins,
 platform minimums and version differences: [versions.md](references/versions.md).
 
-**5.2.0 is the latest stable version this skill knows about**, not a claim about today's
-latest; **5.3.0** is the latest stable release. Existing project pins win; for a new app
+**5.2.0 is the previous stable knowledge baseline**, not a claim about today's
+latest; **5.3.0** is the latest stable release known to this skill. Existing project pins win; for a new app
 resolve the latest stable SwiftPM tag (the generator does this, [setup.md](references/setup.md)).
 If lookup is unavailable, say so rather than calling 5.2.0 “latest”.
 
 Read [sdk-5.2.md](references/sdk-5.2.md) when adopting 5.2.0 (encryption, store
 deletion, startup configuration; note the public API lacks `Ditto.close()` — release
 all strong references before `Ditto.deleteStore`). Read [sdk-5.3.md](references/sdk-5.3.md)
-for the 5.3.0 candidate: priorities, nonblocking async `execute`/`login`, classified
+for the 5.3.0 release: priorities, nonblocking async `execute`/`login`, classified
 login errors; full 5.3.0 leg passed on macOS, all-Apple-platform compile, no physical-device run.
 
 ## Capability exceptions

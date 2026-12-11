@@ -27,7 +27,7 @@ that the matching `ditto-binaries` release/classifier exists for JVM. Set
 `dittoVersion=<resolved version>` in `gradle.properties` or the version catalog;
 use the same value for both artifacts and record the resolution. Do not use a
 floating `+` dependency that can unexpectedly select a prerelease. **5.2.0 is the
-latest stable version known to this skill; 5.3.0 is the latest stable release.** Check
+previous stable baseline; 5.3.0 is the latest stable release known to this skill.** Check
 newer release notes/toolchain requirements before generating code for a newer release.
 Existing project pins take precedence.
 

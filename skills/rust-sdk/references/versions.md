@@ -21,15 +21,15 @@ cite the published crate sources on crates.io.
 
 | Line | Patch executed | Status |
 |---|---|---|
-| 5.3.0 | 5.3.0 | Latest stable release: full suite executed on macOS arm64; explicit evaluation pin only |
-| 5.2.x | 5.2.0 | Latest stable baseline: executed (macOS arm64; Linux x86_64 full suite; Linux aarch64 link and support bundles) |
+| 5.3.0 | 5.3.0 | Latest stable release: full suite executed on macOS arm64 |
+| 5.2.x | 5.2.0 | Previous stable baseline: executed (macOS arm64; Linux x86_64 full suite; Linux aarch64 link and support bundles) |
 | 5.1.x | 5.1.0 | Supported: executed |
 | 5.0.x | 5.0.4 | Supported: executed |
 | 4.14.x | 4.14.7 | LTS: v4 fixture executed (open, DQL, observer, migration error) |
 
 New apps: resolve the latest stable with `cargo add dittolive-ditto` and check
-<https://docs.ditto.live/sdk/latest/release-notes-hub/rust>. Do not select 5.3.0 implicitly;
-it is the latest stable release, while 5.2.0 is the stable knowledge baseline.
+<https://docs.ditto.live/sdk/latest/release-notes-hub/rust>. Resolve the current stable
+release rather than hardcoding 5.3.0, and never select a prerelease implicitly; it is the latest stable release, while 5.2.0 is the previous knowledge baseline.
 
 ## Toolchain and targets per line
 
