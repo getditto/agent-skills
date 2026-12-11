@@ -135,7 +135,7 @@ subscriptions before disposing v5 handles; on 5.0.4–5.2.0, `using` alone does 
 observation. Dispose query results; copy their data before disposing or handing work to
 another thread. **Never touch an observer or subscription after `Dispose()` on those
 releases:** even `IsCancelled` crashes the process natively, with no managed exception.
-Read state first. SDKS-5635 tracks improved disposal and managed-error behavior.
+Read state first. A future SDK may change disposal and error behavior; don't rely on that.
 Attachment fetchers use `Stop()` for cancellation. See [lifetimes.md](references/lifetimes.md).
 
 ## Anti-patterns
