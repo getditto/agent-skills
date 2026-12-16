@@ -7,7 +7,7 @@
     <Prefer32Bit>false</Prefer32Bit>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <DittoVersion Condition="'$(DittoVersion)' == ''">5.2.0</DittoVersion>
+    <DittoVersion Condition="'$(DittoVersion)' == ''">5.3.0</DittoVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Ditto" Version="$(DittoVersion)" />
