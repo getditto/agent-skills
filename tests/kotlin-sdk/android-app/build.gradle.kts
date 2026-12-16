@@ -125,14 +125,14 @@ configurations.matching { it.name == "androidLintTool" }.configureEach {
 // snippet:start kotlin-android-build
 dependencies {
     // Align the v5 SDK's transitive telemetry modules with the tracestate DoS fix.
-    implementation(enforcedPlatform("io.opentelemetry:opentelemetry-bom:1.68.0"))
+    implementation(enforcedPlatform("io.opentelemetry:opentelemetry-bom:1.69.0"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     when (dittoLine) {
         "v4" -> {
             implementation("live.ditto:ditto:$dittoVersion")
             // Keep the patched 2.18 line: 2.22's Kotlin module needs Android API 26
             // (MethodHandle.invokeExact), but this fixture must still build for API 24.
-            implementation(enforcedPlatform("com.fasterxml.jackson:jackson-bom:2.18.12"))
+            implementation(enforcedPlatform("com.fasterxml.jackson:jackson-bom:2.18.13"))
         }
         // KMP root module; Gradle resolves the -android variant. No ditto-binaries needed.
         "v5" -> implementation("com.ditto:ditto-kotlin:$dittoVersion")
