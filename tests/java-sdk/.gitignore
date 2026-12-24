@@ -1,0 +1,10 @@
+# Gradle build output and caches
+.gradle/
+build/
+# Ditto persistence directories created by the harness at runtime
+ditto-data/
+*.hprof
+# IDE/Eclipse-style output some tools create next to build/
+bin/
+.idea/
+*.iml

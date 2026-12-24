@@ -17,7 +17,7 @@ syntax (`//`, `#`, `<!--`, `/*` or `--`):
 Marker lines are not copied. To copy a whole file, put the start marker after any
 header comment and the end marker on the last line. A name may have several regions
 in one file. They are joined in order with a blank line between them. In code
-(Kotlin, Swift, Rust, C#, JS/TS) there is no blank line when the next region continues an
+(Kotlin, Java, Swift, Rust, C#, JS/TS) there is no blank line when the next region continues an
 expression: it starts with `)`, `]`, `}`, `?:`, `?.`, `.`, `&&`, `||` or `+`. The
 joined code's common leading indentation is removed. Markdown files under tests/
 are documentation and are not scanned.
@@ -52,6 +52,7 @@ SKIP_DIRS = {"node_modules", "build", "dist", ".gradle", ".generated", ".build",
 SOURCE_SUFFIXES = {
     ".kt": "kotlin",
     ".kts": "kotlin",
+    ".java": "java",
     ".swift": "swift",
     ".cs": "csharp",
     ".rs": "rust",
@@ -89,7 +90,7 @@ STRICT_ARG_RE = re.compile(rf"^\s+({NAME})\s*(?:-->|\*/)?\s*$")
 OPEN_RE = re.compile(r"<!-- */?snippet\b")
 FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 CONTINUES = (")", "]", "}", "?:", "?.", ".", "&&", "||", "+")
-CODE_LANGUAGES = {"kotlin", "swift", "rust", "ts", "tsx", "javascript", "jsx", "dart"}
+CODE_LANGUAGES = {"kotlin", "java", "swift", "rust", "ts", "tsx", "javascript", "jsx", "dart"}
 
 
 class SnippetError(Exception):

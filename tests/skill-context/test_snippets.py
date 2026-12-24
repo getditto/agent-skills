@@ -138,7 +138,7 @@ class SyncSnippets(unittest.TestCase):
             "has no <!-- /snippet -->": ("tests/probe/a.ts", "", "<!-- snippet: demo -->\n"),
             "malformed snippet marker;": ("tests/probe/a.ts", f"{START} Demo\nx\n{END} Demo\n", ""),
             "malformed snippet marker inside": ("tests/probe/a.ts", f"{START} demo\nx // snippet:end demo\n", ""),
-            "not supported": ("tests/probe/A.java", marked("demo", "class A {}"), BLOCK.format(name="demo")),
+            "not supported": ("tests/probe/A.scala", marked("demo", "class A {}"), BLOCK.format(name="demo")),
             "malformed snippet comment": ("tests/probe/a.ts", "", "<!-- snippet:demo -->\n"),
         }
         for message, (source, code, doc) in cases.items():

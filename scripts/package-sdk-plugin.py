@@ -62,6 +62,19 @@ PLUGINS = {
         "install_doc": "docs/install-kotlin.md",
         "extra_docs": [],
     },
+    "ditto-java": {
+        "skill": "java-sdk",
+        "skills": ["java-sdk"],
+        "display_name": "Ditto Java",
+        "short_description": "Build and troubleshoot Ditto Java Server SDK services, including Spring Boot.",
+        "homepage": "https://docs.ditto.live/sdk/latest/install-guides/java/server",
+        "default_prompt": [
+            "Add Ditto to this Spring Boot service with an observer and REST endpoints.",
+            "Generate a runnable Gradle Java project that syncs a collection with Ditto.",
+            "Diagnose why my Java store observer stopped delivering updates."],
+        "install_doc": "docs/install-java.md",
+        "extra_docs": [],
+    },
     "ditto-flutter": {
         "skill": "flutter-sdk",
         # flutter-sdk links to native-app-config for the Apple/Android declarations.

@@ -104,6 +104,25 @@ class DependencyAgeTests(unittest.TestCase):
                 _, _, modules = AGE.collect(root, self.cutoff)
             self.assertEqual(modules, {("a", "b", "1.86"), ("a", "c", "2.0.6.1"), ("a", "d", "33.7.2-jre")})
 
+    def test_spring_boot_gradle_plugins_are_extracted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "tests/java-sdk/minimal-app/build.gradle.kts"
+            path.parent.mkdir(parents=True)
+            path.write_text(
+                'plugins {\n'
+                '    id("org.springframework.boot") version "4.2.1"\n'
+                '    id("io.spring.dependency-management") version "1.1.7"\n'
+                '}\n'
+            )
+            with patch.object(AGE.subprocess, "check_output",
+                              return_value=b"tests/java-sdk/minimal-app/build.gradle.kts\0"):
+                _, _, modules = AGE.collect(root, self.cutoff)
+            self.assertEqual(modules, {
+                ("org.springframework.boot", "spring-boot-gradle-plugin", "4.2.1"),
+                ("io.spring.gradle", "dependency-management-plugin", "1.1.7"),
+            })
+
     def test_wrapper_jar_must_match_official_checksum(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

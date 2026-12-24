@@ -1,0 +1,74 @@
+name: Java SDK Skill Tests
+
+on:
+  pull_request:
+    paths:
+      - 'skills/java-sdk/**'
+      - 'tests/java-sdk/**'
+      - '.github/workflows/java-skill-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/java-sdk/**'
+      - 'tests/java-sdk/**'
+      - '.github/workflows/java-skill-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  jvm:
+    name: Spring Boot app, probes and samples against Ditto SDK ${{ matrix.sdk }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # 5.4.0-preview.1 is the skill's baseline until 5.4.0 GA is published.
+        sdk: ['5.0.4', '5.1.1', '5.2.0', '5.3.1', '5.4.0-preview.1']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Dependabot-triggered runs read Dependabot secrets, not Actions secrets.
+      - name: Check the offline license is configured
+        env:
+          DITTO_OFFLINE_LICENSE: ${{ secrets.DITTO_OFFLINE_LICENSE }}
+        run: |
+          if [[ -z "$DITTO_OFFLINE_LICENSE" ]]; then
+            echo '::error::Set DITTO_OFFLINE_LICENSE in Actions secrets and Dependabot secrets before running the Java fixtures.'
+            exit 1
+          fi
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+
+      # Caches Gradle (including the 80–130 MB all-platform ditto-binaries jar); the version comes from
+      # the committed wrapper.
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      # Offline-only: DITTO_URL / DITTO_TOKEN are deliberately not passed, so the Ditto
+      # Server login sample is skipped here (it runs locally when .env sets them).
+      - name: Run the Spring Boot app, behavior probes and reference samples
+        working-directory: tests/java-sdk/minimal-app
+        # bash (not the default `bash -e {0}`) runs with -o pipefail, so a Gradle failure
+        # is not masked by tee.
+        shell: bash
+        env:
+          DITTO_OFFLINE_LICENSE: ${{ secrets.DITTO_OFFLINE_LICENSE }}
+          DITTO_DATABASE_ID: ${{ vars.DITTO_DATABASE_ID }}
+        run: |
+          ./gradlew test -PdittoVersion="${{ matrix.sdk }}" --console=plain | tee test.log
+          grep -q 'BUILD SUCCESSFUL' test.log
+          if grep -E ' FAILED$' test.log; then exit 1; fi
+          grep -q 'POST /cars -> 201' test.log
+          grep -q 'GET /cars/car1 -> 200 {"id":"car1","make":"Toyota","mileage":120}' test.log
+          grep -q "SDK version: ${{ matrix.sdk }}" test.log
+
+  snippets:
+    name: Every Java block in the skill is generated from compiled code
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check snippet coverage
+        run: python3 tests/java-sdk/scripts/verify-snippets.py

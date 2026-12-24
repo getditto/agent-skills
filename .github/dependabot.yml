@@ -100,3 +100,26 @@ updates:
       cargo-security:
         applies-to: security-updates
         patterns: ["*"]
+  - package-ecosystem: "gradle"
+    directories:
+      - "/tests/java-sdk/minimal-app"
+    # Ditto and the Spring Boot plugins are pinned inside the skill's published build
+    # file (a generated snippet), so a fixture-only bump fails sync-snippets --check.
+    # Bump them by hand, together with the skill.
+    ignore:
+      - dependency-name: "com.ditto:*"
+      - dependency-name: "org.springframework.boot"
+      - dependency-name: "org.springframework.boot:*"
+      - dependency-name: "io.spring.dependency-management"
+      - dependency-name: "io.spring.dependency-management:*"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+    groups:
+      java-gradle-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      java-gradle-security:
+        applies-to: security-updates
+        patterns: ["*"]

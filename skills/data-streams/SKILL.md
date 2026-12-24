@@ -3,8 +3,8 @@ name: data-streams
 description: >
   Designs, writes and debugs Ditto Data Streams (preview): peer-to-peer topic streams,
   bindTopic/connect, candidates/take(), reliable vs unreliable delivery,
-  sendAndForget/maxSendSize, NGN and ngn_data_streams_enabled. Covers Swift/Kotlin 5.2
-  and native Flutter/React Native 5.3. Use for low-latency live data or errors such as
+  sendAndForget/maxSendSize, NGN and ngn_data_streams_enabled. Covers Swift/Kotlin 5.2,
+  native Flutter/React Native 5.3 and Java Server 5.4.0-preview.1. Use for low-latency live data or errors such as
   "Rejected(HandshakeTimedOut)" and "Err(InvalidTopic)". Per-language syntax lives in
   the SDK skills. Not for document sync or attachments.
 
@@ -21,20 +21,20 @@ defines its own wire format (Protobuf, JSON, raw frames). One peer **binds** a t
 both sides send and receive symmetrically
 (<https://docs.ditto.live/sdk/latest/sync/data-streams>).
 
-**Public preview API; it may change without notice.** Available in **Swift and Kotlin
-from 5.2.0**, and in **React Native and native Flutter from 5.3.0**. Kotlin requires
-`@file:OptIn(com.ditto.kotlin.PreviewDataStreams::class)` and Swift requires
-`@_spi(PreviewDataStreams) import DittoSwift`; Flutter and React Native use their normal
-SDK imports. Flutter Web is unsupported: `bindTopic` and `connect` throw
-`UnsupportedError`. Browser JavaScript and Node.js do not support Data Streams;
-source-compatible types may exist, but operations throw unsupported errors. State the
-preview status, runtime and version floor whenever recommending it.
+**Public preview API; may change without notice.** Available in **Swift/Kotlin
+5.2.0+**, **React Native and native Flutter 5.3.0+**, and **Java Server 5.4.0-preview.1**
+(5.4.0 GA unreleased). Kotlin requires `@file:OptIn(com.ditto.kotlin.PreviewDataStreams::class)`
+and Swift requires `@_spi(PreviewDataStreams) import DittoSwift`; Flutter, React Native and
+Java use normal imports. Flutter Web throws `UnsupportedError`; browser JS and Node.js are
+unsupported (types may exist, operations throw). State the preview status, runtime and
+version floor whenever recommending it.
 
 Read only the reference the task needs; per-language code is in
 [`kotlin-sdk/references/data-streams.md`](../kotlin-sdk/references/data-streams.md),
 [`swift-sdk/references/data-streams.md`](../swift-sdk/references/data-streams.md),
-[`flutter-sdk/references/preview.md`](../flutter-sdk/references/preview.md#data-streams-530-native-preview) and
-[`js-react-native/SKILL.md`](../js-react-native/SKILL.md#data-streams-public-preview-native-53).
+[`flutter-sdk/references/preview.md`](../flutter-sdk/references/preview.md#data-streams-530-native-preview),
+[`js-react-native/SKILL.md`](../js-react-native/SKILL.md#data-streams-public-preview-native-53) and
+[`java-sdk/references/data-streams.md`](../java-sdk/references/data-streams.md).
 
 ## When to use streams, and when not
 
@@ -66,9 +66,9 @@ stream (<https://docs.ditto.live/sdk/latest/sync/data-streams>).
 5. **Sender's connect block receives a candidate** too; `connect` does **not** open it
    for you. Open it in the block (or `take()`), return the stream.
 6. **Both send and receive.** Receive callbacks must return quickly: they run on the
-   connection's driver thread in Swift/Kotlin, the JavaScript thread in React Native,
-   and the Dart isolate in Flutter. Copy the payload out and hand work off; never retain
-   the callback-scoped inbound message.
+   connection's driver thread in Swift/Kotlin, a Ditto-owned native-bridge thread in Java
+   Server, the JavaScript thread in React Native, and the Dart isolate in Flutter. Copy
+   the payload out and hand work off; never retain the callback-scoped inbound message.
 7. **Either side closes.** Closing the **acceptor unbinds the topic but does not close
    streams already open on it** (executed); close those yourself. A stream closed on one
    side reports `ClosedByRemote` on the other (executed).
@@ -105,13 +105,13 @@ large payloads or disable compression, including when sending from an older peer
 ## Setup
 
 Data Streams run over **NGN** (next-generation networking), which must be on **before Ditto
-opens**. On 5.2+, set `systemParameters = { ngn_data_streams_enabled: true }` in the existing
-config; changing it later has no effect. Leave `ngn_sync_enabled` at its default `false` so
-document and attachment sync keep using the existing transports. The pre-5.2 environment
-variables `DITTO_NETWORK_ENABLE_NGN` and `DITTO_REPLICATION_OVER_NGN` remain deprecated
-aliases. Start sync so presence can discover peers. **No TCP listener is required**; if you
-do change transports, modify the current config, never a fresh one (which starts with every
-transport off). [setup-and-transports.md](references/setup-and-transports.md).
+opens**. Swift, Kotlin, Flutter and React Native need it enabled: on 5.2+ set
+`systemParameters = { ngn_data_streams_enabled: true }` (later changes have no effect).
+**Java 5.4 has it on by default** (executed). Leave `ngn_sync_enabled` `false` so
+document sync keeps the existing transports; the pre-5.2 variables
+`DITTO_NETWORK_ENABLE_NGN`/`DITTO_REPLICATION_OVER_NGN` are deprecated aliases. Start sync
+so presence finds peers. **No TCP listener is required**; to change transports, modify the
+current config, never a fresh one. [setup-and-transports.md](references/setup-and-transports.md).
 
 ## Bring-up checklist
 
@@ -119,7 +119,7 @@ When nothing arrives, check in this order and stop at the first failure
 ([troubleshooting.md](references/troubleshooting.md) maps each error string to a cause):
 
 ```
-- [ ] 1. NGN enabled on both peers before Ditto is created
+- [ ] 1. NGN on for both peers before Ditto is created (Java 5.4: default)
 - [ ] 2. Sync started on both peers; presence shows the remote peer
 - [ ] 3. Receiver bound a valid topic (^[a-zA-Z0-9_ ]{1,15}$) and keeps the acceptor alive
 - [ ] 4. Reliability matches between binding and connect
@@ -154,6 +154,7 @@ When nothing arrives, check in this order and stop at the first failure
 | Swift code (5.2.0+) | [swift-sdk/references/data-streams.md](../swift-sdk/references/data-streams.md) |
 | Native Flutter code (5.3.0+) | [flutter-sdk/references/preview.md](../flutter-sdk/references/preview.md#data-streams-530-native-preview) |
 | React Native code (5.3.0+) | [js-react-native/SKILL.md](../js-react-native/SKILL.md#data-streams-public-preview-native-53) |
+| Java Server code (5.4.0-preview.1+) | [java-sdk/references/data-streams.md](../java-sdk/references/data-streams.md) |
 
 ## SDK 5.2.0 parameter names
 

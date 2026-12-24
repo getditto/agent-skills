@@ -66,6 +66,12 @@ jobs:
               ./gradlew dependencyInventory -I "$repository/scripts/dependency-inventory.gradle" \
                 -PdittoLine="$line" -PdittoVersion="$sdk" --console=plain)
           done
+          for sdk in 5.0.4 5.1.1 5.2.0 5.3.1 5.4.0-preview.1; do
+            (cd tests/java-sdk/minimal-app &&
+              DEPENDENCY_AUDIT_OUTPUT="$RUNNER_TEMP/dependencies-java-$sdk.json" \
+              ./gradlew dependencyInventory -I "$repository/scripts/dependency-inventory.gradle" \
+                -PdittoVersion="$sdk" --console=plain)
+          done
       - name: Check all resolved Maven versions against release ages and OSV
         env:
           GH_TOKEN: ${{ github.token }}

@@ -46,6 +46,9 @@ tests/                         # Per-skill test harnesses
 ├── flutter-sdk/               # flutter-sdk: pins (versions.json, .fvmrc) and Flutter fixtures
 │   ├── minimal_app/  v4_app/  scripts/
 │   └── README.md
+├── java-sdk/                  # java-sdk: Spring Boot Gradle fixture run against 5.0.4–5.4.0-preview.1
+│   ├── minimal-app/  scripts/
+│   └── README.md
 ├── csharp-sdk/                # csharp-sdk: xUnit suite against 4.14.7–5.3.0 + generated starters
 │   ├── Core/  LegacyStarter/  LegacyStarterTests/  MinimalApp/  LegacySmoke/  scripts/
 │   └── README.md
@@ -82,6 +85,9 @@ plugins/                       # Claude Code plugin wrappers (thin)
 ├── ditto-dotnet/
 │   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
 │   └── skills/csharp-sdk -> ../../../skills/csharp-sdk
+├── ditto-java/
+│   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
+│   └── skills/java-sdk -> ../../../skills/java-sdk
 └── ditto-rust/
     ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
     └── skills/rust-sdk -> ../../../skills/rust-sdk
@@ -131,12 +137,12 @@ under `plugins/<plugin>/` containing `.claude-plugin/plugin.json` plus a real
 — if it ships agents — an `agents` symlink pointing at that plugin's namespaced
 subdirectory under `agents/`. Skill content is never duplicated in the wrapper.
 
-The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-flutter`, `ditto-dotnet`, `ditto-rust`) also have generated portable/Codex/Cursor
+The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-java`, `ditto-flutter`, `ditto-dotnet`, `ditto-rust`) also have generated portable/Codex/Cursor
 metadata and a Gemini extension manifest. Run
 `python3 scripts/package-sdk-plugin.py --plugin <name> --sync-manifests` after changing
 a plugin's canonical Claude manifest; `--check` is enforced in CI. Release packages materialize scoped symlinks into real
 files in ignored build outputs or CI artifacts. See `docs/install-swift.md`, `docs/install-kotlin.md`,
-`docs/install-flutter.md`, `docs/install-csharp.md` and `docs/install-rust.md` for all installation surfaces.
+`docs/install-flutter.md`, `docs/install-csharp.md`, `docs/install-java.md` and `docs/install-rust.md` for all installation surfaces.
 
 **Agents must be linked as a directory, not as individual files.** Claude Code
 follows a symlinked *directory* but not a symlinked *file*: an
@@ -159,7 +165,7 @@ data-modeling: `tests/data-modeling` feeds raw-JSON cases plus the skill to
 live AI models and deterministically scores the recommendations against the
 rubric finding IDs in `skills/data-modeling/references/workflow.md` (see
 `tests/data-modeling/README.md`). For the SDK skills: `tests/swift-sdk` and
-`tests/kotlin-sdk` (and `tests/rust-sdk`) compile and run each skill's `examples/minimal-app.md` program
+`tests/kotlin-sdk` (and `tests/rust-sdk`, `tests/java-sdk`) compile and run each skill's `examples/minimal-app.md` program
 against the supported SDK versions; the published program is generated from the
 fixture by `scripts/sync-snippets.py`, and `--check` fails when it drifts.
 `tests/flutter-sdk` does the same for `flutter-sdk` with Flutter fixtures pinned in
@@ -170,7 +176,7 @@ formats and analyzes every hand-written Dart fence in the skill (see
 in the skill's references (`tests/csharp-sdk/scripts/verify-snippets.py` fails on drift),
 and builds the generated starters. The `data-streams` concept skill has no
 harness of its own: its executed claims come from the two-peer Data Streams tests in
-both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows:
+the Kotlin, Swift and Java fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`, `DataStreamsTest.java`). CI workflows:
 
 - `.github/workflows/ci.yml` — validates JSON manifests and SKILL.md
   frontmatter, checks marketplace `source` targets exist, and enforces that
@@ -184,6 +190,10 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 - `.github/workflows/kotlin-skill-tests.yml` — Ubuntu run of the Kotlin JVM fixture
   against 5.0.3, 5.1.0, 5.2.0 and 5.3.0, including the two-peer Data Streams tests; the
   Android (4.14.x) leg is manual.
+- `.github/workflows/java-skill-tests.yml` — Ubuntu run of the Java Spring Boot fixture
+  against 5.0.4, 5.1.1, 5.2.0, 5.3.1 and 5.4.0-preview.1 (the app over HTTP, behavior
+  probes, every published Java sample, and on 5.4 the two-peer Data Streams and
+  encryption tests), plus `tests/java-sdk/scripts/verify-snippets.py`.
 - `.github/workflows/flutter-skill-tests.yml` — Linux-only run of the Flutter fixtures
   (5.0.4, 5.1.0, 5.2.0, 5.3.0 and the 4.14.7 `v4_app`), plus the Dart fence analysis and a
   rebuild of the minimal app from the skill's Markdown. Platform coverage beyond Linux
@@ -200,10 +210,10 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 Local harness config lives in the repo-root `.env` (gitignored; copy
 `.env-sample`). Both runners auto-load it via `tests/lib/load-env.mjs`;
 environment variables (and CI secrets) always take precedence. Keys:
-`DITTO_OFFLINE_LICENSE` (tests/dql, tests/swift-sdk, tests/kotlin-sdk, tests/flutter-sdk,
+`DITTO_OFFLINE_LICENSE` (tests/dql, tests/swift-sdk, tests/kotlin-sdk, tests/java-sdk, tests/flutter-sdk,
 tests/csharp-sdk and tests/rust-sdk, required),
-`DITTO_DATABASE_ID` (optional), `DITTO_URL` + `DITTO_TOKEN` (tests/swift-sdk,
-optional — enables the server-authentication leg), `DM_MODEL_CMD`
+`DITTO_DATABASE_ID` (optional), `DITTO_URL` + `DITTO_TOKEN` (tests/swift-sdk and
+tests/java-sdk, optional — enables the server-authentication leg), `DM_MODEL_CMD`
 (tests/data-modeling, required). `tests/swift-sdk/scripts/*.sh` and
 `tests/flutter-sdk/scripts/*` read the same `.env` with their own parsers.
 Overview for contributors: `testing-readme.md`.
@@ -300,10 +310,10 @@ at the same remote endpoints with their own MCP config.
   ships JOINs, composite (multi-column) indexes, `RETURNING` on INSERT/UPDATE,
   and `ADVISE`; the harness also runs `@dittolive/ditto@5.2.0` and `5.3.0`,
   including the 5.3 numeric-grouping and string-literal changes.
-- For new Swift/Kotlin/JavaScript/Flutter apps, resolve the latest stable release through
-  SwiftPM/Maven Central/npm/pub.dev unless the user names a version. 5.3.0 is the skills’
-  knowledge baseline, not a fixed recommendation; keep exact pins in test fixtures for
-  reproducibility.
+- For new Swift/Kotlin/Java/JavaScript/Flutter apps, resolve the latest stable release through
+  SwiftPM/Maven Central/npm/pub.dev unless the user names a version. 5.3.0 (5.3.1 stable /
+  5.4.0-preview.1 preview for Java) is the skills’ knowledge baseline, not a fixed recommendation;
+  keep exact pins in test fixtures for reproducibility.
 
 ## JavaScript platform family
 
