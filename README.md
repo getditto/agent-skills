@@ -16,10 +16,11 @@ customer use.**
 | [write-dql](skills/write-dql) | `ditto-dql` | DQL (Ditto Query Language) assistance for queries, subscriptions, and data operations. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (JOINs, composite indexes, RETURNING, ADVISE, numeric-grouping and string-literal changes). |
 | [ditto-mesh-networking](skills/ditto-mesh-networking) | `ditto-mesh` | Peer-to-peer mesh and transports — Bluetooth LE, LAN/mDNS, AWDL, Wi-Fi Aware, WebSocket, explicit TCP. Peer discovery and multihop routing, the transport configuration model and its runtime-update semantics, and how transport choice shapes your data model. |
 | [sync-subscriptions](skills/sync-subscriptions) (`sync-subscriptions`) | `ditto-subscriptions` | How Ditto sync subscriptions work: query rules and limitations, mesh propagation, multi-hop flooding, 5.3 subscription priority and troubleshooting missing documents. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
-| [data-streams](skills/data-streams) (`data-streams`) | `ditto-data-streams` | Ditto Data Streams (preview): low-latency, bidirectional raw-byte channels between two peers over named topics — lifecycle, candidate ownership, reliable vs unreliable, NGN setup, troubleshooting. Kotlin 5.1.0+, Swift 5.2.0+ (SPI) and native Flutter/React Native 5.3.0+; code in the SDK skills. |
+| [data-streams](skills/data-streams) (`data-streams`) | `ditto-data-streams` | Ditto Data Streams (preview): low-latency, bidirectional raw-byte channels between two peers over named topics — lifecycle, candidate ownership, reliable vs unreliable, NGN setup, troubleshooting. Kotlin 5.1.0+, Swift 5.2.0+ (SPI), native Flutter/React Native 5.3.0+ and Java Server 5.4.0-preview.1; code in the SDK skills. |
 | [data-modeling](skills/data-modeling) (`data-modeling`) | `ditto-data-modeling` | CRDT-aware data modeling: REGISTER/MAP/COUNTER/ATTACHMENT semantics, embed-vs-split decisions, document size budgets, and raw-JSON review. Covers Ditto SDK 4.14.x (LTS) and 5.0.x/5.1.x/5.2.0/5.3.0. |
 | [flutter-sdk](skills/flutter-sdk) (`flutter-sdk`) | `ditto-flutter` | Ditto Flutter SDK (`ditto_live`) for iOS, Android, macOS, Windows, Linux and web: pubspec and platform setup, connecting, authentication, transports, subscriptions and 5.3 priority, native Data Streams, DQL execution, observers with streams and widgets, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
 | [kotlin-sdk](skills/kotlin-sdk) (`kotlin-sdk`) | `ditto-kotlin` | Ditto Kotlin SDK for Android and JVM: Gradle setup, connecting, authentication, transports, subscriptions and 5.3 priority, DQL execution, observers with coroutines/Flow, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable, GA). |
+| [java-sdk](skills/java-sdk) (`java-sdk`) | `ditto-java` | Ditto Java Server SDK (`com.ditto:ditto-java`) for Spring Boot and plain JVM services on Linux, macOS and Windows: Gradle/Maven and native binaries, `DittoFactory`/`DittoConfig`, `CompletionStage` DQL execution, observers and `Flow.Publisher`, transactions, attachments, presence, transports, 5.4 encryption at rest and Data Streams, checked `DittoException`s and testing. Covers Ditto SDK 5.0.x–5.3.x and 5.4.0-preview.1 (5.4 GA not yet released). |
 | [rust-sdk](skills/rust-sdk) (`rust-sdk`) | `ditto-rust` | Ditto Rust SDK (`dittolive-ditto`) for Linux and macOS: Cargo, toolchain and linking, `DittoConfig`/`Ditto::open`, 5.3 prioritized subscriptions and async authentication, DQL execution, observers bridged into Tokio, transactions, attachments, presence, support bundles, panics and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
 | [swift-sdk](skills/swift-sdk) (`swift-sdk`) | `ditto-swift` | Ditto Swift SDK for iOS, iPadOS, macOS (AppKit) and Mac Catalyst: `DittoConfig`/`Ditto.open`, sync and 5.3 prioritized subscriptions, DQL execution, store observers and `DittoDiffer`, attachments, presence, Swift 6 concurrency and object lifetimes. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable, GA). |
 | [csharp-sdk](skills/csharp-sdk) | `ditto-dotnet` | Ditto .NET SDK: Console, net48/modern WinForms, MAUI, Uno and Avalonia native starters; 5.3 prioritized subscriptions and classified login errors, async observers, typed mapping, UI dispatch, native deployment and real SDK tests. Excludes WebAssembly. |
@@ -116,6 +117,17 @@ and modern async/record idioms, with explicit native target limits.
 [Verification](tests/csharp-sdk/README.md) distinguishes real runtime results from
 platform build gates and device checks still to run.
 
+## Java getting started
+
+The Java skill covers the Ditto Java Server SDK (`com.ditto:ditto-java`) 5.0.x–5.3.x and
+5.4.0-preview.1 on JVM servers. Its minimal app is a Spring Boot service; the app,
+behavior probes and every published Java sample passed against 5.0.4, 5.1.1, 5.2.0,
+5.3.1 and 5.4.0-preview.1 on macOS arm64, including two-peer Data Streams tests on 5.4.
+`java-skill-tests.yml` runs the same matrix on Linux in CI.
+
+**[Install Ditto Java in your agent](docs/install-java.md)** — the same hosts as Swift;
+standalone packages are generated with `--plugin ditto-java`.
+
 ## Rust getting started
 
 The Rust skill covers `dittolive-ditto` 4.14.x and 5.x on Linux and macOS: the toolchain
@@ -130,7 +142,7 @@ standalone packages are generated with `--plugin ditto-rust`.
 
 For the SDK skills, use the host-specific guides ([Swift](docs/install-swift.md),
 [Kotlin](docs/install-kotlin.md), [Flutter](docs/install-flutter.md),
-[.NET SDK](docs/install-csharp.md), [Rust](docs/install-rust.md)) for local/PR packages,
+[.NET SDK](docs/install-csharp.md), [Rust](docs/install-rust.md), [Java](docs/install-java.md)) for local/PR packages,
 activation, updates and removal. Existing concept skills retain the routes below.
 
 ### Claude Code
@@ -148,6 +160,7 @@ you want:
 /plugin install ditto-data-modeling  # data-modeling skill
 /plugin install ditto-data-streams   # data-streams skill
 /plugin install ditto-flutter        # flutter-sdk skill (+ native-app-config)
+/plugin install ditto-java           # java-sdk skill
 /plugin install ditto-kotlin         # kotlin-sdk skill
 /plugin install ditto-rust           # rust-sdk skill
 /plugin install ditto-swift          # swift-sdk skill

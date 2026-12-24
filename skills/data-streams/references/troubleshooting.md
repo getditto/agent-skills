@@ -1,13 +1,15 @@
 # Troubleshooting
 
 Strings are as observed in the two-peer fixtures (Kotlin 5.2.0 on the JVM, Swift 5.2.0 on
-macOS) unless marked docs. Kotlin raises `DittoException.DataStreamsException`; Swift throws
-`DittoError.dataStreamsError(message:)`.
+macOS, Java Server 5.4.0-preview.1 on the JVM) unless marked docs. Kotlin and Java raise
+`DittoException.DataStreamsException` (Java exposes typed `getConnectionReason()` and
+`getBindReason()` enums); Swift throws `DittoError.dataStreamsError(message:)`.
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Failed to connect stream: Rejected(HandshakeTimedOut)` | The remote never opened a candidate: the topic is not bound yet, the bind callback threw before `open`, or NGN is off on one side | Bind before connecting; retry with backoff; make the bind callback exception-free (wrap `arguments()`); enable NGN on both peers before creating `Ditto` |
-| `Failed to connect stream: Rejected(ConnectionRejected)` | Reliability mismatch between connector and binding, **or** nobody has bound that topic on the remote (acceptor closed or never created) | Use the same `DittoReliability` on both sides; bind before connecting and keep the acceptor alive |
+| `Failed to connect stream: Rejected(ConnectionRejected)` | Reliability mismatch between connector and binding, `requestCompression(true)` on an `UNRELIABLE` topic (executed on Java 5.4.0-preview.1), **or** nobody has bound that topic on the remote (acceptor closed or never created) | Use the same reliability on both sides; request compression on `RELIABLE` topics only; bind before connecting and keep the acceptor alive |
+| `DISABLED_AT_STARTUP` (`getBindReason()` / `getConnectionReason()` on Java 5.4.0-preview.1) | `ngn_data_streams_enabled` was explicitly set to `false` in `systemParameters` before opening `Ditto` | Remove the override (Data Streams are on by default on Java 5.4) or set `ngn_data_streams_enabled` to `true` before opening |
 | `Failed to bind topic: Err(InvalidTopic)` | Topic outside `^[a-zA-Z0-9_ ]{1,15}$` (dash, 16+ chars, empty, non-ASCII) | Rename the topic |
 | Second `bindTopic` on a bound topic fails | One acceptor per topic at a time | Close the previous acceptor first |
 | `Attempted to use a DittoStreamCandidate after it was closed…` (Kotlin `DataStreamsException`, Swift `useAfterCloseError`) | A borrowed candidate used after its callback returned | Open inside the callback or `take()` it |
@@ -15,7 +17,7 @@ macOS) unless marked docs. Kotlin raises `DittoException.DataStreamsException`; 
 | Messages arrive late, connection drops | Blocking work in the receive callback (driver thread) | Copy the payload, enqueue, return |
 | Stream closed and never came back | Streams do not reconnect (docs) | Reconnect from your own loop with bounded backoff and jitter |
 | New connects fail after you "restarted" the receiver | Closing the acceptor did not close its streams; or the topic is not rebound | Close streams explicitly; rebind |
-| `IllegalArgumentException: Arrays in Kotlin cannot be larger than …` from `arguments()` (Kotlin on the JVM, 5.0.3–5.2.0) | Reading arguments when the connector sent none; Swift returns `nil` here | Guard the call; agree on always-present arguments |
+| `IllegalArgumentException: Arrays in Kotlin cannot be larger than …` from `arguments()` (Kotlin on the JVM, 5.0.3–5.2.0) | Reading arguments when the connector sent none; Swift returns `nil` and Java 5.4.0-preview.1 returns `null` here (executed) | Guard the call on Kotlin; agree on always-present arguments |
 | `DittoAcceptor.topic()` / `DittoStream.topic()` return garbage (Kotlin on the JVM, 5.0.3–5.2.0) | Observed defect; Swift's `topic` is correct | Key streams by your own `(peerKey, topic)`; `peerKeyString()` is correct |
 | A multi-GiB send hangs or reports `Failed` | `maxSendSize` (observed `4294967289` on a reliable stream) is not an invitation | Frame transfers in small chunks; 1 MiB round-trips on both SDKs |
 | Nothing works at all, no errors | Data Streams/NGN not enabled before `Ditto` opened | On 5.2+, set `ngn_data_streams_enabled: true` in `DittoConfig.systemParameters`; the legacy environment variable cannot enable it after opening |

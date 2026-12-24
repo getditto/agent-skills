@@ -88,7 +88,11 @@ def action_check(repo, sha, tag, cutoff):
 
 def maven_check(group, artifact, version, cutoff):
     path = group.replace(".", "/") + f"/{artifact}/{version}/{artifact}-{version}.pom"
-    repositories = ["https://repo.maven.apache.org/maven2/", "https://dl.google.com/dl/android/maven2/"]
+    repositories = [
+        "https://repo.maven.apache.org/maven2/",
+        "https://dl.google.com/dl/android/maven2/",
+        "https://plugins.gradle.org/m2/",
+    ]
     modified = None
     for repository in repositories:
         try:
@@ -242,6 +246,10 @@ def collect(root, cutoff):
                 maven.add(("org.jetbrains.kotlin", "kotlin-gradle-plugin", version))
             for version in re.findall(r'id\("com.android.application"\) version "([\d.]+)"', text):
                 maven.add(("com.android.tools.build", "gradle", version))
+            for version in re.findall(r'id\("org\.springframework\.boot"\) version "([\d.]+)"', text):
+                maven.add(("org.springframework.boot", "spring-boot-gradle-plugin", version))
+            for version in re.findall(r'id\("io\.spring\.dependency-management"\) version "([\d.]+)"', text):
+                maven.add(("io.spring.gradle", "dependency-management-plugin", version))
     if (root / ".mcp.json").exists():
         _, before = validate_snapshot(root)
         require_mature("MCP transitive resolution cutoff", timestamp(before), cutoff)
@@ -268,7 +276,8 @@ def main():
         checks = [pool.submit(npm_check, name, versions, cutoff) for name, versions in npm.items()]
         checks += [pool.submit(action_check, *action, cutoff) for action in actions]
         checks += [pool.submit(maven_check, *module, cutoff) for module in maven]
-        checks += [pool.submit(gradle_check, path, cutoff) for path in ROOT.glob("tests/kotlin-sdk/*/gradle/wrapper/gradle-wrapper.properties")]
+        checks += [pool.submit(gradle_check, path, cutoff)
+                   for path in sorted(ROOT.glob("tests/*-sdk/*/gradle/wrapper/gradle-wrapper.properties"))]
         checks += [pool.submit(pub_check, path, cutoff) for path in pub_locks]
         flutter_versions = ROOT / "tests/flutter-sdk/versions.json"
         if flutter_versions.exists():

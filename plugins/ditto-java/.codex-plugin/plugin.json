@@ -1,0 +1,42 @@
+{
+  "name": "ditto-java",
+  "version": "1.0.0",
+  "description": "Ditto Java Server SDK assistance — Spring Boot and plain JVM services on Linux, macOS and Windows: Gradle and native binaries setup, connecting, authentication, transports, subscriptions, DQL execution, observers and Flow publishers, transactions, attachments, presence, encryption at rest, Data Streams, and testing. Covers Ditto SDK 5.0.x–5.3.x and 5.4.0 (verified on 5.4.0-preview.1; GA not yet released)",
+  "author": {
+    "name": "Ditto",
+    "email": "support@ditto.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "database",
+    "ditto",
+    "dql",
+    "gradle",
+    "java",
+    "jvm",
+    "multi-version",
+    "offline-first",
+    "server",
+    "spring-boot",
+    "sync"
+  ],
+  "repository": "https://github.com/getditto/agent-skills",
+  "homepage": "https://docs.ditto.live/sdk/latest/install-guides/java/server",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ditto Java",
+    "shortDescription": "Build and troubleshoot Ditto Java Server SDK services, including Spring Boot.",
+    "developerName": "Ditto",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://ditto.com",
+    "defaultPrompt": [
+      "Add Ditto to this Spring Boot service with an observer and REST endpoints.",
+      "Generate a runnable Gradle Java project that syncs a collection with Ditto.",
+      "Diagnose why my Java store observer stopped delivering updates."
+    ]
+  }
+}

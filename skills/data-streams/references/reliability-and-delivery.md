@@ -1,8 +1,8 @@
 # Reliability and delivery
 
 Sources: <https://docs.ditto.live/sdk/latest/sync/data-streams>; the Kotlin 5.2.0,
-Swift 5.2.0, Flutter 5.3.0 and React Native 5.3.0 declarations; **executed** items come
-from the two-peer fixtures.
+Swift 5.2.0, Flutter 5.3.0, React Native 5.3.0 and Java Server 5.4.0-preview.1
+declarations; **executed** items come from the two-peer fixtures.
 
 ## Choosing a reliability mode
 
@@ -15,7 +15,7 @@ reliable topic).
 |---|---|---|
 | Delivery | in order, or the connection fails | may be lost, reordered or duplicated |
 | Latency | higher | lowest |
-| Compression | optional LZ4 via `requestCompression` on connect | ignored |
+| Compression | optional LZ4 via `requestCompression` on connect | not applicable; Java 5.4 rejects the connect |
 | Fits | control messages, RPC, ordered file chunks, committed operations | continuous frames where the newest matters: audio, sensors, live previews |
 
 - **Neither mode is once-only.** Design message handling to tolerate a repeat.
@@ -79,13 +79,15 @@ Executed defect to code around (Kotlin on the JVM, 5.0.3 through 5.2.0): when th
 connector sent **no** arguments, the acceptor-side `arguments()` threw
 `IllegalArgumentException` ("Arrays in Kotlin cannot be larger than …") instead of
 returning `null`, and because it escaped the bind callback the candidate was never opened
-and the connector timed out with `Rejected(HandshakeTimedOut)`. Swift returns `nil` as
-documented. Guard the call, or only read arguments on topics whose protocol always sends them.
+and the connector timed out with `Rejected(HandshakeTimedOut)`. Swift returns `nil` and
+Java 5.4.0-preview.1 returns `null` as documented (executed). Guard the call on Kotlin, or
+only read arguments on topics whose protocol always sends them.
 
 ## Compression
 
-`requestCompression = true` asks for LZ4 on a reliable stream and is ignored for unreliable
-ones. Enable it only when the payload compresses well enough to pay for the CPU and latency
+`requestCompression = true` asks for LZ4 on a reliable stream. Do not request it for an
+unreliable topic: on the Java SDK 5.4.0-preview.1 that connect failed with
+`CONNECTION_REJECTED` (executed); other SDKs were not tested for this case. Enable it only when the payload compresses well enough to pay for the CPU and latency
 (the whiteboard enables it for its reliable topic only).
 
 In **5.3.0+**, the receiver closes the stream if a compressed message expands beyond

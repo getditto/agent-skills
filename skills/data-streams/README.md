@@ -6,8 +6,9 @@ the concepts and lifecycle for every SDK that has the API; per-language spelling
 the SDK skills.
 
 **Language-agnostic.** Per-language code: [`kotlin-sdk`](../kotlin-sdk/references/data-streams.md),
-[`swift-sdk`](../swift-sdk/references/data-streams.md), [`flutter-sdk`](../flutter-sdk/references/preview.md#data-streams-530-native-preview)
-and [`js-react-native`](../js-react-native/SKILL.md#data-streams-public-preview-native-53).
+[`swift-sdk`](../swift-sdk/references/data-streams.md), [`flutter-sdk`](../flutter-sdk/references/preview.md#data-streams-530-native-preview),
+[`js-react-native`](../js-react-native/SKILL.md#data-streams-public-preview-native-53)
+and [`java-sdk`](../java-sdk/references/data-streams.md).
 
 ## What's inside
 
@@ -29,10 +30,11 @@ and [`js-react-native`](../js-react-native/SKILL.md#data-streams-public-preview-
 | Swift | 5.2.0 and later | `@_spi(PreviewDataStreams) import DittoSwift`, `ditto.dataStreams` |
 | Flutter | Native platforms in 5.3.0 and later | Normal import, `ditto.dataStreams`; Flutter Web `bindTopic`/`connect` throw `UnsupportedError` |
 | React Native | 5.3.0 and later | Normal import, `ditto.dataStreams` |
+| Java Server | 5.4.0-preview.1 (5.4.0 GA not yet released) | Normal import, `ditto.getDataStreams()`; on by default, disable with `systemParameters(Map.of("ngn_data_streams_enabled", false))` |
 | Browser JavaScript / Node.js | Not supported; source-compatible types may exist, but operations throw unsupported errors | — |
 
 Status: **Public Preview**, "may receive breaking changes without notice"
-(<https://docs.ditto.live/sdk/latest/sync/data-streams>). Last verified: 2026-12-10.
+(<https://docs.ditto.live/sdk/latest/sync/data-streams>). Last verified: 2026-12-23.
 
 ## Verification
 
@@ -47,6 +49,12 @@ process over a TCP loopback listener with NGN enabled:
 - `tests/flutter-sdk/minimal_app/integration_test/probes/v53/data_streams_53_test.dart`
   (macOS, 5.3.0): setup guards, use-after-close and a reliable two-way round-trip.
   The Chrome probe separately verifies the Web `UnsupportedError` boundary.
+- `tests/java-sdk/minimal-app/src/test54/java/probes/DataStreamsTest.java` and the
+  `samples/DataStreamSamplesTest.java` beside it (JVM, 5.4.0-preview.1, no NGN
+  configuration): the same lifecycle claims, plus `DISABLED_AT_STARTUP` when
+  `ngn_data_streams_enabled` is false, compression round-tripping on a reliable topic and
+  rejected with `CONNECTION_REJECTED` on an unreliable one (`samples/DataStreamCompressionSamplesTest.java`), and an
+  acceptor-side `getArguments()` that returns `null` when none were sent.
 
 The Kotlin and Swift fixtures prove: bytes round-trip both ways on one reliable stream; `sendAndForget`
 delivers; the monitoring overload reaches `Sent`; `closeSync`/`closeAndWait` is

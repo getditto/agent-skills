@@ -1,13 +1,15 @@
 # Setup and transports
 
 Sources: <https://docs.ditto.live/sdk/latest/sync/data-streams>; the Kotlin 5.2.0,
-Swift 5.2.0, Flutter 5.3.0 and React Native 5.3.0 declarations; **executed** items come
-from the two-peer fixtures.
+Swift 5.2.0, Flutter 5.3.0, React Native 5.3.0 and Java Server 5.4.0-preview.1
+declarations; **executed** items come from the two-peer fixtures.
 
 ## Enable NGN before the instance exists
 
-Data Streams run over Ditto's **next-generation networking (NGN)**, which is off by default
-and must be enabled **before** the `Ditto` instance is constructed; changing it afterwards
+Data Streams run over Ditto's **next-generation networking (NGN)**. On the Swift, Kotlin,
+Flutter and React Native SDKs (5.2/5.3) it is off by default and must be enabled **before**
+the `Ditto` instance is constructed (the Java Server SDK 5.4 is the exception: on by
+default — see the platform notes below); changing it afterwards
 has no effect (<https://docs.ditto.live/sdk/latest/sync/data-streams>). Before 5.2.0, use these names (deprecated aliases in 5.2.0):
 
 | Switch | Meaning | Recommended in the preview |
@@ -75,8 +77,13 @@ split the mesh for document sync even though streams still work.
 - **React Native (5.3.0+):** normal JavaScript SDK import and `ditto.dataStreams`; no SPI or
   file-level opt-in. This native capability does not make Data Streams available in browser
   JavaScript or Node.js. Details: `js-react-native/SKILL.md`.
-- **JVM:** the same `com.ditto:ditto-kotlin` API with the `ditto-binaries` classifier;
+- **JVM (Kotlin):** the same `com.ditto:ditto-kotlin` API with the `ditto-binaries` classifier;
   environment variables are the way to enable NGN below 5.2.0.
+- **Java Server (5.4.0-preview.1; GA not yet released):** `ditto.getDataStreams()` with a normal import and no opt-in.
+  NGN Data Streams are **on by default** (executed on 5.4.0-preview.1 with no
+  configuration); `systemParameters(Map.of("ngn_data_streams_enabled", false))` turns
+  them off, and `bindTopic`/`connect` then fail with `DISABLED_AT_STARTUP`. Details:
+  `java-sdk/references/data-streams.md`.
 
 ## SDK 5.2.0+ parameter names
 
