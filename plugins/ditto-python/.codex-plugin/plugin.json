@@ -1,0 +1,39 @@
+{
+  "name": "ditto-python",
+  "version": "1.0.0",
+  "description": "Ditto Python SDK (dittolive-ditto) assistance — asyncio-native Linux and macOS apps: uv/pip setup, DittoConfig and Ditto.open, authentication, transports, subscriptions, DQL execution, observers and Differ, transactions, attachments, presence, encryption at rest, logging, lifetimes, fork safety and testing. Covers Ditto SDK 5.2.0 and 5.4.0 (Public Preview)",
+  "author": {
+    "name": "Ditto",
+    "email": "support@ditto.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "asyncio",
+    "database",
+    "ditto",
+    "dql",
+    "offline-first",
+    "python",
+    "sync",
+    "uv"
+  ],
+  "repository": "https://github.com/getditto/agent-skills",
+  "homepage": "https://docs.ditto.live/sdk/latest/install-guides/python",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ditto Python",
+    "shortDescription": "Build and troubleshoot asyncio-native Ditto Python apps on Linux and macOS.",
+    "developerName": "Ditto",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://ditto.com",
+    "defaultPrompt": [
+      "Build a runnable asyncio Python app with Ditto that subscribes, observes and writes DQL.",
+      "Add Ditto encryption at rest and transactions to this Python service.",
+      "Diagnose why my Python Ditto observer keeps firing after close or fails after fork."
+    ]
+  }
+}

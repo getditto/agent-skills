@@ -185,6 +185,19 @@ jobs:
             ${{ runner.temp }}/ditto-rust-packages/*.zip
             ${{ runner.temp }}/ditto-rust-packages/SHA256SUMS
 
+      - name: Check Python host metadata and build standalone packages
+        run: |
+          python3 scripts/package-sdk-plugin.py --plugin ditto-python --check
+          python3 scripts/package-sdk-plugin.py --plugin ditto-python --output "$RUNNER_TEMP/ditto-python-packages"
+
+      - name: Upload Python installation packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ditto-python-installation-packages
+          path: |
+            ${{ runner.temp }}/ditto-python-packages/*.zip
+            ${{ runner.temp }}/ditto-python-packages/SHA256SUMS
+
       - name: Check plugin references in marketplace
         run: |
           echo "Checking plugin sources exist..."

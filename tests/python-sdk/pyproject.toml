@@ -1,0 +1,22 @@
+[project]
+name = "ditto-python-skill-tests"
+version = "0.1.0"
+description = "Executable verification harness for skills/python-sdk"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "dittolive-ditto==5.2.0.dev0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "pytest-asyncio==1.2.0",
+]
+
+[tool.uv]
+prerelease = "allow"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q --strict-markers"

@@ -89,6 +89,19 @@ PLUGINS = {
         "install_doc": "docs/install-rust.md",
         "extra_docs": [],
     },
+    "ditto-python": {
+        "skill": "python-sdk",
+        "skills": ["python-sdk"],
+        "display_name": "Ditto Python",
+        "short_description": "Build and troubleshoot asyncio-native Ditto Python apps on Linux and macOS.",
+        "homepage": "https://docs.ditto.live/sdk/latest/install-guides/python",
+        "default_prompt": [
+            "Build a runnable asyncio Python app with Ditto that subscribes, observes and writes DQL.",
+            "Add Ditto encryption at rest and transactions to this Python service.",
+            "Diagnose why my Python Ditto observer keeps firing after close or fails after fork."],
+        "install_doc": "docs/install-python.md",
+        "extra_docs": [],
+    },
 }
 
 NAME = "ditto-swift"

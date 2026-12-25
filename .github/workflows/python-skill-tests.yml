@@ -1,0 +1,71 @@
+name: Python SDK Skill Tests
+
+on:
+  pull_request:
+    paths:
+      - 'skills/python-sdk/**'
+      - 'tests/python-sdk/**'
+      - '.github/workflows/python-skill-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/python-sdk/**'
+      - 'tests/python-sdk/**'
+      - '.github/workflows/python-skill-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Minimal app, probes and samples on Python ${{ matrix.python }} (Ditto ${{ matrix.sdk }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12']
+        # Published PyPI preview wheel; update or expand once 5.4.0 preview/GA wheels ship.
+        sdk: ['5.2.0.dev0']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Dependabot-triggered runs read Dependabot secrets, not Actions secrets.
+      - name: Check the offline license is configured
+        env:
+          DITTO_OFFLINE_LICENSE: ${{ secrets.DITTO_OFFLINE_LICENSE }}
+        run: |
+          if [[ -z "$DITTO_OFFLINE_LICENSE" ]]; then
+            echo '::error::Set DITTO_OFFLINE_LICENSE in Actions secrets and Dependabot secrets before running the Python fixtures.'
+            exit 1
+          fi
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install Ditto Python SDK wheel and locked test dependencies
+        working-directory: tests/python-sdk
+        run: python -m pip install --no-deps -r requirements.txt
+
+      - name: Run minimal app
+        working-directory: tests/python-sdk
+        shell: bash
+        env:
+          DITTO_OFFLINE_LICENSE: ${{ secrets.DITTO_OFFLINE_LICENSE }}
+          DITTO_DATABASE_ID: ${{ vars.DITTO_DATABASE_ID }}
+        run: |
+          set -euo pipefail
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          DITTO_PERSISTENCE_DIRECTORY="$TMP_DIR/minimal" python minimal_app/main.py | tee "$TMP_DIR/run.log"
+          grep -q '^SDK version: 5\.2\.0' "$TMP_DIR/run.log"
+          grep -qx 'initial: 0 car(s)' "$TMP_DIR/run.log"
+          grep -qx 'observer: 1 car(s)' "$TMP_DIR/run.log"
+          grep -qx 'updated: car1 Toyota mileage=125' "$TMP_DIR/run.log"
+
+      - name: Run behavior probes and reference samples sequentially
+        working-directory: tests/python-sdk
+        env:
+          DITTO_OFFLINE_LICENSE: ${{ secrets.DITTO_OFFLINE_LICENSE }}
+          DITTO_DATABASE_ID: ${{ vars.DITTO_DATABASE_ID }}
+        run: pytest -v
