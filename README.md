@@ -21,6 +21,7 @@ customer use.**
 | [flutter-sdk](skills/flutter-sdk) (`flutter-sdk`) | `ditto-flutter` | Ditto Flutter SDK (`ditto_live`) for iOS, Android, macOS, Windows, Linux and web: pubspec and platform setup, connecting, authentication, transports, subscriptions and 5.3 priority, native Data Streams, DQL execution, observers with streams and widgets, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
 | [kotlin-sdk](skills/kotlin-sdk) (`kotlin-sdk`) | `ditto-kotlin` | Ditto Kotlin SDK for Android and JVM: Gradle setup, connecting, authentication, transports, subscriptions and 5.3 priority, DQL execution, observers with coroutines/Flow, attachments, presence, and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable, GA). |
 | [rust-sdk](skills/rust-sdk) (`rust-sdk`) | `ditto-rust` | Ditto Rust SDK (`dittolive-ditto`) for Linux and macOS: Cargo, toolchain and linking, `DittoConfig`/`Ditto::open`, 5.3 prioritized subscriptions and async authentication, DQL execution, observers bridged into Tokio, transactions, attachments, presence, support bundles, panics and testing. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0. |
+| [python-sdk](skills/python-sdk) (`python-sdk`) | `ditto-python` | Ditto Python SDK (`dittolive-ditto`, import `ditto`, Public Preview) for Linux and macOS (Python 3.10–3.13): asyncio-native `Ditto.open`, auth, transports, subscriptions, DQL, transactions, observers and `Differ`, attachments, presence, 5.4.0 encryption at rest, logging, lifetimes, fork safety and testing. Covers Ditto SDK 5.2.0 and 5.4.0 (Public Preview). |
 | [swift-sdk](skills/swift-sdk) (`swift-sdk`) | `ditto-swift` | Ditto Swift SDK for iOS, iPadOS, macOS (AppKit) and Mac Catalyst: `DittoConfig`/`Ditto.open`, sync and 5.3 prioritized subscriptions, DQL execution, store observers and `DittoDiffer`, attachments, presence, Swift 6 concurrency and object lifetimes. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x, 5.2.0 and 5.3.0 (latest stable, GA). |
 | [csharp-sdk](skills/csharp-sdk) | `ditto-dotnet` | Ditto .NET SDK: Console, net48/modern WinForms, MAUI, Uno and Avalonia native starters; 5.3 prioritized subscriptions and classified login errors, async observers, typed mapping, UI dispatch, native deployment and real SDK tests. Excludes WebAssembly. |
 
@@ -126,11 +127,23 @@ support bundles. Its fixture and behavior probes run in CI against 5.0.4, 5.1.0,
 **[Install Ditto Rust in your agent](docs/install-rust.md)** — the same hosts as Swift;
 standalone packages are generated with `--plugin ditto-rust`.
 
+## Python getting started
+
+The Python skill covers `dittolive-ditto` (imported as `ditto`, Public Preview) on Linux
+(glibc 2.35+) and macOS (Apple Silicon) for Python 3.10–3.13: asyncio-native `Ditto.open`,
+asymmetric observer/subscription `cancel()` vs `close()` rules, transaction deadlocks,
+fork-poisoning, and 5.4.0-preview.1 additions (encryption at rest, `Ditto.delete_store`,
+graduated `MulticastConfig`, classified login failures, local attachment checks).
+
+**[Install Ditto Python in your agent](docs/install-python.md)** — the same hosts as
+Swift; standalone packages are generated with `--plugin ditto-python`.
+
 ## Installation by tool
 
 For the SDK skills, use the host-specific guides ([Swift](docs/install-swift.md),
 [Kotlin](docs/install-kotlin.md), [Flutter](docs/install-flutter.md),
-[.NET SDK](docs/install-csharp.md), [Rust](docs/install-rust.md)) for local/PR packages,
+[.NET SDK](docs/install-csharp.md), [Rust](docs/install-rust.md),
+[Python](docs/install-python.md)) for local/PR packages,
 activation, updates and removal. Existing concept skills retain the routes below.
 
 ### Claude Code
@@ -150,6 +163,7 @@ you want:
 /plugin install ditto-flutter        # flutter-sdk skill (+ native-app-config)
 /plugin install ditto-kotlin         # kotlin-sdk skill
 /plugin install ditto-rust           # rust-sdk skill
+/plugin install ditto-python         # python-sdk skill
 /plugin install ditto-swift          # swift-sdk skill
 /plugin install ditto-dotnet         # csharp-sdk skill
 ```

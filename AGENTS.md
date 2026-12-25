@@ -49,8 +49,11 @@ tests/                         # Per-skill test harnesses
 ├── csharp-sdk/                # csharp-sdk: xUnit suite against 4.14.7–5.3.0 + generated starters
 │   ├── Core/  LegacyStarter/  LegacyStarterTests/  MinimalApp/  LegacySmoke/  scripts/
 │   └── README.md
-└── rust-sdk/                  # rust-sdk: Cargo fixture (5.x) + behavior probes, v4 fixture
-    ├── minimal-app/  v4-app/  scripts/
+├── rust-sdk/                  # rust-sdk: Cargo fixture (5.x) + behavior probes, v4 fixture
+│   ├── minimal-app/  v4-app/  scripts/
+│   └── README.md
+└── python-sdk/                # python-sdk: pytest-asyncio probes, samples & minimal app (Public Preview)
+    ├── minimal_app/  tests/  scripts/
     └── README.md
 
 plugins/                       # Claude Code plugin wrappers (thin)
@@ -82,9 +85,12 @@ plugins/                       # Claude Code plugin wrappers (thin)
 ├── ditto-dotnet/
 │   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
 │   └── skills/csharp-sdk -> ../../../skills/csharp-sdk
-└── ditto-rust/
+├── ditto-rust/
+│   ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
+│   └── skills/rust-sdk -> ../../../skills/rust-sdk
+└── ditto-python/
     ├── .claude-plugin/plugin.json   (+ generated Codex/Cursor/Gemini/portable manifests)
-    └── skills/rust-sdk -> ../../../skills/rust-sdk
+    └── skills/python-sdk -> ../../../skills/python-sdk
 
 .claude-plugin/marketplace.json  # Claude Code marketplace manifest
 .opencode/opencode.json          # opencode project config (skills.paths)
@@ -131,12 +137,12 @@ under `plugins/<plugin>/` containing `.claude-plugin/plugin.json` plus a real
 — if it ships agents — an `agents` symlink pointing at that plugin's namespaced
 subdirectory under `agents/`. Skill content is never duplicated in the wrapper.
 
-The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-flutter`, `ditto-dotnet`, `ditto-rust`) also have generated portable/Codex/Cursor
+The SDK plugins (`ditto-swift`, `ditto-kotlin`, `ditto-flutter`, `ditto-dotnet`, `ditto-rust`, `ditto-python`) also have generated portable/Codex/Cursor
 metadata and a Gemini extension manifest. Run
 `python3 scripts/package-sdk-plugin.py --plugin <name> --sync-manifests` after changing
 a plugin's canonical Claude manifest; `--check` is enforced in CI. Release packages materialize scoped symlinks into real
 files in ignored build outputs or CI artifacts. See `docs/install-swift.md`, `docs/install-kotlin.md`,
-`docs/install-flutter.md`, `docs/install-csharp.md` and `docs/install-rust.md` for all installation surfaces.
+`docs/install-flutter.md`, `docs/install-csharp.md`, `docs/install-rust.md` and `docs/install-python.md` for all installation surfaces.
 
 **Agents must be linked as a directory, not as individual files.** Claude Code
 follows a symlinked *directory* but not a symlinked *file*: an
@@ -196,12 +202,16 @@ both SDK fixtures (`DataStreamsTest.kt`, `DataStreamsTests.swift`). CI workflows
 - `.github/workflows/rust-skill-tests.yml` — Ubuntu run of the Rust fixture against 5.0.4,
   5.1.0, 5.2.0 and 5.3.0 (minimal app, behavior probes, Tokio patterns, every published Rust
   sample, `clippy -D warnings`), plus the 4.14.7 fixture.
+- `.github/workflows/python-skill-tests.yml` — Ubuntu run of the Python fixture against
+  the published PyPI preview wheel (`5.2.0.dev0`), running `minimal_app/main.py`, behavior
+  probes (including two-peer localhost TCP sync/presence and fork-poisoning), and every
+  published reference sample sequentially.
 
 Local harness config lives in the repo-root `.env` (gitignored; copy
 `.env-sample`). Both runners auto-load it via `tests/lib/load-env.mjs`;
 environment variables (and CI secrets) always take precedence. Keys:
 `DITTO_OFFLINE_LICENSE` (tests/dql, tests/swift-sdk, tests/kotlin-sdk, tests/flutter-sdk,
-tests/csharp-sdk and tests/rust-sdk, required),
+tests/csharp-sdk, tests/rust-sdk and tests/python-sdk, required),
 `DITTO_DATABASE_ID` (optional), `DITTO_URL` + `DITTO_TOKEN` (tests/swift-sdk,
 optional — enables the server-authentication leg), `DM_MODEL_CMD`
 (tests/data-modeling, required). `tests/swift-sdk/scripts/*.sh` and

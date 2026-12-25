@@ -34,6 +34,11 @@
       "name": "ditto-flutter",
       "source": "./plugins/ditto-flutter",
       "description": "Ditto Flutter/Dart SDK (ditto_live) assistance — iOS, Android, macOS, Windows, Linux and Flutter Web apps: pubspec and platform setup, connecting, authentication, transports, subscriptions, DQL execution, observers in a widget tree, attachments, presence, web differences, testing and v4 to v5 migration. Covers Ditto SDK 4.14.x (LTS), 5.0.x, 5.1.x and 5.2.0"
+    },
+    {
+      "name": "ditto-python",
+      "source": "./plugins/ditto-python",
+      "description": "Ditto Python SDK (dittolive-ditto) assistance — asyncio-native Linux and macOS apps: uv/pip setup, DittoConfig and Ditto.open, authentication, transports, subscriptions, DQL execution, observers and Differ, transactions, attachments, presence, encryption at rest, logging, lifetimes, fork safety and testing. Covers Ditto SDK 5.2.0 and 5.4.0 (Public Preview)"
     }
   ]
 }

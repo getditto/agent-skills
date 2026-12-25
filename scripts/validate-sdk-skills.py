@@ -657,7 +657,7 @@ ROW_RE = re.compile(r"^\|\s*(CAP-\d\d)\s*\|(.*)$")
 TARGETS_VOCAB_RE = re.compile(r"\*\*Targets vocabulary for this SDK:\*\*\s*(.+)")
 # §7: api-dump / source / inference evidence "each require the path and ref inline".
 EVIDENCE_NEEDS_CITATION = {"api-dump", "source", "inference"}
-CITATION_TOKEN_RE = re.compile(r"[\w./-]+\.(swift|kt|kts|java|ts|js|cs|cpp|h|rs|dart|go|mdx|md|api)\b|sdk-release-[\w.-]+")
+CITATION_TOKEN_RE = re.compile(r"[\w./-]+\.(swift|kt|kts|java|ts|js|cs|cpp|h|rs|dart|go|py|mdx|md|api)\b|sdk-release-[\w.-]+")
 
 
 def validate_capability_map(readme: str) -> set[str]:
@@ -772,7 +772,7 @@ def capability_detail(text: str, cap_id: str) -> str:
 # stops checking when a fixture is renamed — both of which were demonstrated.
 # Any host-language fence counts: the guard used to look for ```swift only, so a Kotlin
 # skill with a harness and no declaration passed silently. Proven.
-CODE_FENCE_RE = re.compile(r"^```(swift|kotlin|java|cs|csharp|cpp|rust|dart|go|js|javascript|ts|typescript)\s*$", re.M)
+CODE_FENCE_RE = re.compile(r"^```(swift|kotlin|java|cs|csharp|cpp|rust|dart|go|py|python|js|javascript|ts|typescript)\s*$", re.M)
 
 
 def within(root: str, path: str) -> bool:

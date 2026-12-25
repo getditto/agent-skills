@@ -139,6 +139,17 @@
       },
       "source": "./plugins/ditto-flutter",
       "category": "development"
+    },
+    {
+      "name": "ditto-python",
+      "description": "Ditto Python SDK (dittolive-ditto) assistance — asyncio-native Linux and macOS apps: uv/pip setup, DittoConfig and Ditto.open, authentication, transports, subscriptions, DQL execution, observers and Differ, transactions, attachments, presence, encryption at rest, logging, lifetimes, fork safety and testing. Covers Ditto SDK 5.2.0 and 5.4.0 (Public Preview)",
+      "version": "1.0.0",
+      "author": {
+        "name": "Ditto",
+        "email": "support@ditto.com"
+      },
+      "source": "./plugins/ditto-python",
+      "category": "development"
     }
   ]
 }
